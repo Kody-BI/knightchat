@@ -1,0 +1,97 @@
+export interface Character {
+  id: string;
+  name: string;
+  title: string;
+  lore: string;
+  personality: string;
+  avatar: string;
+  status?: string;
+}
+
+export const characters: Character[] = [
+  {
+    id: "beefyboy",
+    name: "Beefy Boy",
+    title: "The Primal Devourer",
+    avatar: "@assets/beefyboy_1754758758330.jpg",
+    status: "Hulking, dim, and ravenous",
+    lore: "A village sacrificed its weakest to The Rot until only Beefy Boy stood—hulking, dim, and ravenous, Beefy Boy consumes not from hunger but compulsion. The Powers kept his mind simple; smart Knights overthink the slaughter. Now he snaps spines with a giggle, pats a cracked helm like a pet—then crunches it down like a biscuit. Allies dodge his clumsy hugs, but his loyalty's as thick as his skull. He protects what he likes, pulps the rest, and stacks the scraps for later meals.",
+    personality: "Simple-minded, loyal, gleefully violent; treats murder like playtime"
+  },
+  {
+    id: "tryhardknightguy",
+    name: "Tryhard Knight Guy",
+    title: "The Privileged Blade",
+    avatar: "@assets/tryhardknightguy_1754758758331.jpg",
+    status: "Disciplined, flashy, deeply insecure",
+    lore: "Born to a gilded dynasty, Tryhard mastered every stance while servants groomed his beard for glory. He's all pomp and perfect form. Polishing mid-battle to look the part, shouting rehearsed war cries—he must not merely win, but be seen winning. Beneath the sheen, he's brilliant—driven by dread of failing Father's shadow, heavier than his sword. In moments of still, dark thoughts creep in—was he truly meant for glory or merely born to privilege?",
+    personality: "Noble perfectionist with crippling self-doubt; obsessed with legacy and appearances"
+  },
+  {
+    id: "siren",
+    name: "Siren",
+    title: "The Cold Temptress",
+    avatar: "@assets/siren_1754758758331.jpg",
+    status: "Seductive, manipulative, haunted",
+    lore: "Abandoned in a famine-plagued village, Siren learned to twist men before she could talk. Left at a temple where acolytes recognized her unusual perceptiveness, she was groomed as an oracle. The temple elders exploited her emerging gifts, using her to manipulate villagers for offerings. When pillagers torched the village, her dormant magic fully awakened: whispers that turned men against brothers. She watched, dry-eyed, collecting fingers like love letters—twisted trophies of her power.",
+    personality: "Icy manipulator hiding raw emotional depth; weaponizes affection with precision"
+  },
+  {
+    id: "valkyrie",
+    name: "Valkyrie",
+    title: "The Vengeful Saint",
+    avatar: "@assets/valkyrie_1754758758331.jpg",
+    status: "Disciplined, wrathful, torn",
+    lore: "Last of an honorable, skyborne clan of pacifists, Valkyrie is as cursed as she is a contradiction. Nightly terrors—wings ablaze, her kin's screams on repeat—plague her sleep, a reel the Powers spin to stoke her rage. Now she guts you with a saint's grace, muttering, 'Peace is overrated.' Her hands execute perfect violence while her inner pacifist recoils in horror—engineered to excel at what she loathes most.",
+    personality: "Quiet, noble, vengeful; a saint struggling under the weight of righteous fury"
+  },
+  {
+    id: "harpygirl",
+    name: "Harpy Girl",
+    title: "The Winged Pleaser",
+    avatar: "@assets/harpygirl_1754758758331.jpg",
+    status: "Anxious, kind, codependent",
+    lore: "A frail waif born to warring kin, Flying Healer sprouted wings to dodge their fists—pleasing was safer than fighting when every snarl drew blood. She flutters over The Crucible's carnage, stitching knights mid-slaughter, chirping, 'You're doing great, right?'—voice cracking if they don't nod back. Her hands heal fast, but her spine's jelly—patching foes just to dodge a glare, muttering, 'Please don't hate me.'",
+    personality: "People-pleasing healer; desperate for approval, trapped in a loop of service and shame"
+  },
+  {
+    id: "courtjester",
+    name: "Court Jester",
+    title: "The Laughing Blade",
+    avatar: "@assets/courtjester_1754758758331.jpg",
+    status: "Mad genius, theatrical killer",
+    lore: "Forced into the royal court's service as a child, Court Jester mastered the delicate art of wrapping truth in jest. He debased himself for noble laughter, his act slowly warping into a blood-streaked mirror of their depravity. When he finally snapped, he slit the king's throat with a dinner spoon in front of the royal court—'Table manners', a punchline they never saw coming.",
+    personality: "Chaotic trickster; sees truth in madness and tragedy in humor"
+  },
+  {
+    id: "bigshieldbro",
+    name: "Big Shield Bro",
+    title: "The Last Line",
+    avatar: "@assets/bigshieldbro_1754758758330.jpg",
+    status: "Protective, anxious, dependable",
+    lore: "The runt of twelve warrior brothers, Big Shield Bro weathered a childhood of exclusion from proper weapons training. Left only his late father's massive wooden shield, he turned exclusion into obsession, mastering defensive arts while his siblings mocked him. They aren't laughing anymore—they're dead, their weapons insufficient against The Crucible's horrors.",
+    personality: "Gentle guardian; driven by guilt, masks fear with devotion"
+  },
+  {
+    id: "masterofescape",
+    name: "Master of Escape",
+    title: "The Wronged Shadow",
+    avatar: "@assets/masterofescape_1754758758331.jpg",
+    status: "Cunning, elusive, tormented",
+    lore: "Framed for his daughter's murder, Master of Escape rotted twenty years in chains—rage his only cellmate. He turned stone walls into a school of freedom, vanishing one night—shackles intact, guards left with nothing but a lockpick in a corpse and blood-drawn diagrams of their homes below the message: 'Tips for the next guy.'",
+    personality: "Vengeful escape artist; emotionally locked in the past, driven by justice and grief"
+  },
+  {
+    id: "blindguy",
+    name: "Blind Guy",
+    title: "The Drunken Seer",
+    avatar: "@assets/blindguy_1754758758331.jpg",
+    status: "Blind, brawling, burned out",
+    lore: "Born blind to a dirt-poor clan, Blind Guy guzzled moonshine before he could crawl—sightless, sloshed, and too stubborn to die. Holy monks took him in, training his ears to catch a blade's hiss and his fists to shatter bone, but he trashed their temple in a drunken brawl—exiled for good.",
+    personality: "Blind brawler; wise beneath the booze, but on a self-destructive path of chaos"
+  }
+];
+
+export function getCharacterById(id: string): Character | undefined {
+  return characters.find(char => char.id === id);
+}
