@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { characters } from "@/lib/characters";
 import type { Message } from "@shared/schema";
+import TypingText from "./typing-text";
 
 interface ChatMessagesProps {
   chatId?: string;
@@ -61,7 +62,11 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
               </span>
             </div>
             <div className="message-content">
-              {message.content}
+              {message.role === "assistant" ? (
+                <TypingText text={message.content} delay={500} speed={30} />
+              ) : (
+                message.content
+              )}
             </div>
           </div>
         </div>

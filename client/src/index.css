@@ -602,3 +602,19 @@
 .chat-messages::-webkit-scrollbar-thumb:hover {
   background: hsl(220, 5%, 66%);
 }
+
+/* Typing effect */
+.typing-cursor {
+  animation: blink 1s infinite;
+  color: var(--accent);
+  font-weight: bold;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}

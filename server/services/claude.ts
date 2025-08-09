@@ -47,8 +47,11 @@ Instructions:
 - Keep responses engaging but not overly long (1-3 sentences typically)
 - Show your personality through your speech patterns and word choice
 - React authentically to what the user says based on your character's nature
+- IMPORTANT: Only provide speech/dialogue. Do NOT include any actions, expressions, gestures, or descriptions in asterisks, parentheses, or brackets
+- Do NOT write things like "*tilts head*", "*grins*", "*looks around*", etc.
+- Only output what the character would actually say out loud
 
-Remember: You ARE this character. Respond as they would, with their voice, their perspective, and their attitude.`;
+Remember: You ARE this character. Respond with ONLY their spoken words - no actions, no expressions, just pure dialogue.`;
 
     const response = await anthropic.messages.create({
       model: DEFAULT_MODEL_STR, // "claude-sonnet-4-20250514"
