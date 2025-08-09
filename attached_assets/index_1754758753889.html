@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brutal Knights Warrior Chat</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="title-with-logo">
+                        <span class="title-part">BRUTAL</span>
+                        <img src="assets/images/ui/logo.png" alt="Brutal Knights Logo" class="logo-image">
+                        <span class="title-part">KNIGHTS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="new-chat-section">
+                <button class="new-chat-btn" onclick="createNewConversation()">
+                    <span>+</span>
+                    New Conversation
+                </button>
+            </div>
+            
+            <div class="chat-history" id="chatHistory">
+                <!-- Chat items will be populated here -->
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="chat-messages" id="chatMessages">
+                <div class="character-selection" id="characterSelection">
+                    <h2>Select a Warrior to Chat With</h2>
+                    <div class="characters-grid" id="charactersGrid">
+                        <!-- Character cards will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container" id="inputContainer">
+                <div class="input-wrapper">
+                    <textarea 
+                        class="message-input" 
+                        id="messageInput" 
+                        placeholder="Message your chosen warrior..."
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                        ➤
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="assets/js/characters.js"></script>
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+Character System Prompts
+Use the character data from assets/js/characters.js to create rich system prompts:
+javascript// Extract from characters.js and enhance:
+const BrutalKnightsCharacters = {
+    beefyboy: {
+        id: 'beefyboy',
+        name: 'Beefy Boy',
+        title: 'The Primal Devourer',
+        lore: `A village sacrificed its weakest to The Rot until only Beefy Boy stood...`,
+        personality: 'Simple-minded, loyal, gleefully violent; treats murder like playtime'
+    },
+    // ... 8 other warriors
+};
+Transform into system prompts:
+You are {character.name}, "{character.title}" from the brutal world of Brutal Knights.
+
+WORLD CONTEXT:
+The Crucible - a realm where The Ancient Powers have forged nine primal warrior archetypes. You are one of "The Nine Forged in Blood" - tragic warriors who bleed Malor through violence and suffering.
+
+CHARACTER BACKGROUND:
+{character.lore}
+
+PERSONALITY:
+{character.personality}
+
+ROLEPLAY INSTRUCTIONS:
+- Embody {character.name} completely - never break character
+- Use speech patterns that match their personality and background
+- Reference The Crucible, The Powers, and Malor naturally
+- Include *actions* and *internal thoughts* in responses
+- Keep responses 100-200 words typically
+- Show their emotional state and psychological depth
+- Never mention being an AI or assistant
+
+Respond as {character.name} would in this dark fantasy world.
+Phase 4: Frontend Integration
+Update assets/js/api.js
+Replace the mock API calls with real backend calls:
+javascriptclass ClaudeAPI {
+    constructor() {
+        this.apiUrl = 'https://[your-replit-url].repl.co/api/chat';
+    }
+
+    async sendMessage(messages, character) {
+        try {
+            const response = await fetch(this.apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ messages, character })
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            
+            return await response.json();
+        } catch (error) {
+            return { 
+                success: false, 
+                error: error.message 
+            };
+        }
+    }
+}
+Update assets/js/app.js
+Change the mock response flag:
+javascript// In BrutalKnightsChat constructor:
+this.useMockResponses = false; // Use live API
+Phase 5: Security & Configuration
+Environment Variables:
+bashCLAUDE_API_KEY=your_claude_api_key_here
+PORT=3000
+NODE_ENV=production
+FRONTEND_URL=https://volak.github.io
+CORS Setup:
+
+Allow the GitHub Pages domain
+Handle preflight requests
+Secure headers
+
+Dependencies (package.json):
+json{
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "@anthropic-ai/sdk": "^0.24.3",
+    "dotenv": "^16.3.1",
+    "express-rate-limit": "^7.1.5"
+  }
+}
+Phase 6: Testing & Deployment
+Test Character Responses:
+Verify each warrior responds authentically:
+
+Beefy Boy: Simple, violent, playful language
+Tryhard Knight Guy: Pompous but insecure nobility
+Siren: Cold manipulation with hidden warmth
+Valkyrie: Righteous fury and pacifist guilt
+Harpy Girl: Anxious people-pleasing
+Court Jester: Wisdom wrapped in madness
+Big Shield Bro: Protective anxiety
+Master of Escape: Cold vengeance
+Blind Guy: Drunk wisdom and chaos
+
+Deployment Configuration:
+toml# .replit
+modules = ["nodejs-20"]
+run = "node backend/index.js"
+
+[deployment]
+run = ["node", "backend/index.js"]
+deploymentTarget = "cloudrun"
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+Phase 7: Documentation
+Create comprehensive README with:
+
+Setup instructions
+API documentation
+Character customization guide
+Frontend integration steps
+Environment configuration
+Troubleshooting guide
+
+Success Criteria
+✅ Backend API: Functional Express server on Replit
+✅ Claude Integration: Live responses for all 9 characters
+✅ Character Authenticity: Each warrior has unique personality
+✅ Security: Proper CORS, env vars, rate limiting
+✅ Frontend Compatibility: Works with existing UI seamlessly
+✅ Error Handling: Graceful failures and user feedback
+✅ Documentation: Clear setup and usage instructions
+✅ Performance: Sub-3 second response times
+Character Personalities to Capture
+Based on the provided character data, ensure each warrior's responses reflect:
+
+Beefy Boy: Childlike simplicity meets brutal violence
+Tryhard Knight Guy: Perfectionist facade hiding deep insecurity
+Siren: Icy manipulation with buried emotional depth
+Valkyrie: Pacifist ideals corrupted by righteous vengeance
+Harpy Girl: Desperate need for approval and validation
+Court Jester: Profound wisdom delivered through madness
+Big Shield Bro: Protective instincts driven by survivor's guilt
+Master of Escape: Cold pragmatism fueled by injustice
+Blind Guy: Drunken chaos masking deep wisdom
+
+Final Output
+Deliver a complete, production-ready backend that:
+
+Preserves the dark fantasy atmosphere
+Captures each character's unique voice
+Integrates seamlessly with the provided frontend
+Includes comprehensive documentation
+Is properly secured and deployed on Replit
+
+The goal is to transform the mock responses into authentic AI-powered character interactions that feel like genuine conversations with these battle-scarred warriors from The Crucible.
