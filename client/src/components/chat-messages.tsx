@@ -48,9 +48,6 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
               <h2 className="intro-title">{character.name}</h2>
               <p className="intro-subtitle">{character.title}</p>
               <p className="intro-description">{character.lore}</p>
-              <div className="intro-prompt">
-                Start a conversation with this brutal warrior...
-              </div>
             </div>
           </div>
         </div>
