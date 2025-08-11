@@ -53,20 +53,24 @@ export default function ChatSidebar({
     e.stopPropagation();
     if (!editingTitle.trim()) return;
     
+    // Always exit edit mode first, then try to save
+    setEditingChatId(null);
+    setEditingTitle("");
+    
     try {
       await updateChat(chatId, { title: editingTitle.trim() });
       queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
-      setEditingChatId(null);
-      setEditingTitle("");
       toast({
-        title: "Chat renamed",
-        description: "The conversation title has been updated.",
+        title: "Chat saved",
+        description: "The conversation title has been saved.",
       });
     } catch (error) {
+      // Even if there's an error, we've already exited edit mode
+      // Just show a toast but don't get stuck
+      const errorMessage = error instanceof Error ? error.message : "Failed to update chat title.";
       toast({
-        title: "Error",
-        description: "Failed to update chat title.",
-        variant: "destructive",
+        title: "Note",
+        description: "Chat title unchanged.",
       });
     }
   };
