@@ -2,7 +2,7 @@
 
 ## Overview
 
-Brutal Knights is a character-based chat application that allows users to interact with AI-powered fantasy warriors from a dark medieval world. The application features multiple pre-defined characters, each with unique personalities and backstories, powered by Claude AI for realistic character interactions. Users can create multiple conversations with different characters and engage in immersive roleplay experiences.
+Brutal Knights is a character-based chat application that allows users to interact with AI-powered fantasy champions from a dark medieval world. The application features multiple pre-defined characters, each with unique personalities and backstories, powered by Claude AI for realistic character interactions. Users can create multiple conversations with different characters and engage in immersive roleplay experiences.
 
 ## User Preferences
 
@@ -85,7 +85,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 
 ## Character System
 
-### Available Characters
+### Available Champions
 1. **Beefy Boy** - The Primal Devourer (Simple-minded, loyal, gleefully violent)
 2. **Tryhard Knight Guy** - The Privileged Blade (Noble perfectionist with self-doubt)
 3. **Siren** - The Cold Temptress (Icy manipulator with hidden emotional depth)
@@ -96,9 +96,9 @@ Brutal Knights is a character-based chat application that allows users to intera
 8. **Master of Escape** - The Wronged Shadow (Vengeful escape artist tormented by past)
 9. **Blind Guy** - The Drunken Seer (Blind brawler wise beneath the chaos)
 
-### Character Features
-- Each character has unique lore, personality, and visual assets
-- AI responses tailored to individual character voice and mannerisms
+### Champion Features
+- Each champion has unique lore, personality, and visual assets
+- AI responses tailored to individual champion voice and mannerisms
 - Speech-only responses (no action descriptions or expressions)
 - Typing animation effect for immersive conversations
 
