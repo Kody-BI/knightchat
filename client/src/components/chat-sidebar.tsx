@@ -91,6 +91,15 @@ export default function ChatSidebar({
       await deleteChat(chatId);
       queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
       setDeletingChatId(null);
+      
+      // Check if we're deleting the currently active chat
+      const currentPath = window.location.pathname;
+      if (currentPath === `/chat/${chatId}`) {
+        // Redirect back to character selection
+        onBackToCharacters();
+        setLocation("/");
+      }
+      
       toast({
         title: "Chat deleted",
         description: "The conversation has been removed.",
