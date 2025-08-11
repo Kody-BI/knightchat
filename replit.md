@@ -6,7 +6,10 @@ Brutal Knights is a character-based chat application that allows users to intera
 
 ## User Preferences
 
-Preferred communication style: Simple, everyday language.
+- Preferred communication style: Simple, everyday language
+- AI should output speech only (no actions, expressions, or descriptions)
+- Champion replies should have typing effect with 0.5 second delay
+- All existing frontend files preserved without modifications
 
 ## System Architecture
 
@@ -63,9 +66,50 @@ Preferred communication style: Simple, everyday language.
 - **Lucide Icons**: Icon library for consistent visual elements
 - **Font Integration**: Google Fonts (Inter) for typography
 - **CSS Processing**: PostCSS with Tailwind CSS and Autoprefixer
+- **Character Assets**: 9 unique character portraits and user avatar integrated
+- **Logo Integration**: Custom Brutal Knights logo in sidebar header
+- **Typing Effect**: Custom TypingText component for animated champion responses
 
 ### Utility Libraries
 - **Date Handling**: date-fns for timestamp formatting and manipulation
 - **Validation**: Zod for runtime type checking and API request validation
 - **Class Management**: clsx and class-variance-authority for dynamic styling
 - **Development**: tsx for TypeScript execution and hot reloading
+
+## Character System
+
+### Available Characters
+1. **Beefy Boy** - The Primal Devourer (Simple-minded, loyal, gleefully violent)
+2. **Tryhard Knight Guy** - The Privileged Blade (Noble perfectionist with self-doubt)
+3. **Siren** - The Cold Temptress (Icy manipulator with hidden emotional depth)
+4. **Valkyrie** - The Vengeful Saint (Disciplined pacifist cursed with violent rage)
+5. **Harpy Girl** - The Winged Pleaser (People-pleasing healer desperate for approval)
+6. **Court Jester** - The Laughing Blade (Mad genius who sees truth in madness)
+7. **Big Shield Bro** - The Last Line (Gentle guardian driven by protective instinct)
+8. **Master of Escape** - The Wronged Shadow (Vengeful escape artist tormented by past)
+9. **Blind Guy** - The Drunken Seer (Blind brawler wise beneath the chaos)
+
+### Character Features
+- Each character has unique lore, personality, and visual assets
+- AI responses tailored to individual character voice and mannerisms
+- Speech-only responses (no action descriptions or expressions)
+- Typing animation effect for immersive conversations
+
+## Deployment Configuration
+
+### Environment Variables Required
+- `ANTHROPIC_API_KEY`: Claude AI API key for character responses
+- `DATABASE_URL`: PostgreSQL connection string (auto-configured in production)
+
+### Deployment Steps
+1. Click the "Deploy" button in Replit workspace header
+2. Choose "Autoscale" deployment for automatic scaling
+3. Build command: `npm run build` (if needed)
+4. Run command: `npm run dev` (starts both frontend and backend)
+5. Environment secrets automatically transferred to deployment
+
+### Post-Deployment Modifications
+- All code is editable in the Replit workspace
+- Changes auto-sync to deployment when saved
+- Database schema changes handled through Drizzle migrations
+- Character data and assets easily modifiable in `client/src/lib/characters.ts`
