@@ -43,3 +43,8 @@ export async function deleteChat(chatId: string) {
   const response = await apiRequest("DELETE", `/api/chats/${chatId}`);
   return await response.json();
 }
+
+export async function updateChat(chatId: string, updates: { title?: string }) {
+  const response = await apiRequest("PATCH", `/api/chats/${chatId}`, updates);
+  return await response.json();
+}

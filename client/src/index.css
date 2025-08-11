@@ -645,3 +645,114 @@
     opacity: 1;
   }
 }
+
+/* Edit form styles */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edit-input {
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--foreground);
+  width: 100%;
+}
+
+.edit-input:focus {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.edit-actions {
+  display: flex;
+  gap: 0.25rem;
+  justify-content: flex-end;
+}
+
+.save-btn {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.save-btn:hover {
+  background: var(--primary)/90;
+}
+
+.cancel-btn {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+
+.cancel-btn:hover {
+  background: var(--secondary)/80;
+}
+
+/* Delete confirmation styles */
+.delete-confirmation {
+  background: var(--destructive);
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  margin-top: 0.5rem;
+  animation: slideDown 0.2s ease-out;
+}
+
+.delete-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--destructive-foreground);
+  font-size: 0.75rem;
+}
+
+.delete-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: flex-end;
+}
+
+.confirm-delete-btn {
+  background: var(--destructive-foreground);
+  color: var(--destructive);
+  border: none;
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.confirm-delete-btn:hover {
+  opacity: 0.9;
+}
+
+.cancel-delete-btn {
+  background: transparent;
+  color: var(--destructive-foreground);
+  border: 1px solid var(--destructive-foreground);
+  border-radius: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.cancel-delete-btn:hover {
+  background: var(--destructive-foreground);
+  color: var(--destructive);
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

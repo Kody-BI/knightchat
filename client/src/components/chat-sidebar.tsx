@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { getChats, deleteChat } from "@/lib/api";
+import { getChats, deleteChat, updateChat } from "@/lib/api";
 import { characters } from "@/lib/characters";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
-import { Trash2, Edit3 } from "lucide-react";
+import { Trash2, Edit3, Check, X } from "lucide-react";
 
 interface ChatSidebarProps {
   isOpen: boolean;
@@ -22,6 +23,9 @@ export default function ChatSidebar({
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  const [editingChatId, setEditingChatId] = useState<string | null>(null);
+  const [editingTitle, setEditingTitle] = useState("");
+  const [deletingChatId, setDeletingChatId] = useState<string | null>(null);
 
   const { data: chats = [] } = useQuery({
     queryKey: ["/api/chats"],
@@ -39,11 +43,50 @@ export default function ChatSidebar({
     onClose();
   };
 
-  const handleDeleteChat = async (chatId: string, e: React.MouseEvent) => {
+  const handleEditChat = (chatId: string, currentTitle: string, e: React.MouseEvent) => {
     e.stopPropagation();
+    setEditingChatId(chatId);
+    setEditingTitle(currentTitle);
+  };
+
+  const handleSaveEdit = async (chatId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!editingTitle.trim()) return;
+    
+    try {
+      await updateChat(chatId, { title: editingTitle.trim() });
+      queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+      setEditingChatId(null);
+      setEditingTitle("");
+      toast({
+        title: "Chat renamed",
+        description: "The conversation title has been updated.",
+      });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update chat title.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleCancelEdit = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setEditingChatId(null);
+    setEditingTitle("");
+  };
+
+  const handleDeleteClick = (chatId: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setDeletingChatId(chatId);
+  };
+
+  const handleConfirmDelete = async (chatId: string) => {
     try {
       await deleteChat(chatId);
       queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+      setDeletingChatId(null);
       toast({
         title: "Chat deleted",
         description: "The conversation has been removed.",
@@ -55,6 +98,10 @@ export default function ChatSidebar({
         variant: "destructive",
       });
     }
+  };
+
+  const handleCancelDelete = () => {
+    setDeletingChatId(null);
   };
 
   const getCharacterName = (characterId: string) => {
@@ -85,27 +132,98 @@ export default function ChatSidebar({
 
       <div className="chat-history">
         {chats.map((chat: any) => (
-          <div
-            key={chat.id}
-            className="chat-item"
-            onClick={() => handleChatClick(chat.id)}
-          >
-            <div className="chat-item-content">
-              <div className="chat-title">{getCharacterName(chat.characterId)}</div>
-              <div className="chat-preview">{getPreview(chat.title, chat.characterId)}</div>
+          <div key={chat.id}>
+            <div
+              className="chat-item"
+              onClick={() => editingChatId !== chat.id && handleChatClick(chat.id)}
+            >
+              <div className="chat-item-content">
+                <div className="chat-title">{getCharacterName(chat.characterId)}</div>
+                {editingChatId === chat.id ? (
+                  <div className="edit-form" onClick={(e) => e.stopPropagation()}>
+                    <input
+                      type="text"
+                      value={editingTitle}
+                      onChange={(e) => setEditingTitle(e.target.value)}
+                      className="edit-input"
+                      placeholder="Chat title..."
+                      autoFocus
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          handleSaveEdit(chat.id, e as any);
+                        }
+                        if (e.key === 'Escape') {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          handleCancelEdit(e as any);
+                        }
+                      }}
+                    />
+                    <div className="edit-actions">
+                      <button 
+                        className="action-btn save-btn" 
+                        onClick={(e) => handleSaveEdit(chat.id, e)}
+                        title="Save"
+                      >
+                        <Check size={12} />
+                      </button>
+                      <button 
+                        className="action-btn cancel-btn" 
+                        onClick={handleCancelEdit}
+                        title="Cancel"
+                      >
+                        <X size={12} />
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="chat-preview">{getPreview(chat.title, chat.characterId)}</div>
+                )}
+              </div>
+              {editingChatId !== chat.id && (
+                <div className="chat-actions">
+                  <button 
+                    className="action-btn" 
+                    title="Edit"
+                    onClick={(e) => handleEditChat(chat.id, chat.title, e)}
+                  >
+                    <Edit3 size={12} />
+                  </button>
+                  <button 
+                    className="action-btn delete-btn" 
+                    title="Delete"
+                    onClick={(e) => handleDeleteClick(chat.id, e)}
+                  >
+                    <Trash2 size={12} />
+                  </button>
+                </div>
+              )}
             </div>
-            <div className="chat-actions">
-              <button className="action-btn" title="Edit">
-                <Edit3 size={12} />
-              </button>
-              <button 
-                className="action-btn delete-btn" 
-                title="Delete"
-                onClick={(e) => handleDeleteChat(chat.id, e)}
-              >
-                <Trash2 size={12} />
-              </button>
-            </div>
+
+            {/* Delete Confirmation Dialog */}
+            {deletingChatId === chat.id && (
+              <div className="delete-confirmation">
+                <div className="delete-message">
+                  <span>Delete this conversation?</span>
+                  <div className="delete-actions">
+                    <button 
+                      className="confirm-delete-btn"
+                      onClick={() => handleConfirmDelete(chat.id)}
+                    >
+                      Delete
+                    </button>
+                    <button 
+                      className="cancel-delete-btn"
+                      onClick={handleCancelDelete}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         ))}
       </div>

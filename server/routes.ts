@@ -43,6 +43,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Update chat
+  app.patch("/api/chats/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { title } = req.body;
+      
+      if (!title || typeof title !== 'string') {
+        return res.status(400).json({ error: "Title is required" });
+      }
+      
+      const updated = await storage.updateChat(id, { title });
+      if (!updated) {
+        return res.status(404).json({ error: "Chat not found" });
+      }
+      
+      res.json(updated);
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update chat" });
+    }
+  });
+
   // Delete chat
   app.delete("/api/chats/:id", async (req, res) => {
     try {
