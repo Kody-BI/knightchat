@@ -22,63 +22,34 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
   const { toast } = useToast();
 
   const sendMessageMutation = useMutation({
-    mutationFn: async (content: string) => {
+    mutationFn: async (data: { content: string; loadingMessageId: string }) => {
+      const { content, loadingMessageId } = data;
       if (!characterId) throw new Error("No character selected");
 
-      // Get existing messages for context
+      // Wait a moment to ensure UI has updated
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Get existing messages for context (excluding loading messages)
       const existingMessages = chatId 
         ? (queryClient.getQueryData(["/api/chats", chatId]) as any)?.messages || []
         : [];
 
-      const messageHistory = existingMessages.map((msg: any) => ({
-        role: msg.role,
-        content: msg.content,
-      }));
+      const messageHistory = existingMessages
+        .filter((msg: any) => !msg.isLoading)
+        .map((msg: any) => ({
+          role: msg.role,
+          content: msg.content,
+        }));
 
       // Add the new user message
       messageHistory.push({ role: "user" as const, content });
 
-      return sendMessage(messageHistory, characterId, chatId);
+      const result = await sendMessage(messageHistory, characterId, chatId);
+      return { ...result, loadingMessageId };
     },
-    onMutate: async (content: string) => {
-      // Cancel any outgoing refetches
-      await queryClient.cancelQueries({ queryKey: ["/api/chats", chatId] });
-
-      // Snapshot the previous value
-      const previousData = queryClient.getQueryData(["/api/chats", chatId]);
-
-      // Create optimistic user message
-      const userMessage = {
-        id: nanoid(),
-        role: "user" as const,
-        content,
-        createdAt: new Date().toISOString(),
-      };
-
-      // Create loading placeholder for champion response
-      const loadingMessage = {
-        id: `loading-${nanoid()}`,
-        role: "assistant" as const,
-        content: "...",
-        createdAt: new Date().toISOString(),
-        isLoading: true,
-      };
-
-      // Optimistically update the cache for existing chats
-      if (chatId) {
-        queryClient.setQueryData(["/api/chats", chatId], (old: any) => {
-          if (!old) return old;
-          return {
-            ...old,
-            messages: [...old.messages, userMessage, loadingMessage]
-          };
-        });
-      } else if (onOptimisticMessage) {
-        // For new conversations, notify parent component
-        onOptimisticMessage(userMessage, loadingMessage);
-      }
-
-      return { previousData, userMessage, loadingMessage };
+    onMutate: async (data: { content: string; loadingMessageId: string }) => {
+      // This runs BEFORE the API call, just return the data we need
+      return { loadingMessageId: data.loadingMessageId };
     },
     onSuccess: (response, content, context) => {
       // Update the URL if we got a new chat ID
@@ -94,7 +65,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           
           // Remove the loading message and add the real response
           const messagesWithoutLoading = old.messages.filter((msg: any) => 
-            msg.id !== context.loadingMessage.id
+            msg.id !== context.loadingMessageId
           );
           
           // Add the actual assistant response
@@ -139,7 +110,41 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
     if (message.trim() && !sendMessageMutation.isPending) {
       const messageToSend = message.trim();
       setMessage(""); // Clear input immediately
-      sendMessageMutation.mutate(messageToSend);
+      
+      // Create messages and update UI FIRST
+      const userMessage = {
+        id: nanoid(),
+        role: "user" as const,
+        content: messageToSend,
+        createdAt: new Date().toISOString(),
+      };
+
+      const loadingMessage = {
+        id: `loading-${nanoid()}`,
+        role: "assistant" as const,
+        content: "...",
+        createdAt: new Date().toISOString(),
+        isLoading: true,
+      };
+
+      // Update UI immediately
+      if (chatId) {
+        queryClient.setQueryData(["/api/chats", chatId], (old: any) => {
+          if (!old) return old;
+          return {
+            ...old,
+            messages: [...old.messages, userMessage, loadingMessage]
+          };
+        });
+      } else if (onOptimisticMessage) {
+        onOptimisticMessage(userMessage, loadingMessage);
+      }
+
+      // THEN make the API call
+      sendMessageMutation.mutate({
+        content: messageToSend,
+        loadingMessageId: loadingMessage.id
+      });
     }
   };
 
