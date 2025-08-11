@@ -63,7 +63,7 @@ export default function MessageInput({ chatId, characterId, show }: MessageInput
         isLoading: true,
       };
 
-      // Optimistically update the cache
+      // Optimistically update the cache for existing chats
       if (chatId) {
         queryClient.setQueryData(["/api/chats", chatId], (old: any) => {
           if (!old) return old;
@@ -71,6 +71,18 @@ export default function MessageInput({ chatId, characterId, show }: MessageInput
             ...old,
             messages: [...old.messages, userMessage, loadingMessage]
           };
+        });
+      } else {
+        // For new conversations, create a temporary optimistic chat
+        const tempChatId = `temp-${nanoid()}`;
+        queryClient.setQueryData(["/api/chats", tempChatId], {
+          chat: {
+            id: tempChatId,
+            title: `Chat with ${characterId}`,
+            characterId,
+            createdAt: new Date().toISOString(),
+          },
+          messages: [userMessage, loadingMessage]
         });
       }
 
@@ -114,7 +126,7 @@ export default function MessageInput({ chatId, characterId, show }: MessageInput
         queryClient.invalidateQueries({ queryKey: ["/api/chats", currentChatId] });
       }
       
-      setMessage("");
+      // Message already cleared in handleSubmit
     },
     onError: (error, content, context) => {
       // Revert to previous state on error
@@ -133,7 +145,9 @@ export default function MessageInput({ chatId, characterId, show }: MessageInput
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (message.trim() && !sendMessageMutation.isPending) {
-      sendMessageMutation.mutate(message.trim());
+      const messageToSend = message.trim();
+      setMessage(""); // Clear input immediately
+      sendMessageMutation.mutate(messageToSend);
     }
   };
 
