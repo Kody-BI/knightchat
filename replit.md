@@ -2,13 +2,13 @@
 
 ## Overview
 
-Brutal Knights is a character-based chat application that allows users to interact with AI-powered fantasy champions from a dark medieval world. The application features multiple pre-defined characters, each with unique personalities and backstories, powered by Claude AI for realistic character interactions. Users can create multiple conversations with different characters and engage in immersive roleplay experiences.
+Brutal Knights is a character-based chat application that allows users to interact with AI-powered fantasy Knights from a dark medieval world. The application features multiple pre-defined characters, each with unique personalities and backstories, powered by Claude AI for realistic character interactions. Users can create multiple conversations with different characters and engage in immersive roleplay experiences.
 
 ## User Preferences
 
 - Preferred communication style: Simple, everyday language
 - AI should output speech only (no actions, expressions, or descriptions)
-- Champion replies should have typing effect with 0.5 second delay
+- Knight replies should have typing effect with 0.5 second delay
 - Cyberpunk UI redesign with grid-like laser design elements implemented
 - Cyan/purple color palette with neon glow effects and animated grid patterns
 - Glassmorphism effects and smooth animations throughout interface
@@ -49,9 +49,9 @@ Brutal Knights is a character-based chat application that allows users to intera
 ## External Dependencies
 
 ### AI Integration
-- **Anthropic Claude API**: Primary AI service for character responses using Claude Sonnet 4 model
+- **Anthropic Claude API**: Primary AI service for Knight responses using Claude Sonnet 4 model
 - **API Configuration**: Environment-based API key management with fallback handling
-- **Character Prompting**: Dynamic system prompt generation based on character lore and personality
+- **Knight Prompting**: Dynamic system prompt generation based on Knight lore and personality
 
 ### Database Services
 - **Neon Database**: Serverless PostgreSQL for production deployments
@@ -69,9 +69,9 @@ Brutal Knights is a character-based chat application that allows users to intera
 - **Lucide Icons**: Icon library for consistent visual elements
 - **Font Integration**: Google Fonts (Inter) for typography
 - **CSS Processing**: PostCSS with Tailwind CSS and Autoprefixer
-- **Character Assets**: 9 unique character portraits and user avatar integrated
+- **Knight Assets**: 9 unique Knight portraits and user avatar integrated
 - **Logo Integration**: Custom Brutal Knights logo in sidebar header
-- **Typing Effect**: Custom TypingText component for animated champion responses
+- **Typing Effect**: Custom TypingText component for animated Knight responses
 - **Laser Grid Effects**: Animated grid overlays with moving scan lines and laser-like patterns
 - **Neon Glow Animations**: Cyberpunk-style glowing borders, shadows, and hover effects
 - **Modern Animations**: Smooth cubic-bezier transitions with scale and glow transformations
@@ -85,7 +85,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 
 ## Character System
 
-### Available Champions
+### Available Knights
 1. **Beefy Boy** - The Primal Devourer (Simple-minded, loyal, gleefully violent)
 2. **Tryhard Knight Guy** - The Privileged Blade (Noble perfectionist with self-doubt)
 3. **Siren** - The Cold Temptress (Icy manipulator with hidden emotional depth)
@@ -96,16 +96,16 @@ Brutal Knights is a character-based chat application that allows users to intera
 8. **Master of Escape** - The Wronged Shadow (Vengeful escape artist tormented by past)
 9. **Blind Guy** - The Drunken Seer (Blind brawler wise beneath the chaos)
 
-### Champion Features
-- Each champion has unique lore, personality, and visual assets
-- AI responses tailored to individual champion voice and mannerisms
+### Knight Features
+- Each Knight has unique lore, personality, and visual assets
+- AI responses tailored to individual Knight voice and mannerisms
 - Speech-only responses (no action descriptions or expressions)
 - Typing animation effect for immersive conversations
 
 ## Deployment Configuration
 
 ### Environment Variables Required
-- `ANTHROPIC_API_KEY`: Claude AI API key for character responses
+- `ANTHROPIC_API_KEY`: Claude AI API key for Knight responses
 - `DATABASE_URL`: PostgreSQL connection string (auto-configured in production)
 
 ### Deployment Steps
@@ -119,4 +119,4 @@ Brutal Knights is a character-based chat application that allows users to intera
 - All code is editable in the Replit workspace
 - Changes auto-sync to deployment when saved
 - Database schema changes handled through Drizzle migrations
-- Character data and assets easily modifiable in `client/src/lib/characters.ts`
+- Knight data and assets easily modifiable in `client/src/lib/characters.ts`
