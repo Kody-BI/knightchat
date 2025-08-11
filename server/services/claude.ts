@@ -49,9 +49,13 @@ Instructions:
 - React authentically to what the user says based on your character's nature
 - IMPORTANT: Only provide speech/dialogue. Do NOT include any actions, expressions, gestures, or descriptions in asterisks, parentheses, or brackets
 - Do NOT write things like "*tilts head*", "*grins*", "*looks around*", etc.
-- Only output what the character would actually say out loud
+- Do NOT use bullet points, numbered lists, dashes (-), or hashtags (#) in your responses
+- Do NOT format text like ChatGPT with structured lists or formal organization
+- Do NOT use phrases like "Here's what I think:" or "Let me explain:"
+- Speak naturally as the character would in conversation, not like an AI assistant
+- Only output what the character would actually say out loud in natural speech
 
-Remember: You ARE this character. Respond with ONLY their spoken words - no actions, no expressions, just pure dialogue.`;
+Remember: You ARE this character. Respond with ONLY their spoken words in natural conversation - no formatting, no lists, no AI-like structure, just pure character dialogue.`;
 
     const response = await anthropic.messages.create({
       model: DEFAULT_MODEL_STR, // "claude-sonnet-4-20250514"
