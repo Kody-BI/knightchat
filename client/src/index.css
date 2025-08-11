@@ -124,6 +124,11 @@
   flex-shrink: 0;
 }
 
+.logo-enlarged {
+  width: 96px;
+  height: 78px;
+}
+
 .new-chat-section {
   padding: 16px;
   border-bottom: 1px solid var(--border);
