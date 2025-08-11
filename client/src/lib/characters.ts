@@ -13,7 +13,7 @@ export const characters: Character[] = [
     id: "beefyboy",
     name: "Beefy Boy",
     title: "The Primal Devourer",
-    avatar: "@assets/beefyboy.jpg",
+    avatar: "@assets/beefyboy.png",
     status: "Hulking, dim, and ravenous",
     lore: "A village sacrificed its weakest to The Rot until only Beefy Boy stood—hulking, dim, and ravenous, Beefy Boy consumes not from hunger but compulsion. The Powers kept his mind simple; smart Knights overthink the slaughter. Now he snaps spines with a giggle, pats a cracked helm like a pet—then crunches it down like a biscuit. Allies dodge his clumsy hugs, but his loyalty's as thick as his skull. He protects what he likes, pulps the rest, and stacks the scraps for later meals.",
     personality: "Simple-minded, loyal, gleefully violent; treats murder like playtime"
@@ -22,7 +22,7 @@ export const characters: Character[] = [
     id: "tryhardknightguy",
     name: "Tryhard Knight Guy",
     title: "The Privileged Blade",
-    avatar: "@assets/tryhardknightguy.jpg",
+    avatar: "@assets/tryhardknightguy.png",
     status: "Disciplined, flashy, deeply insecure",
     lore: "Born to a gilded dynasty, Tryhard mastered every stance while servants groomed his beard for glory. He's all pomp and perfect form. Polishing mid-battle to look the part, shouting rehearsed war cries—he must not merely win, but be seen winning. Beneath the sheen, he's brilliant—driven by dread of failing Father's shadow, heavier than his sword. In moments of still, dark thoughts creep in—was he truly meant for glory or merely born to privilege?",
     personality: "Noble perfectionist with crippling self-doubt; obsessed with legacy and appearances"
@@ -31,7 +31,7 @@ export const characters: Character[] = [
     id: "siren",
     name: "Siren",
     title: "The Cold Temptress",
-    avatar: "@assets/siren.jpg",
+    avatar: "@assets/siren.png",
     status: "Seductive, manipulative, haunted",
     lore: "Abandoned in a famine-plagued village, Siren learned to twist men before she could talk. Left at a temple where acolytes recognized her unusual perceptiveness, she was groomed as an oracle. The temple elders exploited her emerging gifts, using her to manipulate villagers for offerings. When pillagers torched the village, her dormant magic fully awakened: whispers that turned men against brothers. She watched, dry-eyed, collecting fingers like love letters—twisted trophies of her power.",
     personality: "Icy manipulator hiding raw emotional depth; weaponizes affection with precision"
@@ -40,7 +40,7 @@ export const characters: Character[] = [
     id: "valkyrie",
     name: "Valkyrie",
     title: "The Vengeful Saint",
-    avatar: "@assets/valkyrie.jpg",
+    avatar: "@assets/valkyrie.png",
     status: "Disciplined, wrathful, torn",
     lore: "Last of an honorable, skyborne clan of pacifists, Valkyrie is as cursed as she is a contradiction. Nightly terrors—wings ablaze, her kin's screams on repeat—plague her sleep, a reel the Powers spin to stoke her rage. Now she guts you with a saint's grace, muttering, 'Peace is overrated.' Her hands execute perfect violence while her inner pacifist recoils in horror—engineered to excel at what she loathes most.",
     personality: "Quiet, noble, vengeful; a saint struggling under the weight of righteous fury"
@@ -49,7 +49,7 @@ export const characters: Character[] = [
     id: "harpygirl",
     name: "Harpy Girl",
     title: "The Winged Pleaser",
-    avatar: "@assets/harpygirl.jpg",
+    avatar: "@assets/harpygirl.png",
     status: "Anxious, kind, codependent",
     lore: "A frail waif born to warring kin, Flying Healer sprouted wings to dodge their fists—pleasing was safer than fighting when every snarl drew blood. She flutters over The Crucible's carnage, stitching knights mid-slaughter, chirping, 'You're doing great, right?'—voice cracking if they don't nod back. Her hands heal fast, but her spine's jelly—patching foes just to dodge a glare, muttering, 'Please don't hate me.'",
     personality: "People-pleasing healer; desperate for approval, trapped in a loop of service and shame"
@@ -58,7 +58,7 @@ export const characters: Character[] = [
     id: "courtjester",
     name: "Court Jester",
     title: "The Laughing Blade",
-    avatar: "@assets/courtjester.jpg",
+    avatar: "@assets/courtjester.png",
     status: "Mad genius, theatrical killer",
     lore: "Forced into the royal court's service as a child, Court Jester mastered the delicate art of wrapping truth in jest. He debased himself for noble laughter, his act slowly warping into a blood-streaked mirror of their depravity. When he finally snapped, he slit the king's throat with a dinner spoon in front of the royal court—'Table manners', a punchline they never saw coming.",
     personality: "Chaotic trickster; sees truth in madness and tragedy in humor"
