@@ -71,7 +71,7 @@ export default function ChatSidebar({
       <div className="sidebar-header">
         <div className="logo-container">
           <div className="title-with-logo">
-            <img src="/attached_assets/logo_1754758758332.png" alt="Brutal Knights Logo" className="logo-image logo-enlarged" />
+            <img src="/attached_assets/brutal_knights_logo_1754928388278.png" alt="Brutal Knights Logo" className="logo-image logo-enlarged" />
           </div>
         </div>
       </div>
