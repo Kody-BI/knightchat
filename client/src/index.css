@@ -418,20 +418,7 @@
   overflow: hidden;
 }
 
-.character-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    linear-gradient(rgba(0, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 15px 15px;
-  pointer-events: none;
-  opacity: 0.6;
-}
+
 
 .character-card:hover {
   background: var(--muted);
@@ -463,8 +450,7 @@
   border-color: var(--cyber-primary);
   transform: scale(1.05);
   box-shadow: 
-    0 0 20px rgba(0, 255, 255, 0.6),
-    inset 0 0 15px rgba(0, 255, 255, 0.2);
+    0 0 20px rgba(0, 255, 255, 0.6);
 }
 
 .character-card-name {
@@ -671,8 +657,7 @@
   object-fit: cover;
   border: 3px solid var(--cyber-primary);
   box-shadow: 
-    0 0 20px rgba(0, 255, 255, 0.5),
-    inset 0 0 15px rgba(0, 255, 255, 0.1);
+    0 0 20px rgba(0, 255, 255, 0.5);
 }
 
 .intro-text {
