@@ -505,6 +505,77 @@
   cursor: not-allowed;
 }
 
+/* Conversation header styles */
+.conversation-header {
+  padding: 40px 20px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.conversation-intro {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.intro-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--medieval-gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.intro-text {
+  text-align: center;
+  max-width: 500px;
+}
+
+.intro-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--medieval-gold);
+  margin: 0 0 8px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.intro-subtitle {
+  font-size: 18px;
+  color: var(--muted-foreground);
+  font-style: italic;
+  margin: 0 0 16px 0;
+}
+
+.intro-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--foreground);
+  margin: 0 0 20px 0;
+  opacity: 0.9;
+  max-height: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+}
+
+.intro-prompt {
+  font-size: 16px;
+  color: var(--medieval-gold);
+  font-weight: 500;
+  padding: 12px 24px;
+  background: rgba(139, 69, 19, 0.1);
+  border: 1px solid var(--medieval-gold);
+  border-radius: 8px;
+  backdrop-filter: blur(4px);
+}
+
 /* Mobile responsiveness preserved */
 @media (max-width: 768px) {
   .sidebar {
@@ -555,6 +626,35 @@
   .input-container {
     max-width: 100%;
     padding: 16px;
+  }
+
+  /* Mobile conversation header */
+  .conversation-header {
+    padding: 24px 16px;
+  }
+
+  .intro-avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .intro-title {
+    font-size: 24px;
+  }
+
+  .intro-subtitle {
+    font-size: 16px;
+  }
+
+  .intro-description {
+    font-size: 13px;
+    max-height: 100px;
+    -webkit-line-clamp: 3;
+  }
+
+  .intro-prompt {
+    font-size: 14px;
+    padding: 10px 16px;
   }
 
   .characters-grid {

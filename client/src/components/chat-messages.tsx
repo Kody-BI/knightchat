@@ -32,6 +32,30 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
 
   return (
     <div className="chat-messages">
+      {/* Conversation header for empty chats */}
+      {messages.length === 0 && character && (
+        <div className="conversation-header">
+          <div className="conversation-intro">
+            <img 
+              src={character.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar_1754929075510.png'} 
+              alt={character.name} 
+              className="intro-avatar"
+              onError={(e) => {
+                (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar_1754929075510.png';
+              }}
+            />
+            <div className="intro-text">
+              <h2 className="intro-title">{character.name}</h2>
+              <p className="intro-subtitle">{character.title}</p>
+              <p className="intro-description">{character.lore}</p>
+              <div className="intro-prompt">
+                Start a conversation with this brutal warrior...
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      
       {messages.map((message) => (
         <div
           key={message.id}
