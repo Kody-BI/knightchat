@@ -623,3 +623,19 @@
     opacity: 0;
   }
 }
+
+/* Loading dots animation */
+.loading-dots {
+  animation: pulse 1.5s ease-in-out infinite;
+  color: var(--muted-foreground);
+  font-style: italic;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}

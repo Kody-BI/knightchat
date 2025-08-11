@@ -5,6 +5,7 @@ import { sendMessage } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
 import { Send } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { nanoid } from "nanoid";
 
 interface MessageInputProps {
   chatId?: string;
@@ -38,21 +39,89 @@ export default function MessageInput({ chatId, characterId, show }: MessageInput
 
       return sendMessage(messageHistory, characterId, chatId);
     },
-    onSuccess: (response) => {
+    onMutate: async (content: string) => {
+      // Cancel any outgoing refetches
+      await queryClient.cancelQueries({ queryKey: ["/api/chats", chatId] });
+
+      // Snapshot the previous value
+      const previousData = queryClient.getQueryData(["/api/chats", chatId]);
+
+      // Create optimistic user message
+      const userMessage = {
+        id: nanoid(),
+        role: "user" as const,
+        content,
+        createdAt: new Date().toISOString(),
+      };
+
+      // Create loading placeholder for champion response
+      const loadingMessage = {
+        id: `loading-${nanoid()}`,
+        role: "assistant" as const,
+        content: "...",
+        createdAt: new Date().toISOString(),
+        isLoading: true,
+      };
+
+      // Optimistically update the cache
+      if (chatId) {
+        queryClient.setQueryData(["/api/chats", chatId], (old: any) => {
+          if (!old) return old;
+          return {
+            ...old,
+            messages: [...old.messages, userMessage, loadingMessage]
+          };
+        });
+      }
+
+      return { previousData, userMessage, loadingMessage };
+    },
+    onSuccess: (response, content, context) => {
       // Update the URL if we got a new chat ID
       if (response.chatId && !chatId) {
         setLocation(`/chat/${response.chatId}`);
       }
       
-      // Invalidate and refetch chat data
+      // Remove the loading message and replace with actual response
+      const currentChatId = response.chatId || chatId;
+      if (currentChatId && context) {
+        queryClient.setQueryData(["/api/chats", currentChatId], (old: any) => {
+          if (!old) return old;
+          
+          // Remove the loading message and add the real response
+          const messagesWithoutLoading = old.messages.filter((msg: any) => 
+            msg.id !== context.loadingMessage.id
+          );
+          
+          // Add the actual assistant response
+          const actualResponse = {
+            id: nanoid(),
+            role: "assistant" as const,
+            content: response.message,
+            createdAt: new Date().toISOString(),
+          };
+          
+          return {
+            ...old,
+            messages: [...messagesWithoutLoading, actualResponse]
+          };
+        });
+      }
+      
+      // Invalidate and refetch chat data for consistency
       queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
-      if (response.chatId) {
-        queryClient.invalidateQueries({ queryKey: ["/api/chats", response.chatId] });
+      if (currentChatId) {
+        queryClient.invalidateQueries({ queryKey: ["/api/chats", currentChatId] });
       }
       
       setMessage("");
     },
-    onError: (error) => {
+    onError: (error, content, context) => {
+      // Revert to previous state on error
+      if (chatId && context?.previousData) {
+        queryClient.setQueryData(["/api/chats", chatId], context.previousData);
+      }
+      
       toast({
         title: "Error",
         description: error.message || "Failed to send message",

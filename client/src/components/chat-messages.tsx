@@ -63,7 +63,11 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
             </div>
             <div className="message-content">
               {message.role === "assistant" ? (
-                <TypingText text={message.content} delay={500} speed={30} />
+                (message as any).isLoading ? (
+                  <span className="loading-dots">...</span>
+                ) : (
+                  <TypingText text={message.content} delay={500} speed={30} />
+                )
               ) : (
                 message.content
               )}
