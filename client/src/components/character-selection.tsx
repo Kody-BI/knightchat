@@ -7,7 +7,7 @@ interface CharacterSelectionProps {
 export default function CharacterSelection({ onCharacterSelect }: CharacterSelectionProps) {
   return (
     <div className="character-selection">
-      <h2>Select a Warrior to Chat With</h2>
+      <h2>Select a Champion to Chat With</h2>
       <div className="characters-grid">
         {characters.map((character) => (
           <div
