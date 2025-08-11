@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { characters } from "@/lib/characters";
 import type { Message } from "@shared/schema";
 import TypingText from "./typing-text";
+import LoadingDots from "./loading-dots";
 
 interface ChatMessagesProps {
   chatId?: string;
@@ -64,7 +65,7 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
             <div className="message-content">
               {message.role === "assistant" ? (
                 (message as any).isLoading ? (
-                  <span className="loading-dots">...</span>
+                  <LoadingDots />
                 ) : (
                   <TypingText text={message.content} delay={500} speed={30} />
                 )
