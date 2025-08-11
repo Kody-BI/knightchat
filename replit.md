@@ -9,7 +9,8 @@ Brutal Knights is a character-based chat application that allows users to intera
 - Preferred communication style: Simple, everyday language
 - AI should output speech only (no actions, expressions, or descriptions)
 - Champion replies should have typing effect with 0.5 second delay
-- All existing frontend files preserved without modifications
+- Modern UI redesign with purple/blue gradient color palette implemented
+- Glassmorphism effects and smooth animations throughout interface
 
 ## System Architecture
 
@@ -62,6 +63,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 - **Build System**: ESBuild for server-side bundling and Vite for client-side builds
 
 ### UI and Styling
+- **Modern Design System**: Purple/blue gradient color palette with glassmorphism effects
 - **Radix UI**: Comprehensive primitive components for accessibility and functionality
 - **Lucide Icons**: Icon library for consistent visual elements
 - **Font Integration**: Google Fonts (Inter) for typography
@@ -69,6 +71,8 @@ Brutal Knights is a character-based chat application that allows users to intera
 - **Character Assets**: 9 unique character portraits and user avatar integrated
 - **Logo Integration**: Custom Brutal Knights logo in sidebar header
 - **Typing Effect**: Custom TypingText component for animated champion responses
+- **Modern Animations**: Smooth cubic-bezier transitions and hover effects
+- **Enhanced Shadows**: Layered box-shadows with blur effects for depth
 
 ### Utility Libraries
 - **Date Handling**: date-fns for timestamp formatting and manipulation

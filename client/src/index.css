@@ -5,59 +5,61 @@
 @tailwind utilities;
 
 :root {
-  /* Dark theme colors matching the original design */
-  --background: hsl(0, 0%, 13%);
-  --foreground: hsl(0, 0%, 93%);
-  --card: hsl(0, 0%, 9%);
-  --card-foreground: hsl(0, 0%, 93%);
-  --popover: hsl(0, 0%, 13%);
-  --popover-foreground: hsl(0, 0%, 93%);
-  --primary: hsl(158, 73%, 44%);
+  /* Modern redesigned color palette */
+  --background: hsl(240, 14%, 9%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 15%, 11%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(240, 14%, 9%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  --primary: hsl(280, 100%, 70%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 18%);
-  --secondary-foreground: hsl(0, 0%, 93%);
-  --muted: hsl(0, 0%, 18%);
-  --muted-foreground: hsl(220, 5%, 56%);
-  --accent: hsl(0, 0%, 18%);
-  --accent-foreground: hsl(158, 73%, 44%);
+  --secondary: hsl(240, 10%, 15%);
+  --secondary-foreground: hsl(0, 0%, 90%);
+  --muted: hsl(240, 8%, 20%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --accent: hsl(240, 10%, 15%);
+  --accent-foreground: hsl(280, 100%, 70%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(0, 0%, 18%);
-  --input: hsl(0, 0%, 18%);
-  --ring: hsl(158, 73%, 44%);
+  --border: hsl(240, 8%, 18%);
+  --input: hsl(240, 8%, 20%);
+  --ring: hsl(280, 100%, 70%);
   
-  /* Custom colors for medieval theme */
-  --medieval-dark: hsl(0, 0%, 13%);
-  --medieval-brown: hsl(0, 0%, 9%);
-  --medieval-gold: hsl(158, 73%, 44%);
-  --medieval-bronze: hsl(25, 61%, 31%);
-  --medieval-ember: hsl(14, 100%, 60%);
-  --medieval-purple: hsl(258, 90%, 58%);
+  /* Modern theme colors */
+  --modern-primary: hsl(280, 100%, 70%);
+  --modern-secondary: hsl(200, 100%, 60%);
+  --modern-accent: hsl(45, 100%, 75%);
+  --modern-surface: hsl(240, 15%, 11%);
+  --modern-surface-elevated: hsl(240, 12%, 16%);
+  --modern-text-primary: hsl(0, 0%, 98%);
+  --modern-text-secondary: hsl(240, 5%, 65%);
+  --modern-border: hsl(240, 8%, 25%);
   
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --radius: 0.75rem;
+  --radius: 1rem;
 }
 
 .dark {
-  --background: hsl(0, 0%, 13%);
-  --foreground: hsl(0, 0%, 93%);
-  --card: hsl(0, 0%, 9%);
-  --card-foreground: hsl(0, 0%, 93%);
-  --popover: hsl(0, 0%, 13%);
-  --popover-foreground: hsl(0, 0%, 93%);
-  --primary: hsl(158, 73%, 44%);
+  --background: hsl(240, 14%, 9%);
+  --foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 15%, 11%);
+  --card-foreground: hsl(0, 0%, 95%);
+  --popover: hsl(240, 14%, 9%);
+  --popover-foreground: hsl(0, 0%, 95%);
+  --primary: hsl(280, 100%, 70%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 18%);
-  --secondary-foreground: hsl(0, 0%, 93%);
-  --muted: hsl(0, 0%, 18%);
-  --muted-foreground: hsl(220, 5%, 56%);
-  --accent: hsl(0, 0%, 18%);
-  --accent-foreground: hsl(158, 73%, 44%);
+  --secondary: hsl(240, 10%, 15%);
+  --secondary-foreground: hsl(0, 0%, 90%);
+  --muted: hsl(240, 8%, 20%);
+  --muted-foreground: hsl(240, 5%, 65%);
+  --accent: hsl(240, 10%, 15%);
+  --accent-foreground: hsl(280, 100%, 70%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(0, 0%, 18%);
-  --input: hsl(0, 0%, 18%);
-  --ring: hsl(158, 73%, 44%);
+  --border: hsl(240, 8%, 18%);
+  --input: hsl(240, 8%, 20%);
+  --ring: hsl(280, 100%, 70%);
 }
 
 @layer base {
@@ -82,12 +84,14 @@
 }
 
 .sidebar {
-  width: 260px;
-  background: var(--medieval-brown);
-  border-right: 1px solid var(--border);
+  width: 280px;
+  background: linear-gradient(180deg, var(--modern-surface) 0%, var(--modern-surface-elevated) 100%);
+  border-right: 1px solid var(--modern-border);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
 }
 
 .sidebar-header {
@@ -136,21 +140,24 @@
 
 .new-chat-btn {
   width: 100%;
-  padding: 12px 16px;
-  background: transparent;
-  border: 1px solid var(--muted-foreground);
-  border-radius: 6px;
-  color: var(--foreground);
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--modern-primary) 0%, var(--modern-secondary) 100%);
+  border: none;
+  border-radius: 12px;
+  color: white;
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   font-size: 14px;
-  transition: all 0.2s;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(139, 69, 255, 0.3);
 }
 
 .new-chat-btn:hover {
-  background: var(--muted);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(139, 69, 255, 0.4);
 }
 
 .chat-history {
@@ -160,31 +167,32 @@
 }
 
 .chat-item {
-  padding: 14px 18px;
-  margin-bottom: 10px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
   border-radius: 16px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: var(--card);
-  border: 2px solid var(--border);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  gap: 14px;
+  background: var(--modern-surface-elevated);
+  border: 1px solid var(--modern-border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .chat-item:hover {
   background: var(--muted);
-  border-color: var(--medieval-gold);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(25, 195, 125, 0.15);
+  border-color: var(--modern-primary);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(139, 69, 255, 0.2);
 }
 
 .chat-item.active {
-  background: var(--secondary);
-  border-color: var(--medieval-gold);
-  box-shadow: 0 4px 12px rgba(25, 195, 125, 0.25);
+  background: linear-gradient(135deg, var(--modern-primary) 0%, var(--modern-secondary) 100%);
+  border-color: var(--modern-primary);
+  color: white;
+  box-shadow: 0 8px 20px rgba(139, 69, 255, 0.3);
 }
 
 .chat-item-content {
@@ -299,27 +307,29 @@
 }
 
 .character-card {
-  background: var(--muted);
-  border: 1px solid var(--muted-foreground);
-  border-radius: 16px;
-  padding: 20px;
+  background: var(--modern-surface-elevated);
+  border: 1px solid var(--modern-border);
+  border-radius: 20px;
+  padding: 24px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 16px;
-  min-height: 260px;
+  gap: 18px;
+  min-height: 280px;
   width: 100%;
   position: relative;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 .character-card:hover {
-  background: var(--secondary);
-  border-color: var(--medieval-gold);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(25, 195, 125, 0.2);
+  background: var(--muted);
+  border-color: var(--modern-primary);
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(139, 69, 255, 0.25);
 }
 
 .character-card-avatar {
@@ -340,9 +350,9 @@
 }
 
 .character-card:hover .character-card-avatar {
-  border-color: var(--medieval-gold);
+  border-color: var(--modern-primary);
   transform: scale(1.05);
-  box-shadow: 0 8px 20px rgba(25, 195, 125, 0.4);
+  box-shadow: 0 8px 20px rgba(139, 69, 255, 0.4);
 }
 
 .character-card-name {
@@ -361,7 +371,7 @@
 
 .character-card-action {
   font-size: 14px;
-  color: var(--medieval-gold);
+  color: var(--modern-primary);
   font-weight: 500;
 }
 
@@ -382,11 +392,12 @@
 }
 
 .user-message {
-  background: var(--medieval-purple);
+  background: linear-gradient(135deg, var(--modern-primary) 0%, var(--modern-secondary) 100%);
+  border: 2px solid var(--modern-primary);
 }
 
 .character-message {
-  border: 2px solid var(--medieval-gold);
+  border: 2px solid var(--modern-primary);
 }
 
 .message-wrapper {
@@ -416,18 +427,23 @@
 .message-content {
   line-height: 1.6;
   color: var(--foreground);
-  background: var(--muted);
-  padding: 12px 16px;
-  border-radius: 12px;
+  background: var(--modern-surface-elevated);
+  padding: 14px 18px;
+  border-radius: 16px;
   border-top-left-radius: 4px;
+  border: 1px solid var(--modern-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .message.user .message-content {
-  background: var(--medieval-purple);
+  background: linear-gradient(135deg, var(--modern-primary) 0%, var(--modern-secondary) 100%);
+  color: white;
   border-top-right-radius: 4px;
-  border-top-left-radius: 12px;
+  border-top-left-radius: 16px;
   margin-left: auto;
   max-width: 70%;
+  border: 1px solid var(--modern-primary);
+  box-shadow: 0 4px 12px rgba(139, 69, 255, 0.2);
 }
 
 .message.user {
@@ -483,21 +499,23 @@
   position: absolute;
   right: 12px;
   bottom: 12px;
-  background: var(--medieval-gold);
+  background: linear-gradient(135deg, var(--modern-primary) 0%, var(--modern-secondary) 100%);
   border: none;
-  border-radius: 6px;
-  width: 32px;
-  height: 32px;
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
-  transition: background 0.2s;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(139, 69, 255, 0.3);
 }
 
 .send-btn:hover {
-  background: hsl(158, 73%, 39%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(139, 69, 255, 0.5);
 }
 
 .send-btn:disabled {
@@ -525,10 +543,10 @@
 .intro-avatar {
   width: 120px;
   height: 120px;
-  border-radius: 16px;
+  border-radius: 20px;
   object-fit: cover;
-  border: 4px solid var(--medieval-gold);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 3px solid var(--modern-primary);
+  box-shadow: 0 8px 25px rgba(139, 69, 255, 0.3);
 }
 
 .intro-text {
@@ -537,11 +555,13 @@
 }
 
 .intro-title {
-  font-size: 28px;
-  font-weight: bold;
-  color: var(--medieval-gold);
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--modern-primary) 0%, var(--modern-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin: 0 0 8px 0;
-  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  text-shadow: none;
 }
 
 .intro-subtitle {
