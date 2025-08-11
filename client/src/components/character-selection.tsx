@@ -20,7 +20,7 @@ export default function CharacterSelection({ onCharacterSelect }: CharacterSelec
               alt={character.name} 
               className="character-card-avatar"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar_1754929075510.png';
+                (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar.png';
               }}
             />
             <div className="character-card-name">{character.name}</div>

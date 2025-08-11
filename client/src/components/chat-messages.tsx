@@ -37,11 +37,11 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
         <div className="conversation-header">
           <div className="conversation-intro">
             <img 
-              src={character.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar_1754929075510.png'} 
+              src={character.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png'} 
               alt={character.name} 
               className="intro-avatar"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar_1754929075510.png';
+                (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar.png';
               }}
             />
             <div className="intro-text">
@@ -60,17 +60,17 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
         >
           {message.role === "user" ? (
             <img 
-              src="/attached_assets/user-placeholder-avatar_1754929075510.png" 
+              src="/attached_assets/user-placeholder-avatar.png" 
               alt="You" 
               className="message-avatar user-message"
             />
           ) : (
             <img 
-              src={character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar_1754929075510.png'} 
+              src={character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png'} 
               alt={character?.name || "Character"} 
               className="message-avatar character-message"
               onError={(e) => {
-                (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar_1754929075510.png';
+                (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar.png';
               }}
             />
           )}
