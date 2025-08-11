@@ -11,9 +11,10 @@ interface MessageInputProps {
   chatId?: string;
   characterId?: string;
   show: boolean;
+  onOptimisticMessage?: (userMessage: any, loadingMessage: any) => void;
 }
 
-export default function MessageInput({ chatId, characterId, show }: MessageInputProps) {
+export default function MessageInput({ chatId, characterId, show, onOptimisticMessage }: MessageInputProps) {
   const [message, setMessage] = useState("");
   const [, setLocation] = useLocation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -72,18 +73,9 @@ export default function MessageInput({ chatId, characterId, show }: MessageInput
             messages: [...old.messages, userMessage, loadingMessage]
           };
         });
-      } else {
-        // For new conversations, create a temporary optimistic chat
-        const tempChatId = `temp-${nanoid()}`;
-        queryClient.setQueryData(["/api/chats", tempChatId], {
-          chat: {
-            id: tempChatId,
-            title: `Chat with ${characterId}`,
-            characterId,
-            createdAt: new Date().toISOString(),
-          },
-          messages: [userMessage, loadingMessage]
-        });
+      } else if (onOptimisticMessage) {
+        // For new conversations, notify parent component
+        onOptimisticMessage(userMessage, loadingMessage);
       }
 
       return { previousData, userMessage, loadingMessage };

@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useParams } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import CharacterSelection from "@/components/character-selection";
 import ChatSidebar from "@/components/chat-sidebar";
 import ChatMessages from "@/components/chat-messages";
@@ -13,12 +13,24 @@ export default function ChatPage() {
   const isMobile = useIsMobile();
   const [selectedCharacterId, setSelectedCharacterId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [optimisticMessages, setOptimisticMessages] = useState<any[]>([]);
 
   const { data: chatData } = useQuery({
     queryKey: ["/api/chats", chatId],
     queryFn: () => getChatWithMessages(chatId!),
     enabled: !!chatId,
   });
+
+  const handleOptimisticMessage = (userMessage: any, loadingMessage: any) => {
+    setOptimisticMessages([userMessage, loadingMessage]);
+  };
+
+  // Clear optimistic messages when we have real chat data
+  useEffect(() => {
+    if (chatData && optimisticMessages.length > 0) {
+      setOptimisticMessages([]);
+    }
+  }, [chatData]);
 
   const handleCharacterSelect = (characterId: string) => {
     setSelectedCharacterId(characterId);
@@ -65,12 +77,13 @@ export default function ChatPage() {
             <ChatMessages
               chatId={chatId}
               characterId={selectedCharacterId || chatData?.chat?.characterId}
-              messages={chatData?.messages || []}
+              messages={chatData?.messages || optimisticMessages}
             />
             <MessageInput
               chatId={chatId}
               characterId={selectedCharacterId || chatData?.chat?.characterId}
               show={!!selectedCharacterId || !!chatId}
+              onOptimisticMessage={handleOptimisticMessage}
             />
           </>
         )}
