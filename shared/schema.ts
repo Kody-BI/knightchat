@@ -41,7 +41,7 @@ export const chatRequestSchema = z.object({
     content: z.string(),
   })),
   characterId: z.string(),
-  chatId: z.string().optional(),
+  chatId: z.string().nullable().optional(),
 });
 
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
