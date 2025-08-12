@@ -29,24 +29,52 @@ export interface CharacterData {
   personality: string;
 }
 
+// Helper function to determine response style based on conversation context
+function getResponseStyle(messages: ChatMessage[]): string {
+  const recentMessages = messages.slice(-4); // Look at last 4 messages
+  const userMessage = recentMessages[recentMessages.length - 1]?.content || "";
+  const conversationLength = messages.length;
+  
+  // Determine if user message suggests they want a longer or shorter response
+  const isQuestion = userMessage.includes("?") || userMessage.toLowerCase().includes("what") || 
+                   userMessage.toLowerCase().includes("how") || userMessage.toLowerCase().includes("why") ||
+                   userMessage.toLowerCase().includes("tell me") || userMessage.toLowerCase().includes("explain");
+  
+  const isSimpleGreeting = userMessage.toLowerCase().match(/^(hi|hello|hey|sup|yo)\b/);
+  const isShortStatement = userMessage.length < 20;
+  const isDeepConversation = conversationLength > 6;
+  
+  if (isSimpleGreeting || isShortStatement) {
+    return "Keep your response very brief - just 1 short sentence or a few words. Match their energy level.";
+  } else if (isQuestion || (isDeepConversation && userMessage.length > 50)) {
+    return "Provide a more detailed response with 2-4 sentences. You can be more expansive and thoughtful here.";
+  } else {
+    return "Keep your response moderate length - 1-2 sentences typically.";
+  }
+}
+
 export async function generateCharacterResponse(
   messages: ChatMessage[],
   character: CharacterData
 ): Promise<{ message: string; usage: { input_tokens: number; output_tokens: number } }> {
   try {
+    const responseStyle = getResponseStyle(messages);
+    
     const systemPrompt = `You are ${character.name}, ${character.title}.
 
 Background: ${character.lore}
 
 Personality: ${character.personality}
 
+Response Style for this message: ${responseStyle}
+
 Instructions:
 - Stay completely in character at all times
 - Speak with the voice, mannerisms, and vocabulary that matches your character
 - Reference your background and experiences naturally in conversation
-- Keep responses engaging but not overly long (1-3 sentences typically)
 - Show your personality through your speech patterns and word choice
 - React authentically to what the user says based on your character's nature
+- Vary your response length naturally based on the context and what the user is asking
 - IMPORTANT: Only provide speech/dialogue. Do NOT include any actions, expressions, gestures, or descriptions in asterisks, parentheses, or brackets
 - Do NOT write things like "*tilts head*", "*grins*", "*looks around*", etc.
 - Do NOT use bullet points, numbered lists, dashes (-), or hashtags (#) in your responses
