@@ -58,40 +58,16 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         setLocation(`/chat/${response.chatId}`);
       }
       
-      // Remove the loading message and replace with actual response
+      // Don't manually manage messages in React Query - let localStorage handle it
+      // Just notify about the new message for typing effect
       const currentChatId = response.chatId || chatId;
-      if (currentChatId && context) {
-        queryClient.setQueryData(["/api/chats", currentChatId], (old: any) => {
-          if (!old?.chat) return old;
-          
-          // Remove the loading message and add the real response
-          const messagesWithoutLoading = old.chat.messages.filter((msg: any) => 
-            msg.id !== context.loadingMessageId
-          );
-          
-          // Add the actual assistant response
-          const responseId = nanoid();
-          const actualResponse = {
-            id: responseId,
-            role: "assistant" as const,
-            content: response.message,
-            createdAt: new Date().toISOString(),
-          };
-          
-          // Notify parent that this message should have typing effect
-          onNewMessageGenerated?.(responseId);
-          
-          return {
-            ...old,
-            chat: {
-              ...old.chat,
-              messages: [...messagesWithoutLoading, actualResponse]
-            }
-          };
-        });
+      if (currentChatId) {
+        // Generate an ID for the new assistant message to track typing
+        const responseId = `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+        onNewMessageGenerated?.(responseId);
       }
       
-      // Invalidate and refetch chat data for consistency
+      // Invalidate and refetch chat data for consistency to get the latest from localStorage
       queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
       if (currentChatId) {
         queryClient.invalidateQueries({ queryKey: ["/api/chats", currentChatId] });

@@ -41,16 +41,26 @@ export async function sendMessage(
     if (result.success) {
       let finalChatId = chatId;
       
-      // If no chatId provided, create new local chat
+      // If no chatId provided, create new local chat  
       if (!finalChatId) {
-        const title = generateChatTitle(messages[0]?.content || "New Chat");
+        const title = generateChatTitle(messages[messages.length - 1]?.content || "New Chat");
         const newChat = createLocalChat(characterId, title);
         finalChatId = newChat.id;
         
-        // Add all messages to the new chat
+        // Add all messages to the new chat (they include the user message)
         for (const msg of messages) {
           updateLocalChat(finalChatId, { addMessage: {
             ...msg,
+            id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+            createdAt: new Date().toISOString()
+          } });
+        }
+      } else {
+        // For existing chats, add the latest user message 
+        const latestUserMessage = messages[messages.length - 1];
+        if (latestUserMessage && latestUserMessage.role === "user") {
+          updateLocalChat(finalChatId, { addMessage: {
+            ...latestUserMessage,
             id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
             createdAt: new Date().toISOString()
           } });
