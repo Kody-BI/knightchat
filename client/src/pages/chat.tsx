@@ -38,6 +38,13 @@ export default function ChatPage() {
     setNewlyGeneratedMessageId(null);
   }, [chatId]);
 
+  // Clear selectedCharacterId when switching to an existing chat to prevent character conflicts
+  useEffect(() => {
+    if (chatId && chatData?.chat?.characterId) {
+      setSelectedCharacterId(null);
+    }
+  }, [chatId, chatData?.chat?.characterId]);
+
   const handleCharacterSelect = (characterId: string) => {
     setSelectedCharacterId(characterId);
   };
@@ -70,7 +77,7 @@ export default function ChatPage() {
       <ChatSidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        selectedCharacterId={selectedCharacterId || chatData?.chat?.characterId}
+        selectedCharacterId={chatData?.chat?.characterId || selectedCharacterId}
         onBackToCharacters={handleBackToCharacters}
       />
 
@@ -82,13 +89,13 @@ export default function ChatPage() {
           <>
             <ChatMessages
               chatId={chatId}
-              characterId={selectedCharacterId || chatData?.chat?.characterId}
+              characterId={chatData?.chat?.characterId || selectedCharacterId}
               messages={chatData?.chat?.messages || optimisticMessages}
               newlyGeneratedMessageId={newlyGeneratedMessageId || undefined}
             />
             <MessageInput
               chatId={chatId}
-              characterId={selectedCharacterId || chatData?.chat?.characterId}
+              characterId={chatData?.chat?.characterId || selectedCharacterId}
               show={!!selectedCharacterId || !!chatId}
               onOptimisticMessage={handleOptimisticMessage}
               onNewMessageGenerated={setNewlyGeneratedMessageId}
