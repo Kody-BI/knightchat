@@ -19,13 +19,16 @@ export default function TypingText({ text, delay = 500, speed = 30, onComplete }
   const dynamicSpeed = speed === 30 ? calculateSpeed(text.length) : speed;
   const [displayedText, setDisplayedText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
+  const [hasStarted, setHasStarted] = useState(false);
 
   useEffect(() => {
     setDisplayedText("");
     setIsTyping(false);
+    setHasStarted(false);
     
     // Start typing after delay
     const startTimer = setTimeout(() => {
+      setHasStarted(true);
       setIsTyping(true);
       let index = 0;
       
@@ -52,7 +55,7 @@ export default function TypingText({ text, delay = 500, speed = 30, onComplete }
 
   return (
     <span>
-      {displayedText}
+      {hasStarted ? displayedText : ""}
       {isTyping && <span className="typing-cursor">|</span>}
     </span>
   );
