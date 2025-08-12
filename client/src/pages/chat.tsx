@@ -24,6 +24,9 @@ export default function ChatPage() {
 
   const handleOptimisticMessage = (userMessage: any, loadingMessage: any) => {
     setOptimisticMessages([userMessage, loadingMessage]);
+    // For new conversations, set up typing effect tracking for the loading message
+    // This will be replaced with the real message ID when the response comes
+    setNewlyGeneratedMessageId(loadingMessage.id);
   };
 
   // Clear optimistic messages when we have real chat data

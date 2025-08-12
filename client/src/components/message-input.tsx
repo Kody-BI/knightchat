@@ -58,10 +58,22 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         setLocation(`/chat/${response.chatId}`);
       }
       
-      // Notify about the new message for typing effect using the actual assistant message ID
+      // For the typing effect, we need to trigger it after localStorage update
+      // Use a slight delay to ensure the new message is in localStorage and React Query cache
       const currentChatId = response.chatId || chatId;
-      if (currentChatId && response.assistantMessageId) {
-        onNewMessageGenerated?.(response.assistantMessageId);
+      if (currentChatId) {
+        setTimeout(() => {
+          // Find the most recent assistant message in localStorage to trigger typing
+          const chat = queryClient.getQueryData(["/api/chats", currentChatId]) as any;
+          if (chat?.chat?.messages) {
+            const lastAssistantMessage = chat.chat.messages
+              .filter((msg: any) => msg.role === "assistant")
+              .pop();
+            if (lastAssistantMessage?.id) {
+              onNewMessageGenerated?.(lastAssistantMessage.id);
+            }
+          }
+        }, 100);
       }
       
       // Invalidate and refetch chat data for consistency to get the latest from localStorage
