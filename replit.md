@@ -9,7 +9,6 @@ Brutal Knights is a character-based chat application that allows users to intera
 - Preferred communication style: Simple, everyday language
 - AI should output speech only (no actions, expressions, or descriptions)
 - Knight replies should have typing effect with 0.5 second delay
-- AI responses should vary in length: short replies for greetings/brief messages, longer responses for questions/deep conversations
 - Cyberpunk UI redesign with grid-like laser design elements implemented
 - Cyan/purple color palette with neon glow effects and animated grid patterns
 - Glassmorphism effects and smooth animations throughout interface
