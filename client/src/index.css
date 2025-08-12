@@ -440,7 +440,7 @@
   align-items: center;
   text-align: center;
   gap: 12px;
-  min-height: 200px;
+  min-height: 450px;
   width: 100%;
   position: relative;
   backdrop-filter: blur(10px);
@@ -462,8 +462,8 @@
 }
 
 .character-card-avatar {
-  width: 100px;
-  height: 100px;
+  width: 250px;
+  height: 250px;
   border-radius: 16px;
   object-fit: cover;
   border: 3px solid var(--muted-foreground);
@@ -946,7 +946,7 @@
   }
   
   .character-card {
-    min-height: 300px;
+    min-height: 400px;
     padding: 16px;
   }
   
@@ -957,8 +957,8 @@
   }
   
   .character-card-avatar {
-    width: 100px;
-    height: 100px;
+    width: 200px;
+    height: 200px;
     font-size: 28px;
   }
 }
