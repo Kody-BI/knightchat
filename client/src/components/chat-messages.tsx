@@ -14,6 +14,7 @@ interface ChatMessagesProps {
 export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
+  const [hiddenMessageContent, setHiddenMessageContent] = useState<Map<string, string>>(new Map());
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -22,6 +23,16 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Store content of messages that should be hidden until typing reveals them
+  useEffect(() => {
+    if (newlyGeneratedMessageId) {
+      const newMessage = messages.find(msg => msg.id === newlyGeneratedMessageId);
+      if (newMessage && newMessage.role === "assistant" && !hiddenMessageContent.has(newlyGeneratedMessageId)) {
+        setHiddenMessageContent(prev => new Map(prev).set(newlyGeneratedMessageId, newMessage.content));
+      }
+    }
+  }, [newlyGeneratedMessageId, messages]);
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
@@ -92,21 +103,25 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                 (message as any).isLoading ? (
                   <LoadingDots />
                 ) : (
-                  // Only use typing effect for newly generated messages that haven't completed typing yet
-                  // Also check if this is a loading message being replaced by real content
-                  (newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '')) ||
-                  (newlyGeneratedMessageId && newlyGeneratedMessageId.startsWith('loading-') && (message as any).isLoading) ? (
+                  // Show typing effect for newly generated messages, instant display for existing ones
+                  newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
                     <TypingText 
-                      text={message.content} 
-                      delay={500} 
+                      text={hiddenMessageContent.get(message.id || '') || message.content} 
+                      delay={100} 
                       speed={30}
                       onComplete={() => {
                         if (message.id) {
                           setTypingCompletedIds(prev => new Set(prev).add(message.id!));
+                          setHiddenMessageContent(prev => {
+                            const newMap = new Map(prev);
+                            newMap.delete(message.id!);
+                            return newMap;
+                          });
                         }
                       }}
                     />
                   ) : (
+                    // For existing messages or completed typing, show content instantly
                     message.content
                   )
                 )
