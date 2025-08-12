@@ -93,7 +93,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                   <LoadingDots />
                 ) : (
                   // Only use typing effect for newly generated messages that haven't completed typing yet
-                  message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
+                  newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
                     <TypingText 
                       text={message.content} 
                       delay={500} 

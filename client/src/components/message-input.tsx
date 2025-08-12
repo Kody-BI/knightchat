@@ -121,6 +121,8 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           };
         });
       } else if (onOptimisticMessage) {
+        // For new chats, trigger typing effect with loading message ID initially
+        // The real message ID will be set when the response comes back
         onOptimisticMessage(userMessage, loadingMessage);
       }
 

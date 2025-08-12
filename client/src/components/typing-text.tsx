@@ -37,7 +37,8 @@ export default function TypingText({ text, delay = 500, speed = 30, onComplete }
           } else {
             clearInterval(typeTimer);
             setIsTyping(false);
-            onComplete?.(); // Call onComplete callback when typing finishes
+            // Use setTimeout to avoid setState during render
+            setTimeout(() => onComplete?.(), 0);
             return text;
           }
         });
