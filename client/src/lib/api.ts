@@ -1,9 +1,16 @@
 import { apiRequest } from "./queryClient";
+import { 
+  getLocalChats, 
+  getLocalChat, 
+  createLocalChat, 
+  updateLocalChat, 
+  deleteLocalChat, 
+  generateChatTitle,
+  type Chat,
+  type ChatMessage 
+} from "./localStorage";
 
-export interface ChatMessage {
-  role: "user" | "assistant";
-  content: string;
-}
+export { type ChatMessage, type Chat } from "./localStorage";
 
 export interface ChatResponse {
   success: boolean;
@@ -15,36 +22,73 @@ export interface ChatResponse {
   chatId: string;
 }
 
+// Send message to AI and handle local storage
 export async function sendMessage(
   messages: ChatMessage[],
   characterId: string,
   chatId?: string
 ): Promise<ChatResponse> {
-  const response = await apiRequest("POST", "/api/chat", {
-    messages,
-    characterId,
-    chatId,
-  });
+  try {
+    // Still use backend for AI processing
+    const response = await apiRequest("POST", "/api/chat", {
+      messages,
+      characterId,
+      chatId: null, // Don't save to backend
+    });
 
-  return await response.json();
+    const result = await response.json();
+    
+    if (result.success) {
+      let finalChatId = chatId;
+      
+      // If no chatId provided, create new local chat
+      if (!finalChatId) {
+        const title = generateChatTitle(messages[0]?.content || "New Chat");
+        const newChat = createLocalChat(characterId, title);
+        finalChatId = newChat.id;
+        
+        // Add all messages to the new chat
+        for (const msg of messages) {
+          updateLocalChat(finalChatId, { addMessage: msg });
+        }
+      }
+      
+      // Add assistant response to local chat
+      if (finalChatId) {
+        updateLocalChat(finalChatId, { 
+          addMessage: { role: "assistant", content: result.message } 
+        });
+      }
+      
+      return {
+        ...result,
+        chatId: finalChatId
+      };
+    }
+    
+    return result;
+  } catch (error) {
+    console.error('Error sending message:', error);
+    throw error;
+  }
 }
 
+// Local storage functions
 export async function getChats() {
-  const response = await apiRequest("GET", "/api/chats");
-  return await response.json();
+  return { chats: getLocalChats() };
 }
 
 export async function getChatWithMessages(chatId: string) {
-  const response = await apiRequest("GET", `/api/chats/${chatId}`);
-  return await response.json();
+  const chat = getLocalChat(chatId);
+  return chat ? { chat } : null;
 }
 
 export async function deleteChat(chatId: string) {
-  const response = await apiRequest("DELETE", `/api/chats/${chatId}`);
-  return await response.json();
+  const success = deleteLocalChat(chatId);
+  return { success };
 }
 
 export async function updateChat(chatId: string, updates: { title?: string }) {
-  const response = await apiRequest("PATCH", `/api/chats/${chatId}`, updates);
-  return await response.json();
+  const chat = updateLocalChat(chatId, updates);
+  return { success: !!chat, chat };
 }

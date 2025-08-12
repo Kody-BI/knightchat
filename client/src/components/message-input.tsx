@@ -31,7 +31,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
 
       // Get existing messages for context (excluding loading messages)
       const existingMessages = chatId 
-        ? (queryClient.getQueryData(["/api/chats", chatId]) as any)?.messages || []
+        ? (queryClient.getQueryData(["/api/chats", chatId]) as any)?.chat?.messages || []
         : [];
 
       const messageHistory = existingMessages
@@ -61,10 +61,10 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       const currentChatId = response.chatId || chatId;
       if (currentChatId && context) {
         queryClient.setQueryData(["/api/chats", currentChatId], (old: any) => {
-          if (!old) return old;
+          if (!old?.chat) return old;
           
           // Remove the loading message and add the real response
-          const messagesWithoutLoading = old.messages.filter((msg: any) => 
+          const messagesWithoutLoading = old.chat.messages.filter((msg: any) => 
             msg.id !== context.loadingMessageId
           );
           
@@ -78,7 +78,10 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           
           return {
             ...old,
-            messages: [...messagesWithoutLoading, actualResponse]
+            chat: {
+              ...old.chat,
+              messages: [...messagesWithoutLoading, actualResponse]
+            }
           };
         });
       }
@@ -92,9 +95,9 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       // Message already cleared in handleSubmit
     },
     onError: (error, content, context) => {
-      // Revert to previous state on error
-      if (chatId && context?.previousData) {
-        queryClient.setQueryData(["/api/chats", chatId], context.previousData);
+      // Handle error - invalidate query to refetch
+      if (chatId) {
+        queryClient.invalidateQueries({ queryKey: ["/api/chats", chatId] });
       }
       
       toast({
@@ -130,10 +133,13 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       // Update UI immediately
       if (chatId) {
         queryClient.setQueryData(["/api/chats", chatId], (old: any) => {
-          if (!old) return old;
+          if (!old?.chat) return old;
           return {
             ...old,
-            messages: [...old.messages, userMessage, loadingMessage]
+            chat: {
+              ...old.chat,
+              messages: [...old.chat.messages, userMessage, loadingMessage]
+            }
           };
         });
       } else if (onOptimisticMessage) {

@@ -27,10 +27,12 @@ export default function ChatSidebar({
   const [editingTitle, setEditingTitle] = useState("");
   const [deletingChatId, setDeletingChatId] = useState<string | null>(null);
 
-  const { data: chats = [] } = useQuery({
+  const { data: chatData = { chats: [] } } = useQuery({
     queryKey: ["/api/chats"],
     queryFn: getChats,
   });
+  
+  const chats = chatData.chats || [];
 
   const handleNewChat = () => {
     onBackToCharacters();

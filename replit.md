@@ -12,6 +12,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 - Cyberpunk UI redesign with grid-like laser design elements implemented
 - Cyan/purple color palette with neon glow effects and animated grid patterns
 - Glassmorphism effects and smooth animations throughout interface
+- **Privacy Requirement**: All chats must be stored locally on user's device only (not shared between devices/users)
 
 ## System Architecture
 
@@ -31,15 +32,15 @@ Brutal Knights is a character-based chat application that allows users to intera
 - **Error Handling**: Centralized error middleware with structured JSON responses
 
 ### Data Storage Solutions
-- **Database**: PostgreSQL configured through Drizzle ORM
-- **Schema Management**: Drizzle Kit for migrations and schema synchronization
+- **Local Storage**: Browser localStorage for device-local chat storage (privacy-focused)
 - **Development Storage**: In-memory storage implementation for rapid development
-- **Production Storage**: Neon Database serverless PostgreSQL integration
+- **AI Processing**: Backend server for Claude AI integration only (no persistent data)
+- **Data Privacy**: All conversations stored locally on user's device only
 
-### Database Schema
-- **Chats Table**: Stores conversation metadata (id, title, character_id, timestamps)
-- **Messages Table**: Stores individual messages with role-based structure (user/assistant)
-- **Relationships**: Foreign key constraints with cascade delete for data integrity
+### Local Storage Schema
+- **Chat Interface**: Stores conversation metadata (id, title, characterId, timestamps, messages array)
+- **Message Structure**: Individual messages with role-based structure (user/assistant) and timestamps
+- **Privacy First**: No server-side chat persistence - complete user privacy
 
 ### Authentication and Authorization
 - **Session Management**: Express sessions with PostgreSQL session store (connect-pg-simple)

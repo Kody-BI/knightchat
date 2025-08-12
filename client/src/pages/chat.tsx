@@ -77,7 +77,7 @@ export default function ChatPage() {
             <ChatMessages
               chatId={chatId}
               characterId={selectedCharacterId || chatData?.chat?.characterId}
-              messages={chatData?.messages || optimisticMessages}
+              messages={chatData?.chat?.messages || optimisticMessages}
             />
             <MessageInput
               chatId={chatId}
