@@ -440,7 +440,7 @@
   align-items: center;
   text-align: center;
   gap: 12px;
-  min-height: 550px;
+  min-height: 200px;
   width: 100%;
   position: relative;
   backdrop-filter: blur(10px);
@@ -462,8 +462,8 @@
 }
 
 .character-card-avatar {
-  width: 375px;
-  height: 375px;
+  width: 100px;
+  height: 100px;
   border-radius: 16px;
   object-fit: cover;
   border: 3px solid var(--muted-foreground);
@@ -706,8 +706,8 @@
 }
 
 .intro-avatar {
-  width: 120px;
-  height: 120px;
+  width: 180px;
+  height: 180px;
   border-radius: 12px;
   object-fit: cover;
   border: 3px solid var(--cyber-primary);
@@ -854,8 +854,8 @@
   }
 
   .intro-avatar {
-    width: 100px;
-    height: 100px;
+    width: 150px;
+    height: 150px;
     border-radius: 12px;
   }
 
@@ -950,7 +950,7 @@
   }
   
   .character-card {
-    min-height: 500px;
+    min-height: auto;
     padding: 16px;
   }
   
@@ -961,8 +961,8 @@
   }
   
   .character-card-avatar {
-    width: 300px;
-    height: 300px;
+    width: 80px;
+    height: 80px;
     font-size: 28px;
   }
 }
