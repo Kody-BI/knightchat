@@ -58,13 +58,10 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         setLocation(`/chat/${response.chatId}`);
       }
       
-      // Don't manually manage messages in React Query - let localStorage handle it
-      // Just notify about the new message for typing effect
+      // Notify about the new message for typing effect using the actual assistant message ID
       const currentChatId = response.chatId || chatId;
-      if (currentChatId) {
-        // Generate an ID for the new assistant message to track typing
-        const responseId = `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-        onNewMessageGenerated?.(responseId);
+      if (currentChatId && response.assistantMessageId) {
+        onNewMessageGenerated?.(response.assistantMessageId);
       }
       
       // Invalidate and refetch chat data for consistency to get the latest from localStorage

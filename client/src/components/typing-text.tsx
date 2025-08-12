@@ -8,6 +8,15 @@ interface TypingTextProps {
 }
 
 export default function TypingText({ text, delay = 500, speed = 30, onComplete }: TypingTextProps) {
+  // Calculate dynamic speed based on message length
+  const calculateSpeed = (textLength: number) => {
+    if (textLength <= 50) return 25;  // Fast for short messages
+    if (textLength <= 150) return 20; // Medium for medium messages  
+    if (textLength <= 300) return 15; // Faster for long messages
+    return 10; // Very fast for very long messages
+  };
+  
+  const dynamicSpeed = speed === 30 ? calculateSpeed(text.length) : speed;
   const [displayedText, setDisplayedText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
@@ -32,13 +41,13 @@ export default function TypingText({ text, delay = 500, speed = 30, onComplete }
             return text;
           }
         });
-      }, speed);
+      }, dynamicSpeed);
 
       return () => clearInterval(typeTimer);
     }, delay);
 
     return () => clearTimeout(startTimer);
-  }, [text, delay, speed]);
+  }, [text, delay, dynamicSpeed]);
 
   return (
     <span>

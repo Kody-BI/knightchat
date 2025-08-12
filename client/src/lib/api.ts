@@ -20,6 +20,7 @@ export interface ChatResponse {
     output_tokens: number;
   };
   chatId: string;
+  assistantMessageId?: string;
 }
 
 // Send message to AI and handle local storage
@@ -69,14 +70,22 @@ export async function sendMessage(
       
       // Add assistant response to local chat
       if (finalChatId) {
+        const assistantId = `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
         updateLocalChat(finalChatId, { 
           addMessage: { 
-            id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+            id: assistantId,
             role: "assistant", 
             content: result.message,
             createdAt: new Date().toISOString()
           } 
         });
+        
+        // Return the assistant message ID for typing effect tracking
+        return {
+          ...result,
+          chatId: finalChatId,
+          assistantMessageId: assistantId
+        };
       }
       
       return {
