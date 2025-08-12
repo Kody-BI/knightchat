@@ -440,7 +440,7 @@
   align-items: center;
   text-align: center;
   gap: 12px;
-  min-height: 450px;
+  min-height: 350px;
   width: 100%;
   position: relative;
   backdrop-filter: blur(10px);
@@ -743,12 +743,8 @@
   color: var(--foreground);
   margin: 0 0 20px 0;
   opacity: 0.9;
-  max-height: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
+  white-space: pre-wrap;
+  word-wrap: break-word;
 }
 
 .intro-prompt {
@@ -873,8 +869,11 @@
 
   .intro-description {
     font-size: 13px;
-    max-height: 100px;
-    -webkit-line-clamp: 3;
+    max-height: none;
+    -webkit-line-clamp: none;
+    line-height: 1.4;
+    overflow: visible;
+    display: block;
   }
 
   .intro-prompt {

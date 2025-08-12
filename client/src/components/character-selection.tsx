@@ -25,7 +25,6 @@ export default function CharacterSelection({ onCharacterSelect }: CharacterSelec
             />
             <div className="character-card-name">{character.name}</div>
             <div className="character-card-title">{character.title}</div>
-            <div className="character-card-description">{character.lore}</div>
             <div className="character-card-action">Chat with this Knight</div>
           </div>
         ))}
