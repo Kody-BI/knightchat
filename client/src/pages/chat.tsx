@@ -45,7 +45,7 @@ export default function ChatPage() {
       {/* Mobile hamburger menu */}
       {isMobile && (
         <button
-          className="hamburger"
+          className={`hamburger ${sidebarOpen ? 'sidebar-open' : ''}`}
           onClick={() => setSidebarOpen(!sidebarOpen)}
         >
           ☰

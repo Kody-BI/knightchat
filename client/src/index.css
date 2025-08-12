@@ -787,8 +787,8 @@
     padding: 8px;
     position: fixed;
     top: 12px;
-    right: 12px; /* Moved to right side to avoid header clash */
-    z-index: 1001;
+    left: -50px; /* Start off-screen when sidebar is closed */
+    z-index: 1002;
     border-radius: 6px;
     backdrop-filter: blur(10px);
     box-shadow: 
@@ -800,6 +800,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+  
+  .hamburger.sidebar-open {
+    left: 270px; /* Move with sidebar when open */
   }
   
   .hamburger:hover {
@@ -949,6 +953,11 @@
 @media (max-width: 768px) {
   .hamburger {
     display: block !important;
+  }
+  
+  /* When sidebar is closed, show hamburger button from left edge */
+  .hamburger:not(.sidebar-open) {
+    left: 12px !important;
   }
 }
 
