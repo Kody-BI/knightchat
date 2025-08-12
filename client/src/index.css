@@ -373,9 +373,8 @@
   align-items: center;
   justify-content: flex-start;
   height: 100%;
-  padding: 10px;
+  padding: 40px 10px 40px 10px; /* Balanced top and bottom padding */
   overflow-y: auto;
-  padding-bottom: 80px; /* Extra space for mobile navigation */
 }
 
 .character-selection h2 {
@@ -886,8 +885,7 @@
   }
   
   .character-selection {
-    padding: 8px;
-    padding-bottom: 100px;
+    padding: 60px 8px 60px 8px; /* Balanced padding for mobile, accounting for hamburger menu */
   }
   
   .character-selection h2 {
