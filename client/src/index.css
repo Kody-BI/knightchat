@@ -776,17 +776,30 @@
   }
 
   .hamburger {
-    display: block;
-    background: none;
-    border: none;
-    color: var(--foreground);
-    font-size: 20px;
+    display: block !important;
+    background: linear-gradient(135deg, var(--cyber-primary) 0%, var(--cyber-secondary) 100%);
+    border: 2px solid var(--cyber-primary);
+    color: black;
+    font-size: 18px;
+    font-weight: bold;
     cursor: pointer;
-    padding: 8px;
+    padding: 10px 12px;
     position: fixed;
-    top: 20px;
-    left: 20px;
+    top: 15px;
+    left: 15px;
     z-index: 1001;
+    border-radius: 8px;
+    box-shadow: 
+      0 0 15px rgba(0, 255, 255, 0.5),
+      inset 0 0 10px rgba(0, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .hamburger:hover {
+    transform: scale(1.05);
+    box-shadow: 
+      0 0 25px rgba(0, 255, 255, 0.8),
+      inset 0 0 15px rgba(0, 255, 255, 0.2);
   }
 
   .chat-messages {
@@ -917,8 +930,15 @@
   }
 }
 
+/* Hamburger menu - shown only on mobile */
 .hamburger {
   display: none;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: block !important;
+  }
 }
 
 /* Scrollbar styling */
