@@ -903,7 +903,7 @@
   
   .character-selection h2 {
     font-size: clamp(18px, 6vw, 24px);
-    padding: 10px 60px 10px 16px; /* Extra right padding to account for hamburger menu */
+    padding: 10px 60px 10px 60px; /* Equal padding on both sides for true centering */
     margin-bottom: 16px;
     letter-spacing: 1px;
     margin-left: 0;
