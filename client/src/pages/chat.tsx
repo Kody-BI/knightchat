@@ -14,6 +14,7 @@ export default function ChatPage() {
   const [selectedCharacterId, setSelectedCharacterId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [optimisticMessages, setOptimisticMessages] = useState<any[]>([]);
+  const [newlyGeneratedMessageId, setNewlyGeneratedMessageId] = useState<string | null>(null);
 
   const { data: chatData } = useQuery({
     queryKey: ["/api/chats", chatId],
@@ -31,6 +32,11 @@ export default function ChatPage() {
       setOptimisticMessages([]);
     }
   }, [chatData]);
+
+  // Clear newly generated message ID when chat changes to prevent stale typing effects
+  useEffect(() => {
+    setNewlyGeneratedMessageId(null);
+  }, [chatId]);
 
   const handleCharacterSelect = (characterId: string) => {
     setSelectedCharacterId(characterId);
@@ -78,12 +84,14 @@ export default function ChatPage() {
               chatId={chatId}
               characterId={selectedCharacterId || chatData?.chat?.characterId}
               messages={chatData?.chat?.messages || optimisticMessages}
+              newlyGeneratedMessageId={newlyGeneratedMessageId || undefined}
             />
             <MessageInput
               chatId={chatId}
               characterId={selectedCharacterId || chatData?.chat?.characterId}
               show={!!selectedCharacterId || !!chatId}
               onOptimisticMessage={handleOptimisticMessage}
+              onNewMessageGenerated={setNewlyGeneratedMessageId}
             />
           </>
         )}

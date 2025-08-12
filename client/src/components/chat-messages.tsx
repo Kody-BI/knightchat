@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { characters } from "@/lib/characters";
 import type { Message } from "@shared/schema";
 import TypingText from "./typing-text";
@@ -8,10 +8,12 @@ interface ChatMessagesProps {
   chatId?: string;
   characterId?: string;
   messages: Message[];
+  newlyGeneratedMessageId?: string; // ID of message that should have typing effect
 }
 
-export default function ChatMessages({ characterId, messages }: ChatMessagesProps) {
+export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -90,7 +92,21 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
                 (message as any).isLoading ? (
                   <LoadingDots />
                 ) : (
-                  <TypingText text={message.content} delay={500} speed={30} />
+                  // Only use typing effect for newly generated messages that haven't completed typing yet
+                  message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
+                    <TypingText 
+                      text={message.content} 
+                      delay={500} 
+                      speed={30}
+                      onComplete={() => {
+                        if (message.id) {
+                          setTypingCompletedIds(prev => new Set(prev).add(message.id!));
+                        }
+                      }}
+                    />
+                  ) : (
+                    message.content
+                  )
                 )
               ) : (
                 message.content

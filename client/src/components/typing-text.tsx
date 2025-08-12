@@ -4,9 +4,10 @@ interface TypingTextProps {
   text: string;
   delay?: number;
   speed?: number;
+  onComplete?: () => void;
 }
 
-export default function TypingText({ text, delay = 500, speed = 30 }: TypingTextProps) {
+export default function TypingText({ text, delay = 500, speed = 30, onComplete }: TypingTextProps) {
   const [displayedText, setDisplayedText] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
@@ -27,6 +28,7 @@ export default function TypingText({ text, delay = 500, speed = 30 }: TypingText
           } else {
             clearInterval(typeTimer);
             setIsTyping(false);
+            onComplete?.(); // Call onComplete callback when typing finishes
             return text;
           }
         });

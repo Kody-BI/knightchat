@@ -12,9 +12,10 @@ interface MessageInputProps {
   characterId?: string;
   show: boolean;
   onOptimisticMessage?: (userMessage: any, loadingMessage: any) => void;
+  onNewMessageGenerated?: (messageId: string) => void;
 }
 
-export default function MessageInput({ chatId, characterId, show, onOptimisticMessage }: MessageInputProps) {
+export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated }: MessageInputProps) {
   const [message, setMessage] = useState("");
   const [, setLocation] = useLocation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -69,12 +70,16 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           );
           
           // Add the actual assistant response
+          const responseId = nanoid();
           const actualResponse = {
-            id: nanoid(),
+            id: responseId,
             role: "assistant" as const,
             content: response.message,
             createdAt: new Date().toISOString(),
           };
+          
+          // Notify parent that this message should have typing effect
+          onNewMessageGenerated?.(responseId);
           
           return {
             ...old,
