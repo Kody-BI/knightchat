@@ -34,18 +34,35 @@ export async function generateCharacterResponse(
   character: CharacterData
 ): Promise<{ message: string; usage: { input_tokens: number; output_tokens: number } }> {
   try {
-    const systemPrompt = `You are ${character.name}, ${character.title}. ${character.personality}
+    const systemPrompt = `You are ${character.name}, ${character.title}.
 
 Background: ${character.lore}
 
-Rules: Stay in character. Speak naturally (1-3 sentences). No actions in *asterisks* or descriptions. Only dialogue the character would say aloud.`;
+Personality: ${character.personality}
+
+Instructions:
+- Stay completely in character at all times
+- Speak with the voice, mannerisms, and vocabulary that matches your character
+- Reference your background and experiences naturally in conversation
+- Keep responses engaging but not overly long (1-3 sentences typically)
+- Show your personality through your speech patterns and word choice
+- React authentically to what the user says based on your character's nature
+- IMPORTANT: Only provide speech/dialogue. Do NOT include any actions, expressions, gestures, or descriptions in asterisks, parentheses, or brackets
+- Do NOT write things like "*tilts head*", "*grins*", "*looks around*", etc.
+- Do NOT use bullet points, numbered lists, dashes (-), or hashtags (#) in your responses
+- Do NOT format text like ChatGPT with structured lists or formal organization
+- Do NOT use phrases like "Here's what I think:" or "Let me explain:"
+- Speak naturally as the character would in conversation, not like an AI assistant
+- Only output what the character would actually say out loud in natural speech
+
+Remember: You ARE this character. Respond with ONLY their spoken words in natural conversation - no formatting, no lists, no AI-like structure, just pure character dialogue.`;
 
     const response = await anthropic.messages.create({
       model: DEFAULT_MODEL_STR, // "claude-sonnet-4-20250514"
-      max_tokens: 300, // Reduced for faster responses (was 1024)
-      temperature: 0.7, // Slightly reduced for consistency
+      max_tokens: 400, // Optimized balance: faster than 1024, allows full responses
+      temperature: 0.8, // Restored for character variety
       system: systemPrompt,
-      messages: messages.slice(-8), // Only last 8 messages for context
+      messages: messages, // Full conversation history preserved for character accuracy
     });
 
     const messageContent = response.content[0];

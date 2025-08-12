@@ -88,44 +88,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Invalid character ID" });
       }
 
-      // Get or create chat
-      let currentChatId = chatId;
-      if (!currentChatId) {
-        const newChat = await storage.createChat({
-          title: `Chat with ${character.name}`,
-          characterId,
-        });
-        currentChatId = newChat.id;
-      }
-
-      // Save user message if this is a new message (not just context)
-      const lastMessage = messages[messages.length - 1];
-      if (lastMessage.role === "user") {
-        await storage.createMessage({
-          chatId: currentChatId,
-          role: "user",
-          content: lastMessage.content,
-        });
-      }
-
-      // Generate character response
+      // Generate character response immediately (skip database operations for speed)
+      // Since we're using localStorage on frontend, backend storage is redundant
       const response = await generateCharacterResponse(messages, character);
-      
-      // Save assistant message
-      await storage.createMessage({
-        chatId: currentChatId,
-        role: "assistant",
-        content: response.message,
-      });
-
-      // Update chat timestamp
-      await storage.updateChat(currentChatId, { updatedAt: new Date() });
 
       res.json({
         success: true,
         message: response.message,
         usage: response.usage,
-        chatId: currentChatId,
+        chatId: chatId || `chat_${Date.now()}`, // Generate ID if needed
       });
     } catch (error) {
       console.error('Chat API error:', error);
