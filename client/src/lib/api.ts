@@ -49,14 +49,23 @@ export async function sendMessage(
         
         // Add all messages to the new chat
         for (const msg of messages) {
-          updateLocalChat(finalChatId, { addMessage: msg });
+          updateLocalChat(finalChatId, { addMessage: {
+            ...msg,
+            id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+            createdAt: new Date().toISOString()
+          } });
         }
       }
       
       // Add assistant response to local chat
       if (finalChatId) {
         updateLocalChat(finalChatId, { 
-          addMessage: { role: "assistant", content: result.message } 
+          addMessage: { 
+            id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+            role: "assistant", 
+            content: result.message,
+            createdAt: new Date().toISOString()
+          } 
         });
       }
       

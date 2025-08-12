@@ -2,9 +2,12 @@
 // This ensures all chats are stored locally on the user's device only
 
 export interface ChatMessage {
+  id?: string;
   role: "user" | "assistant";
   content: string;
+  createdAt?: string;
   timestamp?: string;
+  isLoading?: boolean;
 }
 
 export interface Chat {

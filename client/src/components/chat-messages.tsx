@@ -23,8 +23,10 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
-  const formatTime = (dateString: string) => {
-    return new Date(dateString).toLocaleTimeString([], { 
+  const formatTime = (dateString?: string | Date) => {
+    if (!dateString) return '';
+    const date = typeof dateString === 'string' ? new Date(dateString) : dateString;
+    return date.toLocaleTimeString([], { 
       hour: '2-digit', 
       minute: '2-digit' 
     });
@@ -53,9 +55,9 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
         </div>
       )}
       
-      {messages.map((message) => (
+      {messages.map((message, index) => (
         <div
-          key={message.id}
+          key={message.id || `message-${index}`}
           className={`message ${message.role === "user" ? "user" : ""}`}
         >
           {message.role === "user" ? (
@@ -80,7 +82,7 @@ export default function ChatMessages({ characterId, messages }: ChatMessagesProp
                 {message.role === "user" ? "You" : character?.name || "Character"}
               </span>
               <span className="message-time">
-                {formatTime(message.createdAt.toString())}
+                {formatTime(message.createdAt)}
               </span>
             </div>
             <div className="message-content">
