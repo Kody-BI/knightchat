@@ -156,19 +156,15 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                           // Mark typing as completed FIRST
                           setTypingCompletedIds(prev => new Set(prev).add(message.id!));
                           
-                          // Force a re-render to show the updated content from localStorage
-                          setTimeout(() => {
-                            queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
-                          }, 50);
+                          // Clean up immediately since typing shows full content at end
+                          setMessageContentMap(prev => {
+                            const newMap = new Map(prev);
+                            newMap.delete(message.id!);
+                            return newMap;
+                          });
                           
-                          // Clean up the content map after a delay to ensure content is visible
-                          setTimeout(() => {
-                            setMessageContentMap(prev => {
-                              const newMap = new Map(prev);
-                              newMap.delete(message.id!);
-                              return newMap;
-                            });
-                          }, 100);
+                          // Force React Query refresh to ensure content persists
+                          queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
                         }
                       }}
                     />

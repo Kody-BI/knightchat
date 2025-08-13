@@ -34,13 +34,15 @@ export default function TypingText({ text, delay = 500, speed = 30, onComplete }
       
       const typeTimer = setInterval(() => {
         setDisplayedText((prev) => {
-          if (index < text.length) {
+          // Stop typing 2-3 characters before the end to avoid glitchy transition
+          if (index < text.length - 2) {
             index++;
             return text.slice(0, index);
           } else {
             clearInterval(typeTimer);
             setIsTyping(false);
-            // Use setTimeout to avoid setState during render
+            // Immediately show full text and trigger completion
+            setDisplayedText(text);
             setTimeout(() => onComplete?.(), 0);
             return text;
           }
