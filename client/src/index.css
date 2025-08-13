@@ -1186,8 +1186,21 @@
   overflow: visible !important;
 }
 
+/* Create a new stacking context for the menu */
+.menu-container {
+  position: relative;
+  z-index: 1000;
+}
+
+.menu-container .dropdown-menu {
+  z-index: 1001;
+}
+
 .dropdown-menu {
-  position: fixed;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 8px;
   background: var(--cyber-surface-elevated);
   border: 1px solid var(--cyber-border);
   border-radius: 6px;
@@ -1196,7 +1209,7 @@
     0 0 15px rgba(0, 255, 255, 0.2);
   padding: 4px 0;
   min-width: 140px;
-  z-index: 99999;
+  z-index: 999999;
   animation: slideRight 0.15s ease-out;
 }
 

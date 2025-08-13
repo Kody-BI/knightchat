@@ -28,7 +28,6 @@ export default function ChatSidebar({
   const [editingTitle, setEditingTitle] = useState("");
   const [deletingChatId, setDeletingChatId] = useState<string | null>(null);
   const [menuOpenChatId, setMenuOpenChatId] = useState<string | null>(null);
-  const [menuPosition, setMenuPosition] = useState<{ top: number; left: number } | null>(null);
 
   const { data: chatData = { chats: [] } } = useQuery({
     queryKey: ["/api/chats"],
@@ -41,9 +40,8 @@ export default function ChatSidebar({
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
-      if (!target.closest('.menu-container') && !target.closest('.dropdown-menu')) {
+      if (!target.closest('.menu-container')) {
         setMenuOpenChatId(null);
-        setMenuPosition(null);
       }
     };
 
@@ -140,25 +138,12 @@ export default function ChatSidebar({
 
   const handleMenuToggle = (chatId: string, e: React.MouseEvent) => {
     e.stopPropagation();
-    
-    if (menuOpenChatId === chatId) {
-      setMenuOpenChatId(null);
-      setMenuPosition(null);
-    } else {
-      const button = e.currentTarget as HTMLElement;
-      const rect = button.getBoundingClientRect();
-      setMenuPosition({
-        top: rect.top,
-        left: rect.right + 8
-      });
-      setMenuOpenChatId(chatId);
-    }
+    setMenuOpenChatId(menuOpenChatId === chatId ? null : chatId);
   };
 
   const exportChat = async (chatId: string, e: React.MouseEvent) => {
     e.stopPropagation();
     setMenuOpenChatId(null);
-    setMenuPosition(null);
 
     // Get the chat from the local chats list first
     const chat = chats.find(c => c.id === chatId);
@@ -363,14 +348,8 @@ export default function ChatSidebar({
                     >
                       <MoreVertical size={12} />
                     </button>
-                    {menuOpenChatId === chat.id && menuPosition && (
-                      <div 
-                        className="dropdown-menu"
-                        style={{
-                          top: `${menuPosition.top}px`,
-                          left: `${menuPosition.left}px`
-                        }}
-                      >
+                    {menuOpenChatId === chat.id && (
+                      <div className="dropdown-menu">
                         <button 
                           className="dropdown-item"
                           onClick={(e) => exportChat(chat.id, e)}
