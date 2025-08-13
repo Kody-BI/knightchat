@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import { format } from "date-fns";
 import { Trash2, Edit3, Check, X } from "lucide-react";
+import CreditsDisplay from "@/components/credits-display";
 
 interface ChatSidebarProps {
   isOpen: boolean;
@@ -149,8 +150,9 @@ export default function ChatSidebar({
       <div className="new-chat-section">
         <button className="new-chat-btn" onClick={handleNewChat}>
           <span>+</span>
-          New conversation
+          New Conversation
         </button>
+        <CreditsDisplay />
       </div>
 
       <div className="chat-history">

@@ -1366,17 +1366,13 @@
 
 /* Credits Display */
 .credits-display {
-  position: fixed;
-  top: 16px;
-  right: 16px;
-  z-index: 50;
   background: var(--cyber-surface-elevated);
   border: 1px solid var(--cyber-border);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 8px 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 255, 0.1);
-  backdrop-filter: blur(8px);
-  min-width: 120px;
+  margin-top: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 255, 255, 0.08);
+  backdrop-filter: blur(4px);
 }
 
 .credits-info {
@@ -1451,20 +1447,4 @@
   filter: drop-shadow(0 0 2px #ff6b6b);
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .credits-display {
-    top: 60px; /* Below hamburger menu */
-    right: 12px;
-    padding: 6px 10px;
-    min-width: 100px;
-  }
-  
-  .credits-info {
-    font-size: 11px;
-  }
-  
-  .credits-number {
-    font-size: 13px;
-  }
-}
+/* Mobile responsive - credits display is now in sidebar so no special positioning needed */
