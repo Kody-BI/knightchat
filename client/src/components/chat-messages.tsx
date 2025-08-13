@@ -14,7 +14,6 @@ interface ChatMessagesProps {
 export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
-  const [hiddenMessageContent, setHiddenMessageContent] = useState<Map<string, string>>(new Map());
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -24,15 +23,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     scrollToBottom();
   }, [messages]);
 
-  // Store content of messages that should be hidden until typing reveals them
-  useEffect(() => {
-    if (newlyGeneratedMessageId) {
-      const newMessage = messages.find(msg => msg.id === newlyGeneratedMessageId);
-      if (newMessage && newMessage.role === "assistant" && !hiddenMessageContent.has(newlyGeneratedMessageId)) {
-        setHiddenMessageContent(prev => new Map(prev).set(newlyGeneratedMessageId, newMessage.content));
-      }
-    }
-  }, [newlyGeneratedMessageId, messages]);
+
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
@@ -106,23 +97,20 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                   // Show typing effect for newly generated messages, instant display for existing ones
                   newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
                     <TypingText 
-                      text={hiddenMessageContent.get(message.id || '') || message.content} 
+                      text={message.content} 
                       delay={100} 
                       speed={30}
                       onComplete={() => {
                         if (message.id) {
                           setTypingCompletedIds(prev => new Set(prev).add(message.id!));
-                          setHiddenMessageContent(prev => {
-                            const newMap = new Map(prev);
-                            newMap.delete(message.id!);
-                            return newMap;
-                          });
                         }
                       }}
                     />
                   ) : (
                     // For existing messages or completed typing, show content instantly
-                    message.content
+                    typingCompletedIds.has(message.id || '') || !newlyGeneratedMessageId || message.id !== newlyGeneratedMessageId ? 
+                      message.content : 
+                      "" // Show nothing for new messages until typing starts
                   )
                 )
               ) : (
