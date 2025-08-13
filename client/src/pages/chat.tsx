@@ -109,13 +109,6 @@ export default function ChatPage() {
       messagesByDate[dateKey].push(msg);
     });
 
-    // Calculate conversation duration
-    const lastMessage = validMessages[validMessages.length - 1];
-    const endDate = lastMessage && lastMessage.createdAt ? new Date(lastMessage.createdAt) : exportDate;
-    const durationMs = endDate.getTime() - startDate.getTime();
-    const durationHours = Math.floor(durationMs / (1000 * 60 * 60));
-    const durationMinutes = Math.floor((durationMs % (1000 * 60 * 60)) / (1000 * 60));
-
     // Count messages by role
     const userMessageCount = validMessages.filter((msg: any) => msg.role === 'user').length;
     const knightMessageCount = validMessages.filter((msg: any) => msg.role === 'assistant').length;
@@ -129,18 +122,6 @@ export default function ChatPage() {
     exportContent += `Total Messages: ${validMessages.length}\n`;
     exportContent += `Your Messages: ${userMessageCount}\n`;
     exportContent += `Knight Messages: ${knightMessageCount}\n`;
-    
-    if (durationHours > 0 || durationMinutes > 0) {
-      exportContent += `Conversation Duration: `;
-      if (durationHours > 0) {
-        exportContent += `${durationHours} hour${durationHours !== 1 ? 's' : ''}`;
-        if (durationMinutes > 0) exportContent += ` and `;
-      }
-      if (durationMinutes > 0 || durationHours === 0) {
-        exportContent += `${durationMinutes} minute${durationMinutes !== 1 ? 's' : ''}`;
-      }
-      exportContent += `\n`;
-    }
     
     exportContent += `\n${'='.repeat(50)}\n\n`;
 
