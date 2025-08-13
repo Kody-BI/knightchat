@@ -105,55 +105,43 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                 (message as any).isLoading ? (
                   <LoadingDots />
                 ) : (
-                  (() => {
-                    const isNewlyGenerated = newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '');
-                    const storedContent = messageContentMap.get(message.id || '');
-                    
-                    if (isNewlyGenerated) {
-                      if (storedContent) {
-                        // Use stored content for typing effect
-                        return (
-                          <TypingText 
-                            text={storedContent} 
-                            delay={100} 
-                            speed={30}
-                            onComplete={() => {
-                              if (message.id) {
-                                setTypingCompletedIds(prev => new Set(prev).add(message.id!));
-                                
-                                // Update localStorage with the final content and clean up sessionStorage
-                                const finalContent = storedContent;
-                                if (finalContent) {
-                                  const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
-                                  chats.forEach((chat: any) => {
-                                    chat.messages?.forEach((msg: any) => {
-                                      if (msg.id === message.id) {
-                                        msg.content = finalContent;
-                                      }
-                                    });
-                                  });
-                                  localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
-                                  sessionStorage.removeItem(`typing-content-${message.id}`);
+                  // Check if this message should use typing effect
+                  newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
+                    <TypingText 
+                      text={messageContentMap.get(message.id || '') || ""} 
+                      delay={100} 
+                      speed={30}
+                      onComplete={() => {
+                        if (message.id) {
+                          const finalContent = messageContentMap.get(message.id || '');
+                          
+                          // Update localStorage with final content
+                          if (finalContent) {
+                            const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+                            chats.forEach((chat: any) => {
+                              chat.messages?.forEach((msg: any) => {
+                                if (msg.id === message.id) {
+                                  msg.content = finalContent;
                                 }
-                                
-                                setMessageContentMap(prev => {
-                                  const newMap = new Map(prev);
-                                  newMap.delete(message.id!);
-                                  return newMap;
-                                });
-                              }
-                            }}
-                          />
-                        );
-                      } else {
-                        // No content stored yet, show empty content and wait
-                        return <span style={{ minHeight: '1rem', display: 'block' }}>&nbsp;</span>;
-                      }
-                    }
-                    
-                    // For existing messages or completed typing, show content instantly
-                    return message.content;
-                  })()
+                              });
+                            });
+                            localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
+                            sessionStorage.removeItem(`typing-content-${message.id}`);
+                          }
+                          
+                          setTypingCompletedIds(prev => new Set(prev).add(message.id!));
+                          setMessageContentMap(prev => {
+                            const newMap = new Map(prev);
+                            newMap.delete(message.id!);
+                            return newMap;
+                          });
+                        }
+                      }}
+                    />
+                  ) : (
+                    // Show regular content for existing messages
+                    message.content
+                  )
                 )
               ) : (
                 message.content

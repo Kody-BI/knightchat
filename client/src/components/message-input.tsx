@@ -58,39 +58,55 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         setLocation(`/chat/${response.chatId}`);
       }
       
-      // Store AI response content in sessionStorage for typing
       const currentChatId = response.chatId || chatId;
       
-      // Store the actual AI response content in sessionStorage
+      // Store AI response in a hidden location for typing effect
       sessionStorage.setItem(`typing-content-${context.loadingMessageId}`, response.message);
       
-      // Replace the loading message with an empty message for typing
+      // Update React Query cache to remove loading and trigger typing
+      if (currentChatId) {
+        queryClient.setQueryData(["/api/chats", currentChatId], (old: any) => {
+          if (!old?.chat) return old;
+          const updatedMessages = old.chat.messages.map((msg: any) => {
+            if (msg.id === context.loadingMessageId) {
+              return {
+                ...msg,
+                isLoading: false, // Stop loading animation
+                content: "" // Keep empty for typing effect
+              };
+            }
+            return msg;
+          });
+          return {
+            ...old,
+            chat: {
+              ...old.chat,
+              messages: updatedMessages
+            }
+          };
+        });
+      } else {
+        // For new chats, update optimistic state
+        queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+      }
+      
+      // Trigger typing effect
+      onNewMessageGenerated?.(context.loadingMessageId);
+      
+      // Save to localStorage with empty content (typing will fill it)
       if (currentChatId) {
         const existingChats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
         let targetChat = existingChats.find((c: any) => c.id === currentChatId);
         
         if (targetChat && targetChat.messages) {
-          // Find and update the loading message to empty content
           targetChat.messages.forEach((msg: any) => {
             if (msg.id === context.loadingMessageId) {
-              msg.content = ""; // EMPTY - content will be revealed through typing
-              msg.isLoading = false; // Remove loading state
+              msg.isLoading = false;
+              msg.content = ""; // Empty - typing will reveal content
             }
           });
           localStorage.setItem('brutal-knights-chats', JSON.stringify(existingChats));
         }
-      } else {
-        // For new chats, the optimistic update will handle it
-        // Just trigger typing for the existing loading message
-      }
-      
-      // Trigger typing effect with the loading message ID
-      onNewMessageGenerated?.(context.loadingMessageId);
-      
-      // Update React Query cache
-      queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
-      if (currentChatId) {
-        queryClient.invalidateQueries({ queryKey: ["/api/chats", currentChatId] });
       }
     },
     onError: (error, content, context) => {
