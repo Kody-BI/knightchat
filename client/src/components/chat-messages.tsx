@@ -36,8 +36,6 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     }
   }, [newlyGeneratedMessageId, messageContentMap]);
 
-
-
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
   const formatTime = (dateString?: string | Date) => {
@@ -47,6 +45,64 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
       hour: '2-digit', 
       minute: '2-digit' 
     });
+  };
+
+  const handleTypingComplete = (messageId: string) => {
+    const finalContent = messageContentMap.get(messageId);
+    
+    // Update localStorage and React Query cache with final content
+    if (finalContent) {
+      // Update localStorage
+      const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+      chats.forEach((chat: any) => {
+        chat.messages?.forEach((msg: any) => {
+          if (msg.id === messageId) {
+            msg.content = finalContent;
+          }
+        });
+      });
+      localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
+      
+      // Update React Query cache so the UI shows the content
+      const currentChatId = chats.find((c: any) => 
+        c.messages?.some((m: any) => m.id === messageId)
+      )?.id;
+      
+      if (currentChatId) {
+        queryClient.setQueryData(["/api/chats", currentChatId], (old: any) => {
+          if (!old?.chat) return old;
+          const updatedMessages = old.chat.messages.map((msg: any) => {
+            if (msg.id === messageId) {
+              return { ...msg, content: finalContent };
+            }
+            return msg;
+          });
+          return {
+            ...old,
+            chat: { ...old.chat, messages: updatedMessages }
+          };
+        });
+      }
+      
+      sessionStorage.removeItem(`typing-content-${messageId}`);
+    }
+    
+    // Mark typing as completed FIRST
+    setTypingCompletedIds(prev => new Set(prev).add(messageId));
+    
+    // Clean up immediately since typing shows full content at end
+    setMessageContentMap(prev => {
+      const newMap = new Map(prev);
+      newMap.delete(messageId);
+      return newMap;
+    });
+    
+    // CRITICAL: Notify parent that typing is complete immediately
+    // This re-enables the input field
+    onTypingComplete?.();
+    
+    // Force React Query refresh to ensure content persists
+    queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
   };
 
   return (
@@ -108,72 +164,22 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                   <LoadingDots />
                 ) : (
                   // Check if this message should use typing effect
-                  newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
+                  newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && 
+                  !typingCompletedIds.has(message.id || '') && 
+                  messageContentMap.has(message.id || '') && 
+                  messageContentMap.get(message.id || '') ? (
                     <TypingText 
                       text={messageContentMap.get(message.id || '') || ""} 
                       delay={100} 
                       speed={30}
                       onComplete={() => {
                         if (message.id) {
-                          const finalContent = messageContentMap.get(message.id || '');
-                          
-                          // Update localStorage and React Query cache with final content
-                          if (finalContent) {
-                            // Update localStorage
-                            const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
-                            chats.forEach((chat: any) => {
-                              chat.messages?.forEach((msg: any) => {
-                                if (msg.id === message.id) {
-                                  msg.content = finalContent;
-                                }
-                              });
-                            });
-                            localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
-                            
-                            // Update React Query cache so the UI shows the content
-                            const currentChatId = chats.find((c: any) => 
-                              c.messages?.some((m: any) => m.id === message.id)
-                            )?.id;
-                            
-                            if (currentChatId) {
-                              queryClient.setQueryData(["/api/chats", currentChatId], (old: any) => {
-                                if (!old?.chat) return old;
-                                const updatedMessages = old.chat.messages.map((msg: any) => {
-                                  if (msg.id === message.id) {
-                                    return { ...msg, content: finalContent };
-                                  }
-                                  return msg;
-                                });
-                                return {
-                                  ...old,
-                                  chat: { ...old.chat, messages: updatedMessages }
-                                };
-                              });
-                            }
-                            
-                            sessionStorage.removeItem(`typing-content-${message.id}`);
-                          }
-                          
-                          // Mark typing as completed FIRST
-                          setTypingCompletedIds(prev => new Set(prev).add(message.id!));
-                          
-                          // Clean up immediately since typing shows full content at end
-                          setMessageContentMap(prev => {
-                            const newMap = new Map(prev);
-                            newMap.delete(message.id!);
-                            return newMap;
-                          });
-                          
-                          // Notify parent that typing is complete
-                          onTypingComplete?.();
-                          
-                          // Force React Query refresh to ensure content persists
-                          queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+                          handleTypingComplete(message.id);
                         }
                       }}
                     />
                   ) : (
-                    // Show regular content for existing messages
+                    // Show regular content for existing messages or when no typing content
                     message.content
                   )
                 )
