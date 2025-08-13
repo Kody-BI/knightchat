@@ -100,7 +100,6 @@ export default function ChatPage() {
               chatId={chatId}
               characterId={chatData?.chat?.characterId || selectedCharacterId}
               show={!!selectedCharacterId || !!chatId}
-              messages={chatData?.chat?.messages || optimisticMessages}
               onOptimisticMessage={handleOptimisticMessage}
               onNewMessageGenerated={setNewlyGeneratedMessageId}
             />

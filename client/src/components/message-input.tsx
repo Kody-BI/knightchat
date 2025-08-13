@@ -6,18 +6,16 @@ import { useToast } from "@/hooks/use-toast";
 import { Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { nanoid } from "nanoid";
-import ExportChat from "./export-chat";
 
 interface MessageInputProps {
   chatId?: string;
   characterId?: string;
   show: boolean;
-  messages?: any[];
   onOptimisticMessage?: (userMessage: any, loadingMessage: any) => void;
   onNewMessageGenerated?: (messageId: string) => void;
 }
 
-export default function MessageInput({ chatId, characterId, show, messages = [], onOptimisticMessage, onNewMessageGenerated }: MessageInputProps) {
+export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated }: MessageInputProps) {
   const [message, setMessage] = useState("");
   const [, setLocation] = useLocation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -202,11 +200,6 @@ export default function MessageInput({ chatId, characterId, show, messages = [],
             onKeyDown={handleKeyDown}
             rows={1}
             disabled={sendMessageMutation.isPending}
-          />
-          <ExportChat 
-            chatId={chatId}
-            characterId={characterId}
-            messages={messages}
           />
           <button
             type="submit"
