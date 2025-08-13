@@ -1244,12 +1244,21 @@
   color: var(--cyber-primary);
 }
 
+/* Input with settings layout */
+.input-with-settings {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.input-with-settings form {
+  flex: 1;
+}
+
 /* Export menu in message input area */
 .export-menu-container {
   position: relative;
-  display: flex;
-  justify-content: center;
-  margin-top: 8px;
+  flex-shrink: 0;
 }
 
 .export-btn {
