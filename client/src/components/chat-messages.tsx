@@ -14,6 +14,7 @@ interface ChatMessagesProps {
 export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
+  const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -22,6 +23,16 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  // Store original content for typing messages
+  useEffect(() => {
+    if (newlyGeneratedMessageId) {
+      const message = messages.find(m => m.id === newlyGeneratedMessageId);
+      if (message && message.role === "assistant" && !messageContentMap.has(newlyGeneratedMessageId)) {
+        setMessageContentMap(prev => new Map(prev).set(newlyGeneratedMessageId, message.content));
+      }
+    }
+  }, [newlyGeneratedMessageId, messages, messageContentMap]);
 
 
 
@@ -94,24 +105,37 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                 (message as any).isLoading ? (
                   <LoadingDots />
                 ) : (
-                  // Show typing effect for newly generated messages, instant display for existing ones
-                  newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '') ? (
-                    <TypingText 
-                      text={message.content} 
-                      delay={100} 
-                      speed={30}
-                      onComplete={() => {
-                        if (message.id) {
-                          setTypingCompletedIds(prev => new Set(prev).add(message.id!));
-                        }
-                      }}
-                    />
-                  ) : (
+                  (() => {
+                    const isNewlyGenerated = newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '');
+                    const storedContent = messageContentMap.get(message.id || '');
+                    
+                    if (isNewlyGenerated && storedContent) {
+                      // Use stored content for typing effect
+                      return (
+                        <TypingText 
+                          text={storedContent} 
+                          delay={100} 
+                          speed={30}
+                          onComplete={() => {
+                            if (message.id) {
+                              setTypingCompletedIds(prev => new Set(prev).add(message.id!));
+                              setMessageContentMap(prev => {
+                                const newMap = new Map(prev);
+                                newMap.delete(message.id!);
+                                return newMap;
+                              });
+                            }
+                          }}
+                        />
+                      );
+                    } else if (isNewlyGenerated && !storedContent) {
+                      // No content stored yet, show empty to prevent flash
+                      return <span style={{ minHeight: '1rem', display: 'block' }}>&nbsp;</span>;
+                    }
+                    
                     // For existing messages or completed typing, show content instantly
-                    typingCompletedIds.has(message.id || '') || !newlyGeneratedMessageId || message.id !== newlyGeneratedMessageId ? 
-                      message.content : 
-                      "" // Show nothing for new messages until typing starts
-                  )
+                    return message.content;
+                  })()
                 )
               ) : (
                 message.content
