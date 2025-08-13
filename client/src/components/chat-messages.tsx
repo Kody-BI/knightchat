@@ -24,15 +24,15 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     scrollToBottom();
   }, [messages]);
 
-  // Store original content for typing messages
+  // Retrieve actual content from sessionStorage for typing messages
   useEffect(() => {
     if (newlyGeneratedMessageId) {
-      const message = messages.find(m => m.id === newlyGeneratedMessageId);
-      if (message && message.role === "assistant" && !messageContentMap.has(newlyGeneratedMessageId)) {
-        setMessageContentMap(prev => new Map(prev).set(newlyGeneratedMessageId, message.content));
+      const storedContent = sessionStorage.getItem(`typing-content-${newlyGeneratedMessageId}`);
+      if (storedContent && !messageContentMap.has(newlyGeneratedMessageId)) {
+        setMessageContentMap(prev => new Map(prev).set(newlyGeneratedMessageId, storedContent));
       }
     }
-  }, [newlyGeneratedMessageId, messages, messageContentMap]);
+  }, [newlyGeneratedMessageId, messageContentMap]);
 
 
 
@@ -119,6 +119,22 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                           onComplete={() => {
                             if (message.id) {
                               setTypingCompletedIds(prev => new Set(prev).add(message.id!));
+                              
+                              // Update localStorage with the final content and clean up sessionStorage
+                              const finalContent = storedContent;
+                              if (finalContent) {
+                                const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+                                chats.forEach((chat: any) => {
+                                  chat.messages?.forEach((msg: any) => {
+                                    if (msg.id === message.id) {
+                                      msg.content = finalContent;
+                                    }
+                                  });
+                                });
+                                localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
+                                sessionStorage.removeItem(`typing-content-${message.id}`);
+                              }
+                              
                               setMessageContentMap(prev => {
                                 const newMap = new Map(prev);
                                 newMap.delete(message.id!);

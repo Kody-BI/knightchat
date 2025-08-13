@@ -58,31 +58,61 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         setLocation(`/chat/${response.chatId}`);
       }
       
-      // For the typing effect, we need to trigger it after localStorage update
-      // Use a slight delay to ensure the new message is in localStorage and React Query cache
+      // Store the AI response content separately and save message with empty content
       const currentChatId = response.chatId || chatId;
+      const messageId = nanoid();
+      
+      // Store the actual AI response content in sessionStorage for typing
+      sessionStorage.setItem(`typing-content-${messageId}`, response.message);
+      
+      // Create message with EMPTY content to prevent flash
+      const assistantMessage = {
+        id: messageId,
+        role: "assistant" as const,
+        content: "", // EMPTY - content will be revealed through typing
+        createdAt: new Date().toISOString(),
+      };
+
+      // Save to localStorage with empty content
       if (currentChatId) {
-        setTimeout(() => {
-          // Find the most recent assistant message in localStorage to trigger typing
-          const chat = queryClient.getQueryData(["/api/chats", currentChatId]) as any;
-          if (chat?.chat?.messages) {
-            const lastAssistantMessage = chat.chat.messages
-              .filter((msg: any) => msg.role === "assistant")
-              .pop();
-            if (lastAssistantMessage?.id) {
-              onNewMessageGenerated?.(lastAssistantMessage.id);
-            }
-          }
-        }, 100);
+        const existingChats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+        let targetChat = existingChats.find((c: any) => c.id === currentChatId);
+        
+        if (targetChat) {
+          // Remove loading message and add real message with empty content
+          targetChat.messages = targetChat.messages.filter((m: any) => !m.isLoading);
+          targetChat.messages.push(assistantMessage);
+        } else {
+          // New chat
+          const userMessage = {
+            id: nanoid(),
+            role: "user" as const,
+            content: context.content,
+            createdAt: new Date().toISOString(),
+          };
+          
+          targetChat = {
+            id: currentChatId,
+            characterId,
+            title: context.content.slice(0, 50) + (context.content.length > 50 ? "..." : ""),
+            messages: [userMessage, assistantMessage],
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          };
+          existingChats.push(targetChat);
+        }
+        
+        localStorage.setItem('brutal-knights-chats', JSON.stringify(existingChats));
       }
       
-      // Invalidate and refetch chat data for consistency to get the latest from localStorage
+      // Trigger typing effect
+      onNewMessageGenerated?.(messageId);
+      
+      // Update React Query cache
       queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
       if (currentChatId) {
         queryClient.invalidateQueries({ queryKey: ["/api/chats", currentChatId] });
       }
-      
-      // Message already cleared in handleSubmit
     },
     onError: (error, content, context) => {
       // Handle error - invalidate query to refetch
