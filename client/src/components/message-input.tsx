@@ -14,9 +14,10 @@ interface MessageInputProps {
   onOptimisticMessage?: (userMessage: any, loadingMessage: any) => void;
   onNewMessageGenerated?: (messageId: string) => void;
   onExportChat?: () => void;
+  disabled?: boolean;
 }
 
-export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated, onExportChat }: MessageInputProps) {
+export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated, onExportChat, disabled }: MessageInputProps) {
   const [message, setMessage] = useState("");
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [isOnCooldown, setIsOnCooldown] = useState(false);
@@ -308,17 +309,17 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
             <textarea
               ref={textareaRef}
               className="message-input"
-              placeholder="Type your message..."
+              placeholder={disabled ? "Knight is typing..." : "Type your message..."}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               onKeyDown={handleKeyDown}
               rows={1}
-              disabled={sendMessageMutation.isPending}
+              disabled={sendMessageMutation.isPending || disabled}
             />
             <button
               type="submit"
               className="send-btn"
-              disabled={!message.trim() || sendMessageMutation.isPending || isOnCooldown}
+              disabled={!message.trim() || sendMessageMutation.isPending || isOnCooldown || disabled}
             >
               <Send size={14} />
             </button>

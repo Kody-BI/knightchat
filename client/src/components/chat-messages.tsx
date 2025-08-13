@@ -10,9 +10,10 @@ interface ChatMessagesProps {
   characterId?: string;
   messages: Message[];
   newlyGeneratedMessageId?: string; // ID of message that should have typing effect
+  onTypingComplete?: () => void;
 }
 
-export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId }: ChatMessagesProps) {
+export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId, onTypingComplete }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
   const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
@@ -162,6 +163,9 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                             newMap.delete(message.id!);
                             return newMap;
                           });
+                          
+                          // Notify parent that typing is complete
+                          onTypingComplete?.();
                           
                           // Force React Query refresh to ensure content persists
                           queryClient.invalidateQueries({ queryKey: ["/api/chats"] });

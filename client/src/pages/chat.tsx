@@ -18,6 +18,7 @@ export default function ChatPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [optimisticMessages, setOptimisticMessages] = useState<any[]>([]);
   const [newlyGeneratedMessageId, setNewlyGeneratedMessageId] = useState<string | null>(null);
+  const [isTypingActive, setIsTypingActive] = useState(false);
   const { toast } = useToast();
 
   const { data: chatData } = useQuery({
@@ -198,7 +199,7 @@ export default function ChatPage() {
       <ChatSidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
-        selectedCharacterId={chatData?.chat?.characterId || selectedCharacterId}
+        selectedCharacterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
         onBackToCharacters={handleBackToCharacters}
       />
 
@@ -210,17 +211,22 @@ export default function ChatPage() {
           <>
             <ChatMessages
               chatId={chatId}
-              characterId={chatData?.chat?.characterId || selectedCharacterId}
+              characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
               messages={chatData?.chat?.messages || optimisticMessages}
               newlyGeneratedMessageId={newlyGeneratedMessageId || undefined}
+              onTypingComplete={() => setIsTypingActive(false)}
             />
             <MessageInput
               chatId={chatId}
-              characterId={chatData?.chat?.characterId || selectedCharacterId}
+              characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
               show={!!selectedCharacterId || !!chatId}
               onOptimisticMessage={handleOptimisticMessage}
-              onNewMessageGenerated={setNewlyGeneratedMessageId}
+              onNewMessageGenerated={(messageId) => {
+                setNewlyGeneratedMessageId(messageId);
+                setIsTypingActive(true);
+              }}
               onExportChat={handleExportChat}
+              disabled={isTypingActive}
             />
           </>
         )}
