@@ -3,9 +3,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { sendMessage } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
-import { Send } from "lucide-react";
+import { Send, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { nanoid } from "nanoid";
+import { characters } from "@/lib/characters";
+import { format } from "date-fns";
 
 interface MessageInputProps {
   chatId?: string;
@@ -13,14 +15,80 @@ interface MessageInputProps {
   show: boolean;
   onOptimisticMessage?: (userMessage: any, loadingMessage: any) => void;
   onNewMessageGenerated?: (messageId: string) => void;
+  messages?: any[];
 }
 
-export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated }: MessageInputProps) {
+export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated, messages = [] }: MessageInputProps) {
   const [message, setMessage] = useState("");
   const [, setLocation] = useLocation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  // Export functionality
+  const exportChat = () => {
+    if (!messages.length || !characterId) return;
+
+    const character = characters.find(c => c.id === characterId);
+    if (!character) return;
+
+    // Get the first message timestamp as start date
+    const firstMessage = messages[0];
+    const startDate = firstMessage ? new Date(firstMessage.createdAt) : new Date();
+    const exportDate = new Date();
+
+    // Group messages by date
+    const messagesByDate: Record<string, any[]> = {};
+    
+    messages.forEach((msg) => {
+      if (msg.isLoading) return; // Skip loading messages
+      const msgDate = new Date(msg.createdAt);
+      const dateKey = format(msgDate, 'MMMM d, yyyy');
+      
+      if (!messagesByDate[dateKey]) {
+        messagesByDate[dateKey] = [];
+      }
+      messagesByDate[dateKey].push(msg);
+    });
+
+    // Create export content
+    let exportContent = `Brutal Knights - Chat Export\n`;
+    exportContent += `Knight: ${character.name} (${character.title})\n`;
+    exportContent += `Started Chat: ${format(startDate, 'MMMM d, yyyy \'at\' h:mm a')}\n`;
+    exportContent += `Export Date: ${format(exportDate, 'MMMM d, yyyy \'at\' h:mm a')}\n`;
+    exportContent += `Total Messages: ${messages.filter(m => !m.isLoading).length}\n\n`;
+
+    // Add messages organized by date
+    Object.entries(messagesByDate).forEach(([dateKey, dateMessages]) => {
+      exportContent += `=== ${dateKey} ===\n\n`;
+      
+      dateMessages.forEach((msg) => {
+        const timestamp = format(new Date(msg.createdAt), '[hh:mm a]');
+        const authorIcon = msg.role === 'user' ? '👤' : '⚔️';
+        const authorName = msg.role === 'user' ? 'You' : character.name;
+        
+        exportContent += `${timestamp} ${authorIcon} ${authorName}: ${msg.content}\n\n`;
+      });
+    });
+
+    exportContent += `---\nEnd of conversation`;
+
+    // Download the file
+    const blob = new Blob([exportContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `brutal-knights-${character.name.toLowerCase().replace(/\s+/g, '-')}-${format(exportDate, 'yyyy-MM-dd')}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    toast({
+      title: "Chat Exported",
+      description: `Your conversation with ${character.name} has been downloaded.`,
+    });
+  };
 
   const sendMessageMutation = useMutation({
     mutationFn: async (data: { content: string; loadingMessageId: string }) => {
