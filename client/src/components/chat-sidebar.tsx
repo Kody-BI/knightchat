@@ -142,15 +142,18 @@ export default function ChatSidebar({
     e.stopPropagation();
     
     if (menuOpenChatId === chatId) {
+      console.log('Closing menu');
       setMenuOpenChatId(null);
       setMenuPosition(null);
     } else {
       const button = e.currentTarget as HTMLElement;
       const rect = button.getBoundingClientRect();
-      setMenuPosition({
+      const position = {
         top: rect.top,
         left: Math.min(rect.right + 8, window.innerWidth - 150) // Keep within viewport
-      });
+      };
+      console.log('Opening menu for chat:', chatId, 'at position:', position);
+      setMenuPosition(position);
       setMenuOpenChatId(chatId);
     }
   };
@@ -399,8 +402,15 @@ export default function ChatSidebar({
         <div 
           className="dropdown-menu"
           style={{
+            position: 'fixed',
             top: `${menuPosition.top}px`,
-            left: `${menuPosition.left}px`
+            left: `${menuPosition.left}px`,
+            zIndex: 999999,
+            backgroundColor: 'var(--cyber-surface-elevated)',
+            border: '1px solid var(--cyber-border)',
+            borderRadius: '6px',
+            minWidth: '140px',
+            padding: '4px 0'
           }}
         >
           <button 

@@ -75,13 +75,20 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     height: 100vh;
-    overflow: hidden;
+    overflow-x: hidden !important;
+    overflow-y: hidden;
+    max-width: 100vw;
     background-image: 
       linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
     background-size: 50px 50px;
     background-position: 0 0, 0 0;
     animation: grid-move 20s linear infinite;
+  }
+
+  html {
+    overflow-x: hidden !important;
+    max-width: 100vw;
   }
   
   @keyframes grid-move {
@@ -1172,20 +1179,24 @@
 
 .chat-actions {
   overflow: visible;
+  max-width: 100%;
 }
 
 .chat-item {
   overflow: visible;
+  max-width: 100%;
 }
 
 .chat-list {
-  overflow-x: hidden;
+  overflow-x: hidden !important;
   overflow-y: auto;
+  max-width: 100%;
 }
 
 .sidebar {
-  overflow-x: hidden;
+  overflow-x: hidden !important;
   overflow-y: auto;
+  max-width: 100vw;
 }
 
 /* Create a new stacking context for the menu */
