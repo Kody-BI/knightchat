@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { sendMessage } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
-import { Send, MoreVertical, Download } from "lucide-react";
+import { Send, Settings, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { nanoid } from "nanoid";
 
@@ -206,53 +206,55 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
 
   return (
     <div className={cn("input-container", show && "show")}>
-      <form onSubmit={handleSubmit}>
-        <div className="input-wrapper">
-          <textarea
-            ref={textareaRef}
-            className="message-input"
-            placeholder="Type your message..."
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            onKeyDown={handleKeyDown}
-            rows={1}
-            disabled={sendMessageMutation.isPending}
-          />
-          <button
-            type="submit"
-            className="send-btn"
-            disabled={!message.trim() || sendMessageMutation.isPending}
-          >
-            <Send size={14} />
-          </button>
-          {chatId && (
-            <div className="export-menu-container">
-              <button
-                type="button"
-                className="export-btn"
-                title="Export Chat"
-                onClick={() => setShowExportMenu(!showExportMenu)}
-              >
-                <MoreVertical size={14} />
-              </button>
-              {showExportMenu && (
-                <div className="export-dropdown">
-                  <button 
-                    className="export-dropdown-item"
-                    onClick={() => {
-                      setShowExportMenu(false);
-                      onExportChat?.();
-                    }}
-                  >
-                    <Download size={12} />
-                    Export Chat
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </form>
+      <div className="input-form-wrapper">
+        <form onSubmit={handleSubmit}>
+          <div className="input-wrapper">
+            <textarea
+              ref={textareaRef}
+              className="message-input"
+              placeholder="Type your message..."
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              onKeyDown={handleKeyDown}
+              rows={1}
+              disabled={sendMessageMutation.isPending}
+            />
+            <button
+              type="submit"
+              className="send-btn"
+              disabled={!message.trim() || sendMessageMutation.isPending}
+            >
+              <Send size={14} />
+            </button>
+          </div>
+        </form>
+        {chatId && (
+          <div className="export-menu-container">
+            <button
+              type="button"
+              className="export-btn"
+              title="Export Chat"
+              onClick={() => setShowExportMenu(!showExportMenu)}
+            >
+              <Settings size={16} />
+            </button>
+            {showExportMenu && (
+              <div className="export-dropdown">
+                <button 
+                  className="export-dropdown-item"
+                  onClick={() => {
+                    setShowExportMenu(false);
+                    onExportChat?.();
+                  }}
+                >
+                  <Download size={12} />
+                  Export Chat
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
