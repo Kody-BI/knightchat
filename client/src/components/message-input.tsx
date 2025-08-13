@@ -61,12 +61,29 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       return { loadingMessageId: data.loadingMessageId };
     },
     onSuccess: (response, content, context) => {
-      // Update the URL if we got a new chat ID
-      if (response.chatId && !chatId) {
-        setLocation(`/chat/${response.chatId}`);
-      }
-      
       const currentChatId = response.chatId || chatId;
+      
+      // Handle new chat creation - replace temp chat with real one
+      if (response.chatId && !chatId) {
+        // Update URL to real chat ID
+        setLocation(`/chat/${response.chatId}`);
+        
+        // Replace temp chat in localStorage with real chat
+        const existingChats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+        const tempChatIndex = existingChats.findIndex((c: any) => c.id.startsWith('temp-'));
+        
+        if (tempChatIndex !== -1) {
+          // Update the temp chat with real ID
+          existingChats[tempChatIndex] = {
+            ...existingChats[tempChatIndex],
+            id: response.chatId
+          };
+          localStorage.setItem('brutal-knights-chats', JSON.stringify(existingChats));
+          
+          // Invalidate sidebar query to refresh with new chat ID
+          queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+        }
+      }
       
       // Store AI response in a hidden location for typing effect
       sessionStorage.setItem(`typing-content-${context.loadingMessageId}`, response.message);
@@ -221,8 +238,28 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           };
         });
       } else if (onOptimisticMessage) {
-        // For new chats, trigger typing effect with loading message ID initially
-        // The real message ID will be set when the response comes back
+        // For new chats, immediately create optimistic chat in localStorage
+        const tempChatId = `temp-${nanoid()}`;
+        const optimisticChat = {
+          id: tempChatId,
+          characterId: characterId!,
+          title: messageToSend.length > 30 ? messageToSend.substring(0, 30) + "..." : messageToSend,
+          createdAt: new Date().toISOString(),
+          messages: [userMessage, loadingMessage]
+        };
+        
+        // Add to localStorage immediately so it appears in sidebar
+        const existingChats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+        existingChats.unshift(optimisticChat); // Add to beginning of list
+        localStorage.setItem('brutal-knights-chats', JSON.stringify(existingChats));
+        
+        // Navigate to the temp chat immediately
+        setLocation(`/chat/${tempChatId}`);
+        
+        // Invalidate sidebar query to show the new chat
+        queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+        
+        // Trigger typing effect with loading message ID initially
         onOptimisticMessage(userMessage, loadingMessage);
       }
 
