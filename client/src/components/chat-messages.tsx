@@ -95,7 +95,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
           <div className="message-wrapper">
             <div className="message-header">
               <span className="message-author">
-                {message.role === "user" ? "👤 You" : `⚔️ ${character?.name || "Character"}`}
+                {message.role === "user" ? "You" : character?.name || "Character"}
               </span>
               <span className="message-time">
                 {formatTime(message.createdAt)}
