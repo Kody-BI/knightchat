@@ -109,44 +109,46 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                     const isNewlyGenerated = newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '');
                     const storedContent = messageContentMap.get(message.id || '');
                     
-                    if (isNewlyGenerated && storedContent) {
-                      // Use stored content for typing effect
-                      return (
-                        <TypingText 
-                          text={storedContent} 
-                          delay={100} 
-                          speed={30}
-                          onComplete={() => {
-                            if (message.id) {
-                              setTypingCompletedIds(prev => new Set(prev).add(message.id!));
-                              
-                              // Update localStorage with the final content and clean up sessionStorage
-                              const finalContent = storedContent;
-                              if (finalContent) {
-                                const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
-                                chats.forEach((chat: any) => {
-                                  chat.messages?.forEach((msg: any) => {
-                                    if (msg.id === message.id) {
-                                      msg.content = finalContent;
-                                    }
+                    if (isNewlyGenerated) {
+                      if (storedContent) {
+                        // Use stored content for typing effect
+                        return (
+                          <TypingText 
+                            text={storedContent} 
+                            delay={100} 
+                            speed={30}
+                            onComplete={() => {
+                              if (message.id) {
+                                setTypingCompletedIds(prev => new Set(prev).add(message.id!));
+                                
+                                // Update localStorage with the final content and clean up sessionStorage
+                                const finalContent = storedContent;
+                                if (finalContent) {
+                                  const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+                                  chats.forEach((chat: any) => {
+                                    chat.messages?.forEach((msg: any) => {
+                                      if (msg.id === message.id) {
+                                        msg.content = finalContent;
+                                      }
+                                    });
                                   });
+                                  localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
+                                  sessionStorage.removeItem(`typing-content-${message.id}`);
+                                }
+                                
+                                setMessageContentMap(prev => {
+                                  const newMap = new Map(prev);
+                                  newMap.delete(message.id!);
+                                  return newMap;
                                 });
-                                localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
-                                sessionStorage.removeItem(`typing-content-${message.id}`);
                               }
-                              
-                              setMessageContentMap(prev => {
-                                const newMap = new Map(prev);
-                                newMap.delete(message.id!);
-                                return newMap;
-                              });
-                            }
-                          }}
-                        />
-                      );
-                    } else if (isNewlyGenerated && !storedContent) {
-                      // No content stored yet, show empty to prevent flash
-                      return <span style={{ minHeight: '1rem', display: 'block' }}>&nbsp;</span>;
+                            }}
+                          />
+                        );
+                      } else {
+                        // No content stored yet, show empty content and wait
+                        return <span style={{ minHeight: '1rem', display: 'block' }}>&nbsp;</span>;
+                      }
                     }
                     
                     // For existing messages or completed typing, show content instantly
