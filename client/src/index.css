@@ -1170,8 +1170,15 @@
   position: relative;
 }
 
+.chat-actions {
+  overflow: visible !important;
+}
+
 .dropdown-menu {
-  position: fixed;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  margin-left: 8px;
   background: var(--cyber-surface-elevated);
   border: 1px solid var(--cyber-border);
   border-radius: 6px;
