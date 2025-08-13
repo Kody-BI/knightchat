@@ -1331,3 +1331,35 @@
     transform: translateY(0);
   }
 }
+
+/* Rate limit status */
+.rate-limit-status {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.rate-limit-status .cooldown-text {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.rate-limit-status .warning-text {
+  color: #ffa726;
+  background: rgba(255, 167, 38, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 167, 38, 0.3);
+}
+
+.rate-limit-status .info-text {
+  color: var(--cyber-text-secondary);
+  background: var(--cyber-surface-elevated);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--cyber-border);
+}

@@ -19,6 +19,9 @@ interface MessageInputProps {
 export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated, onExportChat }: MessageInputProps) {
   const [message, setMessage] = useState("");
   const [showExportMenu, setShowExportMenu] = useState(false);
+  const [isOnCooldown, setIsOnCooldown] = useState(false);
+  const [cooldownSeconds, setCooldownSeconds] = useState(0);
+  const [messagesInWindow, setMessagesInWindow] = useState(0);
   const [, setLocation] = useLocation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const queryClient = useQueryClient();
@@ -127,7 +130,31 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Check if user is on cooldown
+    if (isOnCooldown) {
+      toast({
+        title: "Slow down there!",
+        description: `Please wait ${cooldownSeconds} seconds before sending another message.`,
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    // Check rate limit
+    if (!checkRateLimit()) {
+      toast({
+        title: "Rate limit reached",
+        description: `You've sent ${RATE_LIMIT} messages in the last minute. Please wait a moment.`,
+        variant: "destructive",
+      });
+      startCooldown();
+      return;
+    }
+    
     if (message.trim() && !sendMessageMutation.isPending) {
+      // Add timestamp for rate limiting
+      addMessageTimestamp();
       const messageToSend = message.trim();
       setMessage(""); // Clear input immediately
       
@@ -204,6 +231,75 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
     }
   }, [showExportMenu]);
 
+  // Rate limiting logic
+  const RATE_LIMIT = 6; // messages per minute
+  const COOLDOWN_DURATION = 15; // seconds
+  
+  const checkRateLimit = () => {
+    const now = Date.now();
+    const storageKey = `rateLimit_${chatId || 'new'}`;
+    const timestamps = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    
+    // Remove timestamps older than 1 minute
+    const oneMinuteAgo = now - 60 * 1000;
+    const recentMessages = timestamps.filter((ts: number) => ts > oneMinuteAgo);
+    
+    setMessagesInWindow(recentMessages.length);
+    
+    if (recentMessages.length >= RATE_LIMIT) {
+      return false; // Rate limit exceeded
+    }
+    
+    return true; // Can send message
+  };
+
+  const addMessageTimestamp = () => {
+    const now = Date.now();
+    const storageKey = `rateLimit_${chatId || 'new'}`;
+    const timestamps = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    
+    // Add current timestamp and clean old ones
+    const oneMinuteAgo = now - 60 * 1000;
+    const updatedTimestamps = [...timestamps.filter((ts: number) => ts > oneMinuteAgo), now];
+    
+    localStorage.setItem(storageKey, JSON.stringify(updatedTimestamps));
+    setMessagesInWindow(updatedTimestamps.length);
+  };
+
+  const startCooldown = () => {
+    setIsOnCooldown(true);
+    setCooldownSeconds(COOLDOWN_DURATION);
+    
+    const countdown = setInterval(() => {
+      setCooldownSeconds(prev => {
+        if (prev <= 1) {
+          clearInterval(countdown);
+          setIsOnCooldown(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+  };
+
+  // Check rate limit on component mount and when chatId changes
+  useEffect(() => {
+    if (chatId) {
+      checkRateLimit();
+    }
+  }, [chatId]);
+
+  // Refresh rate limit display every 10 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      if (!isOnCooldown) {
+        checkRateLimit();
+      }
+    }, 10000);
+    
+    return () => clearInterval(interval);
+  }, [isOnCooldown, chatId]);
+
   return (
     <div className={cn("input-container", show && "show")}>
       <div className="input-with-settings">
@@ -222,7 +318,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
             <button
               type="submit"
               className="send-btn"
-              disabled={!message.trim() || sendMessageMutation.isPending}
+              disabled={!message.trim() || sendMessageMutation.isPending || isOnCooldown}
             >
               <Send size={14} />
             </button>
@@ -255,6 +351,25 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           </div>
         )}
       </div>
+      
+      {/* Rate limit status */}
+      {(messagesInWindow > 0 || isOnCooldown) && (
+        <div className="rate-limit-status">
+          {isOnCooldown ? (
+            <span className="cooldown-text">
+              Slow mode active - wait {cooldownSeconds}s before next message
+            </span>
+          ) : messagesInWindow >= RATE_LIMIT - 1 ? (
+            <span className="warning-text">
+              {RATE_LIMIT - messagesInWindow} message{RATE_LIMIT - messagesInWindow !== 1 ? 's' : ''} remaining this minute
+            </span>
+          ) : (
+            <span className="info-text">
+              {messagesInWindow}/{RATE_LIMIT} messages sent this minute
+            </span>
+          )}
+        </div>
+      )}
     </div>
   );
 }
