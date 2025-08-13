@@ -62,7 +62,7 @@ Remember: You ARE this character. Respond with ONLY their spoken words in natura
       max_tokens: 400, // Optimized balance: faster than 1024, allows full responses
       temperature: 0.8, // Restored for character variety
       system: systemPrompt,
-      messages: messages, // Full conversation history preserved for character accuracy
+      messages: messages.filter(msg => msg.content.trim() !== ''), // Filter out empty messages
     });
 
     const messageContent = response.content[0];

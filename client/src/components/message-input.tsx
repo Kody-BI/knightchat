@@ -353,21 +353,11 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       </div>
       
       {/* Rate limit status */}
-      {(messagesInWindow > 0 || isOnCooldown) && (
+      {isOnCooldown && (
         <div className="rate-limit-status">
-          {isOnCooldown ? (
-            <span className="cooldown-text">
-              Slow mode active - wait {cooldownSeconds}s before next message
-            </span>
-          ) : messagesInWindow >= RATE_LIMIT - 1 ? (
-            <span className="warning-text">
-              {RATE_LIMIT - messagesInWindow} message{RATE_LIMIT - messagesInWindow !== 1 ? 's' : ''} remaining this minute
-            </span>
-          ) : (
-            <span className="info-text">
-              {messagesInWindow}/{RATE_LIMIT} messages sent this minute
-            </span>
-          )}
+          <span className="cooldown-text">
+            Too many messages sent, try again in {cooldownSeconds}s
+          </span>
         </div>
       )}
     </div>
