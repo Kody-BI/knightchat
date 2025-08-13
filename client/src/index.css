@@ -1171,19 +1171,21 @@
 }
 
 .chat-actions {
-  overflow: visible !important;
+  overflow: visible;
 }
 
 .chat-item {
-  overflow: visible !important;
+  overflow: visible;
 }
 
 .chat-list {
-  overflow: visible !important;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .sidebar {
-  overflow: visible !important;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 /* Create a new stacking context for the menu */
@@ -1197,10 +1199,7 @@
 }
 
 .dropdown-menu {
-  position: absolute;
-  top: 0;
-  left: 100%;
-  margin-left: 8px;
+  position: fixed;
   background: var(--cyber-surface-elevated);
   border: 1px solid var(--cyber-border);
   border-radius: 6px;
@@ -1211,6 +1210,7 @@
   min-width: 140px;
   z-index: 999999;
   animation: slideRight 0.15s ease-out;
+  pointer-events: auto;
 }
 
 .dropdown-item {
