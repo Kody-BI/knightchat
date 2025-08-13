@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { sendMessage } from "@/lib/api";
 import { useToast } from "@/hooks/use-toast";
-import { Send } from "lucide-react";
+import { Send, MoreVertical, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { nanoid } from "nanoid";
 
@@ -13,10 +13,12 @@ interface MessageInputProps {
   show: boolean;
   onOptimisticMessage?: (userMessage: any, loadingMessage: any) => void;
   onNewMessageGenerated?: (messageId: string) => void;
+  onExportChat?: () => void;
 }
 
-export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated }: MessageInputProps) {
+export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated, onExportChat }: MessageInputProps) {
   const [message, setMessage] = useState("");
+  const [showExportMenu, setShowExportMenu] = useState(false);
   const [, setLocation] = useLocation();
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const queryClient = useQueryClient();
@@ -187,6 +189,21 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
     }
   }, [message]);
 
+  // Close export menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      const target = event.target as HTMLElement;
+      if (!target.closest('.export-menu-container')) {
+        setShowExportMenu(false);
+      }
+    };
+
+    if (showExportMenu) {
+      document.addEventListener('click', handleClickOutside);
+      return () => document.removeEventListener('click', handleClickOutside);
+    }
+  }, [showExportMenu]);
+
   return (
     <div className={cn("input-container", show && "show")}>
       <form onSubmit={handleSubmit}>
@@ -208,6 +225,32 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           >
             <Send size={14} />
           </button>
+          {chatId && (
+            <div className="export-menu-container">
+              <button
+                type="button"
+                className="export-btn"
+                title="Export Chat"
+                onClick={() => setShowExportMenu(!showExportMenu)}
+              >
+                <MoreVertical size={14} />
+              </button>
+              {showExportMenu && (
+                <div className="export-dropdown">
+                  <button 
+                    className="export-dropdown-item"
+                    onClick={() => {
+                      setShowExportMenu(false);
+                      onExportChat?.();
+                    }}
+                  >
+                    <Download size={12} />
+                    Export Chat
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </form>
     </div>
