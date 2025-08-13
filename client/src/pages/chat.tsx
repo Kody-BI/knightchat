@@ -10,6 +10,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useToast } from "@/hooks/use-toast";
 import { characters } from "@/lib/characters";
 import { format } from "date-fns";
+import CreditsDisplay from "@/components/credits-display";
 
 export default function ChatPage() {
   const { chatId } = useParams();
@@ -165,6 +166,9 @@ export default function ChatPage() {
 
   return (
     <div className="app-container">
+      {/* Credits Display */}
+      <CreditsDisplay />
+      
       {/* Mobile hamburger menu */}
       {isMobile && (
         <button

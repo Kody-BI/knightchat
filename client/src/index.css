@@ -1363,3 +1363,108 @@
   border-radius: 4px;
   border: 1px solid var(--cyber-border);
 }
+
+/* Credits Display */
+.credits-display {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 50;
+  background: var(--cyber-surface-elevated);
+  border: 1px solid var(--cyber-border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  min-width: 120px;
+}
+
+.credits-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.credits-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--cyber-text-primary);
+  font-weight: 600;
+}
+
+.credits-count svg {
+  color: var(--cyber-primary);
+  filter: drop-shadow(0 0 2px var(--cyber-primary));
+}
+
+.credits-number {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.credits-total {
+  color: var(--cyber-text-secondary);
+  font-size: 11px;
+}
+
+.credits-reset {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--cyber-text-secondary);
+  font-size: 10px;
+}
+
+.credits-reset svg {
+  opacity: 0.7;
+}
+
+/* Low credits warning */
+.credits-display.low-credits {
+  border-color: #ffa726;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 167, 38, 0.2);
+}
+
+.credits-display.low-credits .credits-count {
+  color: #ffa726;
+}
+
+.credits-display.low-credits .credits-count svg {
+  color: #ffa726;
+  filter: drop-shadow(0 0 2px #ffa726);
+}
+
+/* No credits state */
+.credits-display.no-credits {
+  border-color: #ff6b6b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 107, 107, 0.2);
+}
+
+.credits-display.no-credits .credits-count {
+  color: #ff6b6b;
+}
+
+.credits-display.no-credits .credits-count svg {
+  color: #ff6b6b;
+  filter: drop-shadow(0 0 2px #ff6b6b);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .credits-display {
+    top: 60px; /* Below hamburger menu */
+    right: 12px;
+    padding: 6px 10px;
+    min-width: 100px;
+  }
+  
+  .credits-info {
+    font-size: 11px;
+  }
+  
+  .credits-number {
+    font-size: 13px;
+  }
+}

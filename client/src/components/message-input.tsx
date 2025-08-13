@@ -6,6 +6,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Send, Settings, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { nanoid } from "nanoid";
+import { useCredit, getCreditData } from "@/lib/credits";
 
 interface MessageInputProps {
   chatId?: string;
@@ -152,10 +153,31 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       startCooldown();
       return;
     }
+
+    // Check daily credits
+    const creditData = getCreditData();
+    if (creditData.credits <= 0) {
+      toast({
+        title: "Daily limit reached",
+        description: "You've used all your daily credits. They will reset at midnight.",
+        variant: "destructive",
+      });
+      return;
+    }
     
     if (message.trim() && !sendMessageMutation.isPending) {
       // Add timestamp for rate limiting
       addMessageTimestamp();
+      
+      // Use a credit
+      if (!useCredit()) {
+        toast({
+          title: "No credits remaining",
+          description: "You've reached your daily message limit.",
+          variant: "destructive",
+        });
+        return;
+      }
       const messageToSend = message.trim();
       setMessage(""); // Clear input immediately
       
