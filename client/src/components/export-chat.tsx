@@ -38,8 +38,9 @@ Messages: ${validMessages.length}
 
     validMessages.forEach(message => {
       const time = formatTime(message.createdAt);
+      const emoji = message.role === "user" ? "👤" : "⚔️";
       const author = message.role === "user" ? "You" : character?.name || "Character";
-      exportContent += `[${time}] ${author}: ${message.content}\n\n`;
+      exportContent += `[${time}] ${emoji} ${author}: ${message.content}\n\n`;
     });
 
     exportContent += `---
