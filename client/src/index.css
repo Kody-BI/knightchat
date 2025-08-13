@@ -1171,10 +1171,7 @@
 }
 
 .dropdown-menu {
-  position: absolute;
-  top: 0;
-  left: 100%;
-  margin-left: 8px;
+  position: fixed;
   background: var(--cyber-surface-elevated);
   border: 1px solid var(--cyber-border);
   border-radius: 6px;
@@ -1183,7 +1180,7 @@
     0 0 15px rgba(0, 255, 255, 0.2);
   padding: 4px 0;
   min-width: 140px;
-  z-index: 1000;
+  z-index: 9999;
   animation: slideRight 0.15s ease-out;
 }
 
