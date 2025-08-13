@@ -8,6 +8,8 @@ export interface ChatMessage {
   createdAt?: string;
   timestamp?: string;
   isLoading?: boolean;
+  terminated?: boolean;
+  terminationReason?: string;
 }
 
 export interface Chat {
@@ -17,6 +19,8 @@ export interface Chat {
   createdAt: string;
   updatedAt: string;
   messages: ChatMessage[];
+  terminated?: boolean;
+  terminationReason?: string;
 }
 
 const STORAGE_KEY = 'brutal-knights-chats';
@@ -70,6 +74,8 @@ export function updateLocalChat(chatId: string, updates: {
   title?: string;
   messages?: ChatMessage[];
   addMessage?: ChatMessage;
+  terminated?: boolean;
+  terminationReason?: string;
 }): Chat | null {
   const chats = getLocalChats();
   const chatIndex = chats.findIndex(chat => chat.id === chatId);
@@ -88,6 +94,14 @@ export function updateLocalChat(chatId: string, updates: {
   
   if (updates.addMessage) {
     chat.messages.push(updates.addMessage);
+  }
+  
+  if (updates.terminated !== undefined) {
+    chat.terminated = updates.terminated;
+  }
+  
+  if (updates.terminationReason) {
+    chat.terminationReason = updates.terminationReason;
   }
   
   chat.updatedAt = new Date().toISOString();

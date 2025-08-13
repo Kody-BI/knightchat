@@ -21,6 +21,8 @@ export interface ChatResponse {
   };
   chatId: string;
   assistantMessageId?: string;
+  terminated?: boolean;
+  terminationReason?: string;
 }
 
 // Send message to AI and handle local storage
@@ -71,14 +73,23 @@ export async function sendMessage(
       // Add assistant response to local chat
       if (finalChatId) {
         const assistantId = `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-        updateLocalChat(finalChatId, { 
-          addMessage: { 
-            id: assistantId,
-            role: "assistant", 
-            content: result.message,
-            createdAt: new Date().toISOString()
-          } 
-        });
+        const messageData = {
+          id: assistantId,
+          role: "assistant" as const, 
+          content: result.message,
+          createdAt: new Date().toISOString(),
+          ...(result.terminated && { terminated: true, terminationReason: result.terminationReason })
+        };
+        
+        updateLocalChat(finalChatId, { addMessage: messageData });
+        
+        // Mark chat as terminated if the response was terminated
+        if (result.terminated) {
+          updateLocalChat(finalChatId, { 
+            terminated: true, 
+            terminationReason: result.terminationReason 
+          });
+        }
         
         // Return the assistant message ID for typing effect tracking
         return {

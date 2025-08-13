@@ -45,3 +45,18 @@ export const chatRequestSchema = z.object({
 });
 
 export type ChatRequest = z.infer<typeof chatRequestSchema>;
+
+export const chatResponseSchema = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  usage: z.object({
+    input_tokens: z.number(),
+    output_tokens: z.number(),
+  }),
+  chatId: z.string(),
+  terminated: z.boolean().optional(),
+  terminationReason: z.string().optional(),
+  assistantMessageId: z.string().optional(),
+});
+
+export type ChatResponse = z.infer<typeof chatResponseSchema>;

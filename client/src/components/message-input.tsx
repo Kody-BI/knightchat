@@ -16,9 +16,10 @@ interface MessageInputProps {
   onNewMessageGenerated?: (messageId: string) => void;
   onExportChat?: () => void;
   disabled?: boolean;
+  isConversationTerminated?: boolean;
 }
 
-export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated, onExportChat, disabled }: MessageInputProps) {
+export default function MessageInput({ chatId, characterId, show, onOptimisticMessage, onNewMessageGenerated, onExportChat, disabled, isConversationTerminated }: MessageInputProps) {
   const [message, setMessage] = useState("");
   const [showExportMenu, setShowExportMenu] = useState(false);
   const [isOnCooldown, setIsOnCooldown] = useState(false);
@@ -132,6 +133,16 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Check if conversation is terminated
+    if (isConversationTerminated) {
+      toast({
+        title: "Conversation ended",
+        description: "This conversation has been terminated and cannot continue.",
+        variant: "destructive",
+      });
+      return;
+    }
     
     // Check if user is on cooldown
     if (isOnCooldown) {
@@ -331,17 +342,23 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
             <textarea
               ref={textareaRef}
               className="message-input"
-              placeholder={disabled ? "Knight is typing..." : "Type your message..."}
+              placeholder={
+                isConversationTerminated 
+                  ? "This conversation has been terminated" 
+                  : disabled 
+                    ? "Knight is typing..." 
+                    : "Type your message..."
+              }
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               onKeyDown={handleKeyDown}
               rows={1}
-              disabled={sendMessageMutation.isPending || disabled}
+              disabled={sendMessageMutation.isPending || disabled || isConversationTerminated}
             />
             <button
               type="submit"
               className="send-btn"
-              disabled={!message.trim() || sendMessageMutation.isPending || isOnCooldown || disabled}
+              disabled={!message.trim() || sendMessageMutation.isPending || isOnCooldown || disabled || isConversationTerminated}
             >
               <Send size={14} />
             </button>
@@ -376,10 +393,19 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       </div>
       
       {/* Rate limit status */}
-      {isOnCooldown && (
+      {isOnCooldown && !isConversationTerminated && (
         <div className="rate-limit-status">
           <span className="cooldown-text">
             Too many messages sent, try again in {cooldownSeconds}s
+          </span>
+        </div>
+      )}
+      
+      {/* Termination status */}
+      {isConversationTerminated && (
+        <div className="rate-limit-status">
+          <span className="termination-text">
+            Conversation terminated - Input disabled
           </span>
         </div>
       )}

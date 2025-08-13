@@ -24,6 +24,13 @@ Brutal Knights is a character-based chat application that allows users to intera
 - **State Management**: TanStack Query (React Query) for server state management and caching
 - **Mobile Support**: Responsive design with mobile-first approach using custom hooks for device detection
 
+### Security & Content Filtering
+- **AI Manipulation Prevention**: Advanced content filtering system that detects and blocks manipulation tactics
+- **Pattern Recognition**: Identifies sexual content, blackmail attempts, reality manipulation, and escalation tactics
+- **Automatic Termination**: Conversations are automatically terminated when inappropriate behavior is detected
+- **Input Disabling**: Text input is permanently disabled after conversation termination
+- **Real-time Analysis**: Every user message is analyzed before being sent to AI for processing
+
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js server
 - **Language**: TypeScript with ES modules

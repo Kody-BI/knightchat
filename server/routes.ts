@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { chatRequestSchema, insertChatSchema, insertMessageSchema } from "@shared/schema";
 import { generateCharacterResponse } from "./services/claude";
 import { getCharacterById } from "../client/src/lib/characters";
+import { ContentFilter } from "./services/content-filter";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all chats
@@ -88,8 +89,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Invalid character ID" });
       }
 
-      // Generate character response immediately (skip database operations for speed)
-      // Since we're using localStorage on frontend, backend storage is redundant
+      // Get the latest user message for content filtering
+      const latestMessage = messages[messages.length - 1];
+      if (latestMessage?.role === 'user') {
+        // Extract conversation history (last 6 messages for context)
+        const conversationHistory = messages
+          .slice(-6)
+          .map(msg => msg.content);
+
+        // Analyze the message for inappropriate content
+        const filterResult = ContentFilter.analyzeMessage(latestMessage.content, conversationHistory);
+        
+        if (filterResult.shouldBlock && filterResult.severity === 'terminate') {
+          // Return termination message instead of generating AI response
+          const terminationMessage = ContentFilter.getTerminationMessage(filterResult.reason);
+          
+          return res.json({
+            success: true,
+            message: terminationMessage,
+            usage: { input_tokens: 0, output_tokens: 0 },
+            chatId: chatId || `chat_${Date.now()}`,
+            terminated: true,
+            terminationReason: filterResult.reason
+          });
+        }
+      }
+
+      // Generate character response if content passes filter
       const response = await generateCharacterResponse(messages, character);
 
       res.json({
@@ -97,6 +123,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: response.message,
         usage: response.usage,
         chatId: chatId || `chat_${Date.now()}`, // Generate ID if needed
+        terminated: false
       });
     } catch (error) {
       console.error('Chat API error:', error);

@@ -216,6 +216,7 @@ export default function ChatPage() {
               }}
               onExportChat={handleExportChat}
               disabled={isTypingActive}
+              isConversationTerminated={chatData?.chat?.terminated}
             />
           </>
         )}
