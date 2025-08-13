@@ -3,6 +3,7 @@ import { characters } from "@/lib/characters";
 import type { Message } from "@shared/schema";
 import TypingText from "./typing-text";
 import LoadingDots from "./loading-dots";
+import { queryClient } from "@/lib/queryClient";
 
 interface ChatMessagesProps {
   chatId?: string;
@@ -115,8 +116,9 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                         if (message.id) {
                           const finalContent = messageContentMap.get(message.id || '');
                           
-                          // Update localStorage with final content
+                          // Update localStorage and React Query cache with final content
                           if (finalContent) {
+                            // Update localStorage
                             const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
                             chats.forEach((chat: any) => {
                               chat.messages?.forEach((msg: any) => {
@@ -126,6 +128,28 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                               });
                             });
                             localStorage.setItem('brutal-knights-chats', JSON.stringify(chats));
+                            
+                            // Update React Query cache so the UI shows the content
+                            const currentChatId = chats.find((c: any) => 
+                              c.messages?.some((m: any) => m.id === message.id)
+                            )?.id;
+                            
+                            if (currentChatId) {
+                              queryClient.setQueryData(["/api/chats", currentChatId], (old: any) => {
+                                if (!old?.chat) return old;
+                                const updatedMessages = old.chat.messages.map((msg: any) => {
+                                  if (msg.id === message.id) {
+                                    return { ...msg, content: finalContent };
+                                  }
+                                  return msg;
+                                });
+                                return {
+                                  ...old,
+                                  chat: { ...old.chat, messages: updatedMessages }
+                                };
+                              });
+                            }
+                            
                             sessionStorage.removeItem(`typing-content-${message.id}`);
                           }
                           
