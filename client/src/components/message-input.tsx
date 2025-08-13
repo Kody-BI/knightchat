@@ -206,55 +206,53 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
 
   return (
     <div className={cn("input-container", show && "show")}>
-      <div className="input-form-wrapper">
-        <form onSubmit={handleSubmit}>
-          <div className="input-wrapper">
-            <textarea
-              ref={textareaRef}
-              className="message-input"
-              placeholder="Type your message..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              onKeyDown={handleKeyDown}
-              rows={1}
-              disabled={sendMessageMutation.isPending}
-            />
-            <button
-              type="submit"
-              className="send-btn"
-              disabled={!message.trim() || sendMessageMutation.isPending}
-            >
-              <Send size={14} />
-            </button>
-          </div>
-        </form>
-        {chatId && (
-          <div className="export-menu-container">
-            <button
-              type="button"
-              className="export-btn"
-              title="Export Chat"
-              onClick={() => setShowExportMenu(!showExportMenu)}
-            >
-              <Settings size={16} />
-            </button>
-            {showExportMenu && (
-              <div className="export-dropdown">
-                <button 
-                  className="export-dropdown-item"
-                  onClick={() => {
-                    setShowExportMenu(false);
-                    onExportChat?.();
-                  }}
-                >
-                  <Download size={12} />
-                  Export Chat
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
+      <form onSubmit={handleSubmit}>
+        <div className="input-wrapper">
+          <textarea
+            ref={textareaRef}
+            className="message-input"
+            placeholder="Type your message..."
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            onKeyDown={handleKeyDown}
+            rows={1}
+            disabled={sendMessageMutation.isPending}
+          />
+          <button
+            type="submit"
+            className="send-btn"
+            disabled={!message.trim() || sendMessageMutation.isPending}
+          >
+            <Send size={14} />
+          </button>
+        </div>
+      </form>
+      {chatId && (
+        <div className="export-menu-container">
+          <button
+            type="button"
+            className="export-btn"
+            title="Export Chat"
+            onClick={() => setShowExportMenu(!showExportMenu)}
+          >
+            <Settings size={16} />
+          </button>
+          {showExportMenu && (
+            <div className="export-dropdown">
+              <button 
+                className="export-dropdown-item"
+                onClick={() => {
+                  setShowExportMenu(false);
+                  onExportChat?.();
+                }}
+              >
+                <Download size={12} />
+                Export Chat
+              </button>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

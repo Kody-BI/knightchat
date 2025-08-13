@@ -1244,32 +1244,27 @@
   color: var(--cyber-primary);
 }
 
-/* Input form wrapper for flex layout */
-.input-form-wrapper {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
-}
-
 /* Export menu in message input area */
 .export-menu-container {
   position: relative;
-  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
 }
 
 .export-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  padding: 8px;
   background: transparent;
   border: 1px solid var(--cyber-border);
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--cyber-text-secondary);
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  min-width: 42px;
-  height: 42px;
+  min-width: 36px;
+  height: 36px;
 }
 
 .export-btn:hover {
