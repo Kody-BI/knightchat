@@ -546,16 +546,21 @@
   box-sizing: border-box;
 }
 
-/* Knight header styling for full content area width */
-.knight-header-display {
+/* Knight header styling for full content area width and blur effect */
+.knight-header-display,
+div.knight-header-display {
   /* On desktop, span the full content area (viewport minus sidebar) */
   width: calc(100vw - 280px) !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
-  /* Enhanced transparency and blur effects */
-  background: linear-gradient(to bottom, rgba(17, 24, 39, 0.7), rgba(17, 24, 39, 0.5)) !important;
-  backdrop-filter: blur(12px) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.8) !important;
+  /* Transparent dark background with blur effect */
+  background: rgba(17, 24, 39, 0.65) !important;
+  backdrop-filter: blur(12px) saturate(1.2) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+  /* Ensure proper positioning */
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
 }
 
 /* Mobile adjustments */
