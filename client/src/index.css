@@ -227,7 +227,9 @@
 .chat-history {
   flex: 1;
   overflow-y: auto;
-  padding: 8px;
+  padding: 12px 8px 16px 8px;
+  /* Hide scrollbars on hover effects */
+  scrollbar-width: thin;
 }
 
 .chat-item {
@@ -262,7 +264,7 @@
 .chat-item:hover {
   background: var(--muted);
   border-color: var(--cyber-primary);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   box-shadow: 
     0 0 20px rgba(0, 255, 255, 0.4),
     inset 0 0 15px rgba(0, 255, 255, 0.1);

@@ -121,7 +121,6 @@ export default function ChatPage() {
     const lastUserMessage = messages.filter(m => m.role === "user").slice(-1)[0];
     if (lastUserMessage) {
       const detectedMood = detectMood(lastUserMessage.content, character);
-      console.log(`Mood detection for "${lastUserMessage.content}": ${detectedMood?.name || 'none'}`);
       setCurrentMood(detectedMood);
     } else {
       // Default to null for brand new chats (use character's default portrait)
