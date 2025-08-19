@@ -13,6 +13,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 - Cyan/purple color palette with neon glow effects and animated grid patterns
 - Glassmorphism effects and smooth animations throughout interface
 - **Privacy Requirement**: All chats must be stored locally on user's device only (not shared between devices/users)
+- **Preferred Future Features**: Knight Mood System and Voice Mode identified as priority enhancements
 
 ## System Architecture
 
@@ -130,6 +131,10 @@ Brutal Knights is a character-based chat application that allows users to intera
 - Knight data and assets easily modifiable in `client/src/lib/characters.ts`
 
 ## Future Feature Ideas (Brainstormed)
+
+### Priority Features (User Selected)
+- **Knight Mood System**: Dynamic emotional states affecting responses - battle-weary, triumphant, melancholic moods
+- **Voice Mode**: Text-to-speech for Knight responses with medieval voice filters and immersive audio experience
 
 ### Character Enhancement Features
 - **Knight Mood System**: Dynamic emotional states that affect responses (battle-weary, triumphant, melancholic)
