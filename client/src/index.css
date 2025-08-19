@@ -546,19 +546,14 @@
   box-sizing: border-box;
 }
 
-/* Knight header styling for full content area width and blur effect */
-.knight-header-display,
-div.knight-header-display {
-  /* On desktop, span the full content area (viewport minus sidebar) */
+/* FORCE BLUR EFFECT - DEBUG MODE */
+.knight-header-display {
   width: calc(100vw - 280px) !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
-  /* Transparent dark background with blur effect - MATCH INLINE STYLES */
-  background: rgba(17, 24, 39, 0.6) !important;
-  background-image: none !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  /* Ensure proper positioning */
+  background-color: rgba(255, 0, 0, 0.6) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
   position: sticky !important;
   top: 0 !important;
   z-index: 50 !important;
