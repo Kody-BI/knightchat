@@ -44,29 +44,49 @@ export async function sendMessage(
     if (result.success) {
       let finalChatId = chatId;
       
-      // If no chatId provided, create new local chat  
+      // If no chatId provided, check if it's a temp chat or create new
       if (!finalChatId) {
-        const title = generateChatTitle(messages[messages.length - 1]?.content || "New Chat");
-        const newChat = createLocalChat(characterId, title);
-        finalChatId = newChat.id;
+        // Check if this is a temp chat that already exists
+        const existingChats = getLocalChats();
+        const tempChat = existingChats.find(c => c.id.startsWith('temp-'));
         
-        // Add all messages to the new chat (they include the user message)
-        for (const msg of messages) {
-          updateLocalChat(finalChatId, { addMessage: {
-            ...msg,
-            id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-            createdAt: new Date().toISOString()
-          } });
+        if (tempChat) {
+          // Use the existing temp chat and convert it to permanent
+          finalChatId = `chat_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+          updateLocalChat(tempChat.id, { id: finalChatId });
+          // Don't add messages again - they already exist from optimistic creation
+        } else {
+          // Create new local chat (fallback for non-temp scenarios)
+          const title = generateChatTitle(messages[messages.length - 1]?.content || "New Chat");
+          const newChat = createLocalChat(characterId, title);
+          finalChatId = newChat.id;
+          
+          // Add all messages to the new chat (they include the user message)
+          for (const msg of messages) {
+            updateLocalChat(finalChatId, { addMessage: {
+              ...msg,
+              id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+              createdAt: new Date().toISOString()
+            } });
+          }
         }
       } else {
-        // For existing chats, add the latest user message 
+        // For existing chats, add the latest user message only if not already added
         const latestUserMessage = messages[messages.length - 1];
         if (latestUserMessage && latestUserMessage.role === "user") {
-          updateLocalChat(finalChatId, { addMessage: {
-            ...latestUserMessage,
-            id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-            createdAt: new Date().toISOString()
-          } });
+          // Check if this message already exists (from optimistic updates)
+          const existingChat = getLocalChat(finalChatId);
+          const messageExists = existingChat?.messages.some(m => 
+            m.role === "user" && m.content === latestUserMessage.content
+          );
+          
+          if (!messageExists) {
+            updateLocalChat(finalChatId, { addMessage: {
+              ...latestUserMessage,
+              id: `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+              createdAt: new Date().toISOString()
+            } });
+          }
         }
       }
       

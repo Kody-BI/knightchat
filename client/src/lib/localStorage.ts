@@ -76,6 +76,7 @@ export function updateLocalChat(chatId: string, updates: {
   addMessage?: ChatMessage;
   terminated?: boolean;
   terminationReason?: string;
+  id?: string; // Allow changing chat ID for temp->permanent conversion
 }): Chat | null {
   const chats = getLocalChats();
   const chatIndex = chats.findIndex(chat => chat.id === chatId);
@@ -83,6 +84,10 @@ export function updateLocalChat(chatId: string, updates: {
   if (chatIndex === -1) return null;
 
   const chat = chats[chatIndex];
+  
+  if (updates.id) {
+    chat.id = updates.id;
+  }
   
   if (updates.title) {
     chat.title = updates.title;

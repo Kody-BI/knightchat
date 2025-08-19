@@ -31,8 +31,8 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
   const { toast } = useToast();
 
   const sendMessageMutation = useMutation({
-    mutationFn: async (data: { content: string; loadingMessageId: string }) => {
-      const { content, loadingMessageId } = data;
+    mutationFn: async (data: { content: string; loadingMessageId: string; tempChatId?: string }) => {
+      const { content, loadingMessageId, tempChatId } = data;
       if (!characterId) throw new Error("No character selected");
 
       // Wait a moment to ensure UI has updated
@@ -41,7 +41,10 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       // Get existing messages for context (excluding loading messages)
       const existingMessages = chatId 
         ? (queryClient.getQueryData(["/api/chats", chatId]) as any)?.chat?.messages || []
-        : [];
+        : tempChatId 
+          ? JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]')
+              .find((c: any) => c.id === tempChatId)?.messages?.filter((msg: any) => !msg.isLoading) || []
+          : [];
 
       const messageHistory = existingMessages
         .filter((msg: any) => !msg.isLoading)
@@ -50,11 +53,13 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           content: msg.content,
         }));
 
-      // Add the new user message
-      messageHistory.push({ role: "user" as const, content });
+      // For temp chats, don't add the user message again as it's already in localStorage
+      if (!tempChatId) {
+        messageHistory.push({ role: "user" as const, content });
+      }
 
-      const result = await sendMessage(messageHistory, characterId, chatId);
-      return { ...result, loadingMessageId };
+      const result = await sendMessage(messageHistory, characterId, tempChatId || chatId);
+      return { ...result, loadingMessageId, tempChatId };
     },
     onMutate: async (data: { content: string; loadingMessageId: string }) => {
       // This runs BEFORE the API call, just return the data we need
@@ -263,10 +268,16 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         onOptimisticMessage(userMessage, loadingMessage);
       }
 
-      // THEN make the API call
+      // THEN make the API call (but pass the tempChatId if we created one)
+      const tempChatId = chatId ? undefined : (() => {
+        const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
+        return chats.length > 0 ? chats[0].id : undefined;
+      })();
+      
       sendMessageMutation.mutate({
         content: messageToSend,
-        loadingMessageId: loadingMessage.id
+        loadingMessageId: loadingMessage.id,
+        tempChatId
       });
     }
   };
