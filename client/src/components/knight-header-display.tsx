@@ -34,7 +34,7 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
   const moodName = displayMood?.name || 'default';
 
   return (
-    <div className={`knight-header-display sticky top-0 left-0 right-0 z-10 bg-gradient-to-b from-gray-900/95 to-gray-900/80 backdrop-blur-sm border-b border-cyan-400/20 w-full ${className}`}>
+    <div className={`knight-header-display sticky top-0 z-10 bg-gradient-to-b from-gray-900/95 to-gray-900/80 backdrop-blur-sm border-b border-cyan-400/20 ${className}`}>
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full max-w-none">
         {/* Centered Large Knight Portrait for Mood Showcase */}
         <div className="relative flex-shrink-0">
