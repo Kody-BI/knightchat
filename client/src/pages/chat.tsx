@@ -123,8 +123,8 @@ export default function ChatPage() {
       const detectedMood = detectMood(lastUserMessage.content, character);
       setCurrentMood(detectedMood);
     } else {
-      // Default to first mood for brand new chats
-      setCurrentMood(character.moods[0] || null);
+      // Default to null for brand new chats (use character's default portrait)
+      setCurrentMood(null);
     }
   }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId, chatId, isInitialLoad]);
 
