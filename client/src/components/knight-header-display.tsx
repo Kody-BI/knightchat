@@ -40,13 +40,12 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
       style={{
         position: 'sticky',
         top: 0,
-        zIndex: 10,
+        zIndex: 1000,
         borderBottom: '1px solid rgba(6, 182, 212, 0.2)',
-        backgroundColor: 'rgba(17, 24, 39, 0.6)',
+        background: 'rgba(17, 24, 39, 0.6)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
-        background: 'rgba(17, 24, 39, 0.6)',
-        filter: 'none'
+        isolation: 'isolate'
       }}
     >
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
