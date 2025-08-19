@@ -36,13 +36,8 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
 
   return (
     <div 
+      className="fixed top-0 left-0 md:left-[280px] right-0 z-[9999] w-full md:w-[calc(100vw-280px)]"
       style={{
-        position: 'absolute',
-        top: 0,
-        left: '280px',
-        right: 0,
-        width: 'calc(100vw - 280px)',
-        zIndex: 9999,
         backgroundColor: 'rgba(17, 24, 39, 0.6)',
         backdropFilter: 'blur(18px)',
         WebkitBackdropFilter: 'blur(18px)',
