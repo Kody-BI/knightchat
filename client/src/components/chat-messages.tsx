@@ -138,7 +138,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
   return (
     <div className="chat-messages">
       {/* Messages container with padding for external header */}
-      <div className="messages-container pt-40 md:pt-44">
+      <div className="messages-container" style={{ paddingTop: 'var(--knight-header-height)' }}>
         {/* Conversation intro removed - now in header */}
       
       {messages.map((message, index) => (

@@ -40,6 +40,15 @@
   
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --radius: 1rem;
+
+  /* Knight header height calculation */
+  --knight-header-height: calc(144px + 32px + 16px + 80px); /* portrait + top padding + bottom padding + text content */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --knight-header-height: calc(160px + 32px + 16px + 80px); /* larger desktop portrait + paddings + text */
+  }
 }
 
 .dark {
