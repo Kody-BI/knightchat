@@ -193,21 +193,21 @@ export default function ChatPage() {
         onBackToCharacters={handleBackToCharacters}
       />
 
+      {/* Knight Header - COMPLETELY outside main-content to avoid CSS interference */}
+      {(chatData?.chat?.characterId || selectedCharacterId) && (
+        <KnightHeaderDisplay 
+          character={characters.find(c => c.id === (chatData?.chat?.characterId || selectedCharacterId))!}
+          currentMood={null} // Will be managed by the header component itself
+          showDescription={!chatData?.chat?.messages || chatData.chat.messages.length === 0}
+        />
+      )}
+
       {/* Main content */}
       <main className="main-content">
         {!selectedCharacterId && !chatId ? (
           <CharacterSelection onCharacterSelect={handleCharacterSelect} />
         ) : (
           <>
-            {/* Knight Header - Outside chat messages hierarchy to span full content width */}
-            {(chatData?.chat?.characterId || selectedCharacterId) && (
-              <KnightHeaderDisplay 
-                character={characters.find(c => c.id === (chatData?.chat?.characterId || selectedCharacterId))!}
-                currentMood={null} // Will be managed by the header component itself
-                showDescription={!chatData?.chat?.messages || chatData.chat.messages.length === 0}
-              />
-            )}
-            
             <ChatMessages
               chatId={chatId}
               characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}

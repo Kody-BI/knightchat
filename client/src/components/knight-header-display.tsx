@@ -37,14 +37,13 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
   return (
     <div 
       style={{
-        position: 'sticky',
+        position: 'absolute',
         top: 0,
-        left: 0,
+        left: '280px',
         right: 0,
-        width: '100%',
+        width: 'calc(100vw - 280px)',
         zIndex: 9999,
-        backgroundColor: 'rgb(17, 24, 39)',
-        opacity: 0.6,
+        backgroundColor: 'rgba(17, 24, 39, 0.6)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
         borderBottom: '1px solid rgba(6, 182, 212, 0.2)'
