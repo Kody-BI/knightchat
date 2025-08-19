@@ -5,6 +5,7 @@ import TypingText from "./typing-text";
 import LoadingDots from "./loading-dots";
 import { queryClient } from "@/lib/queryClient";
 import { detectMood, getDefaultMood } from "@/lib/moodDetection";
+import { KnightHeaderDisplay } from "./knight-header-display";
 
 interface ChatMessagesProps {
   chatId?: string;
@@ -18,7 +19,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
   const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
-  const [currentMood, setCurrentMood] = useState<Map<string, any>>(new Map());
+  const [currentMood, setCurrentMood] = useState<any>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -40,7 +41,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
-  // Detect mood for each user message and set Knight's responding mood
+  // Detect mood for the most recent user message
   useEffect(() => {
     if (!character?.moods) return;
     
@@ -48,9 +49,10 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     const lastUserMessage = messages.filter(m => m.role === "user").slice(-1)[0];
     if (lastUserMessage) {
       const detectedMood = detectMood(lastUserMessage.content, character);
-      if (detectedMood) {
-        setCurrentMood(prev => new Map(prev).set(character.id, detectedMood));
-      }
+      setCurrentMood(detectedMood);
+    } else {
+      // Default to first mood if no user messages yet
+      setCurrentMood(character.moods[0] || null);
     }
   }, [messages, character]);
 
@@ -123,6 +125,14 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
 
   return (
     <div className="chat-messages">
+      {/* Knight Header Display - Always visible at top */}
+      {character && (
+        <KnightHeaderDisplay 
+          character={character} 
+          currentMood={currentMood}
+        />
+      )}
+
       {/* Conversation header for empty chats */}
       {messages.length === 0 && character && (
         <div className="conversation-header">
