@@ -13,11 +13,13 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
 
   // Update display mood when current mood changes and auto-revert after 10 seconds
   useEffect(() => {
+    console.log(`Header received mood update: ${currentMood?.name || 'null'}`);
     if (currentMood) {
       setDisplayMood(currentMood);
       
       // Auto-revert to default portrait after 10 seconds
       const timer = setTimeout(() => {
+        console.log(`Header reverting mood from ${currentMood.name} to default`);
         setDisplayMood(null); // Revert to default character portrait
       }, 10000); // 10 seconds
 

@@ -20,14 +20,23 @@ export function detectMood(userMessage: string, character: Character): Character
     }
   }
 
-  // If no specific triggers match, use more sophisticated content analysis
+  // If no specific triggers match, use character-specific and general content analysis
   if (!bestMood) {
     // Prevent gaming the system - ignore simple mood commands
     if (/^(be |get |become |feel |act )?(sad|happy|confused|angry|excited|mad|glad)\.?!?$/i.test(userMessage.trim())) {
       return null; // Don't change mood for direct commands
     }
 
-    // Happiness/excitement patterns - require genuine positive context
+    // Character-specific mood patterns
+    if (character.id === 'beefyboy') {
+      // Beefy Boy finds insults, threats, and violence amusing
+      if (/\b(stupid|dumb|idiot|fat|ugly|weak|pathetic|loser|moron|fool|meanie|jerk|kill|hurt|fight|battle|violence|threat|insult)\b/i.test(userMessage) ||
+          /\b(you (are|look like|seem like) (a )?)/i.test(userMessage)) {
+        return character.moods.find(m => m.name === 'laughing') || null;
+      }
+    }
+
+    // General happiness/excitement patterns
     if (/\b(haha|hehe|lol|funny|hilarious|great|awesome|amazing|fantastic|wonderful|excellent|love|adore|enjoy|good job|well done|congratulations|celebrate|victory|win|success)\b/i.test(userMessage) ||
         /\b(yes!|yeah!|yay|woohoo|hooray)\b/i.test(userMessage)) {
       return character.moods.find(m => m.name === 'laughing') || null;
