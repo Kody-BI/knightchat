@@ -138,6 +138,11 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           localStorage.setItem('brutal-knights-chats', JSON.stringify(existingChats));
         }
       }
+      
+      // Reset mutation state after 3 seconds to prevent stale state
+      setTimeout(() => {
+        sendMessageMutation.reset();
+      }, 3000);
     },
     onError: (error, content, context) => {
       // Handle error - invalidate query to refetch
@@ -198,7 +203,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       return;
     }
     
-    if (message.trim() && !sendMessageMutation.isPending) {
+    if (message.trim() && !sendMessageMutation.isPending && !sendMessageMutation.isSuccess) {
       // Add timestamp for rate limiting
       addMessageTimestamp();
       

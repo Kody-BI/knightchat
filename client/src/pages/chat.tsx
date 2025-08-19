@@ -67,24 +67,32 @@ export default function ChatPage() {
   // Reset initial load flag when switching chats or characters
   useEffect(() => {
     setIsInitialLoad(true);
+    setInitialMessageCount(0);
   }, [chatId, selectedCharacterId]);
 
   // Track initial load to maintain sleep mode until user sends a message
   const [isInitialLoad, setIsInitialLoad] = useState(true);
+  const [initialMessageCount, setInitialMessageCount] = useState(0);
 
-  // Reset initial load flag when user sends a new message
+  // Track the initial message count when chat loads
   useEffect(() => {
-    const messages = chatData?.chat?.messages || optimisticMessages;
-    const userMessages = messages.filter(m => m.role === "user");
-    
-    // If we have new user messages that weren't there on initial load, wake up the Knight
-    if (userMessages.length > 0 && isInitialLoad) {
-      const hasNewUserMessage = optimisticMessages.some(m => m.role === "user");
-      if (hasNewUserMessage) {
-        setIsInitialLoad(false);
-      }
+    if (chatData?.chat?.messages) {
+      const userMessageCount = chatData.chat.messages.filter(m => m.role === "user").length;
+      setInitialMessageCount(userMessageCount);
     }
-  }, [optimisticMessages, isInitialLoad]);
+  }, [chatData?.chat?.id]); // Only run when chat ID changes
+
+  // Reset initial load flag when user sends a new message (not when AI responds)
+  useEffect(() => {
+    if (!chatData?.chat?.messages) return;
+    
+    const currentUserMessageCount = chatData.chat.messages.filter(m => m.role === "user").length;
+    
+    // If user message count increased from initial load, wake up the Knight
+    if (currentUserMessageCount > initialMessageCount && isInitialLoad) {
+      setIsInitialLoad(false);
+    }
+  }, [chatData?.chat?.messages, initialMessageCount, isInitialLoad]);
 
   // Detect mood for the header based on messages and chat state
   useEffect(() => {
