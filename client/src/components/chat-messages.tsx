@@ -133,8 +133,10 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
         />
       )}
 
-      {/* Conversation header for empty chats */}
-      {messages.length === 0 && character && (
+      {/* Messages container with padding from header */}
+      <div className="messages-container pt-6">
+        {/* Conversation header for empty chats */}
+        {messages.length === 0 && character && (
         <div className="conversation-header">
           <div className="conversation-intro">
             <div className="relative">
@@ -260,6 +262,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
         </div>
       ))}
       <div ref={messagesEndRef} />
+      </div>
     </div>
   );
 }
