@@ -43,10 +43,15 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
         right: 0,
         width: '100%',
         zIndex: 9999,
-        backgroundColor: 'rgba(17, 24, 39, 0.6)',
-        backdropFilter: 'blur(12px)',
-        WebkitBackdropFilter: 'blur(12px)',
-        borderBottom: '1px solid rgba(6, 182, 212, 0.2)'
+        background: 'rgba(255, 0, 0, 0.3)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        borderBottom: '1px solid rgba(6, 182, 212, 0.2)',
+        // Alternative fallbacks for backdrop-filter
+        filter: window.CSS && CSS.supports('backdrop-filter', 'blur(1px)') ? undefined : 'blur(2px)',
+        // Force hardware acceleration
+        willChange: 'backdrop-filter',
+        transform: 'translateZ(0)'
       }}
     >
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
