@@ -46,6 +46,13 @@ export default function ChatPage() {
   // Clear newly generated message ID when chat changes to prevent stale typing effects
   useEffect(() => {
     setNewlyGeneratedMessageId(null);
+    setIsTypingActive(false);
+    // Clean up any orphaned sessionStorage items
+    Object.keys(sessionStorage).forEach(key => {
+      if (key.startsWith('typing-content-')) {
+        sessionStorage.removeItem(key);
+      }
+    });
   }, [chatId]);
 
   // Clear selectedCharacterId when switching to an existing chat to prevent character conflicts

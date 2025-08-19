@@ -39,6 +39,18 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     }
   }, [newlyGeneratedMessageId, messageContentMap]);
 
+  // Cleanup on component unmount
+  useEffect(() => {
+    return () => {
+      // Clear all typing content from sessionStorage when component unmounts
+      Object.keys(sessionStorage).forEach(key => {
+        if (key.startsWith('typing-content-')) {
+          sessionStorage.removeItem(key);
+        }
+      });
+    };
+  }, []);
+
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
   // Detect mood for the most recent user message
@@ -204,7 +216,8 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                   <LoadingDots />
                 ) : (
                   // Check if this message should use typing effect
-                  newlyGeneratedMessageId && message.id === newlyGeneratedMessageId && 
+                  newlyGeneratedMessageId && 
+                  message.id === newlyGeneratedMessageId && 
                   !typingCompletedIds.has(message.id || '') && 
                   messageContentMap.has(message.id || '') && 
                   messageContentMap.get(message.id || '') ? (
@@ -219,8 +232,8 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                       }}
                     />
                   ) : (
-                    // Show regular content for existing messages or when no typing content
-                    message.content
+                    // Always show regular content as fallback - prevents empty boxes
+                    message.content || "..."
                   )
                 )
               ) : (
