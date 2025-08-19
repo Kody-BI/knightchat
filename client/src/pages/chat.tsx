@@ -5,6 +5,7 @@ import CharacterSelection from "@/components/character-selection";
 import ChatSidebar from "@/components/chat-sidebar";
 import ChatMessages from "@/components/chat-messages";
 import MessageInput from "@/components/message-input";
+import KnightHeaderDisplay from "@/components/knight-header-display";
 import { getChatWithMessages } from "@/lib/api";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useToast } from "@/hooks/use-toast";
@@ -198,6 +199,14 @@ export default function ChatPage() {
           <CharacterSelection onCharacterSelect={handleCharacterSelect} />
         ) : (
           <>
+            {/* Knight Header - Outside chat messages hierarchy to span full content width */}
+            {(chatData?.chat?.characterId || selectedCharacterId) && (
+              <KnightHeaderDisplay 
+                character={characters.find(c => c.id === (chatData?.chat?.characterId || selectedCharacterId))}
+                currentMood={null} // Will be managed by the header component itself
+              />
+            )}
+            
             <ChatMessages
               chatId={chatId}
               characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}

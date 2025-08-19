@@ -5,7 +5,7 @@ import TypingText from "./typing-text";
 import LoadingDots from "./loading-dots";
 import { queryClient } from "@/lib/queryClient";
 import { detectMood, getDefaultMood } from "@/lib/moodDetection";
-import { KnightHeaderDisplay } from "./knight-header-display";
+
 
 interface ChatMessagesProps {
   chatId?: string;
@@ -125,15 +125,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
 
   return (
     <div className="chat-messages">
-      {/* Knight Header Display - Always visible at top */}
-      {character && (
-        <KnightHeaderDisplay 
-          character={character} 
-          currentMood={currentMood}
-        />
-      )}
-
-      {/* Messages container with padding from header */}
+      {/* Messages container with padding for external header */}
       <div className="messages-container pt-6">
         {/* Conversation header for empty chats */}
         {messages.length === 0 && character && (

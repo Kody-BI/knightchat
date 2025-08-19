@@ -34,15 +34,7 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
   const moodName = displayMood?.name || 'default';
 
   return (
-    <div className={`knight-header-display sticky top-0 z-10 bg-gradient-to-b from-gray-900/95 to-gray-900/80 backdrop-blur-sm border-b border-cyan-400/20 ${className}`} style={{
-      position: 'sticky',
-      top: 0,
-      left: 0,
-      right: 0,
-      width: 'calc(100vw - 280px)', // Account for sidebar width
-      marginLeft: 0,
-      marginRight: 0
-    }}>
+    <div className={`knight-header-display sticky top-0 z-10 bg-gradient-to-b from-gray-900/95 to-gray-900/80 backdrop-blur-sm border-b border-cyan-400/20 ${className}`}>
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
         {/* Centered Large Knight Portrait for Mood Showcase */}
         <div className="relative flex-shrink-0">
@@ -72,3 +64,5 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
     </div>
   );
 }
+
+export default KnightHeaderDisplay;
