@@ -11,6 +11,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useToast } from "@/hooks/use-toast";
 import { characters } from "@/lib/characters";
 import { format } from "date-fns";
+import { detectMood } from "@/lib/moodDetection";
 
 
 export default function ChatPage() {
@@ -21,6 +22,7 @@ export default function ChatPage() {
   const [optimisticMessages, setOptimisticMessages] = useState<any[]>([]);
   const [newlyGeneratedMessageId, setNewlyGeneratedMessageId] = useState<string | null>(null);
   const [isTypingActive, setIsTypingActive] = useState(false);
+  const [currentMood, setCurrentMood] = useState<any>(null);
   const { toast } = useToast();
 
   const { data: chatData } = useQuery({
@@ -61,6 +63,28 @@ export default function ChatPage() {
       setSelectedCharacterId(null);
     }
   }, [chatId, chatData?.chat?.characterId]);
+
+  // Detect mood for the header based on messages
+  useEffect(() => {
+    const characterId = chatData?.chat?.characterId || selectedCharacterId;
+    const character = characters.find(c => c.id === characterId);
+    const messages = chatData?.chat?.messages || optimisticMessages;
+    
+    if (!character?.moods) {
+      setCurrentMood(null);
+      return;
+    }
+    
+    // Find the last user message to determine current mood
+    const lastUserMessage = messages.filter(m => m.role === "user").slice(-1)[0];
+    if (lastUserMessage) {
+      const detectedMood = detectMood(lastUserMessage.content, character);
+      setCurrentMood(detectedMood);
+    } else {
+      // Default to first mood if no user messages yet
+      setCurrentMood(character.moods[0] || null);
+    }
+  }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId]);
 
   const handleCharacterSelect = (characterId: string) => {
     setSelectedCharacterId(characterId);
@@ -204,7 +228,7 @@ export default function ChatPage() {
       {(chatData?.chat?.characterId || selectedCharacterId) && (
         <KnightHeaderDisplay 
           character={characters.find(c => c.id === (chatData?.chat?.characterId || selectedCharacterId))!}
-          currentMood={null} // Will be managed by the header component itself
+          currentMood={currentMood}
           showDescription={!chatData?.chat?.messages || chatData.chat.messages.length === 0}
         />
       )}
