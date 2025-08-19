@@ -546,6 +546,13 @@
   box-sizing: border-box;
 }
 
+.knight-header-display {
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  width: 100vw;
+  position: relative;
+}
+
 .message {
   margin-bottom: 24px;
   display: flex;

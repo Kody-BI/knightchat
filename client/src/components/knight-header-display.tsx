@@ -10,15 +10,23 @@ interface KnightHeaderDisplayProps {
 export function KnightHeaderDisplay({ character, currentMood, className = "" }: KnightHeaderDisplayProps) {
   const [displayMood, setDisplayMood] = useState<CharacterMood | null>(currentMood);
 
-  // Update display mood when current mood changes
+  // Update display mood when current mood changes and auto-revert after 10 seconds
   useEffect(() => {
     if (currentMood) {
       setDisplayMood(currentMood);
-    } else if (character.moods && character.moods.length > 0) {
-      setDisplayMood(character.moods[0]); // Default to first mood
-    }
-  }, [currentMood, character.moods]);
+      
+      // Auto-revert to default portrait after 10 seconds
+      const timer = setTimeout(() => {
+        setDisplayMood(null); // Revert to default character portrait
+      }, 10000); // 10 seconds
 
+      return () => clearTimeout(timer);
+    } else {
+      setDisplayMood(null); // Use default portrait
+    }
+  }, [currentMood]);
+
+  // Use default character portrait when displayMood is null (after timeout or no mood)
   const avatarSrc = displayMood ? 
     displayMood.avatar.replace('@assets/', '/attached_assets/') : 
     character.avatar.replace('@assets/', '/attached_assets/');
@@ -26,8 +34,8 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
   const moodName = displayMood?.name || 'default';
 
   return (
-    <div className={`knight-header-display sticky top-0 z-10 bg-gradient-to-b from-gray-900/95 to-gray-900/80 backdrop-blur-sm border-b border-cyan-400/20 w-full ${className}`}>
-      <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
+    <div className={`knight-header-display sticky top-0 left-0 right-0 z-10 bg-gradient-to-b from-gray-900/95 to-gray-900/80 backdrop-blur-sm border-b border-cyan-400/20 w-full ${className}`}>
+      <div className="flex flex-col items-center justify-center gap-4 p-6 w-full max-w-none">
         {/* Centered Large Knight Portrait for Mood Showcase */}
         <div className="relative flex-shrink-0">
           <div className="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden border-3 border-cyan-400/60 shadow-xl shadow-cyan-400/40 transition-all duration-500 hover:border-cyan-300 hover:shadow-cyan-300/50">
