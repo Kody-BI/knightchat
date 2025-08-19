@@ -13,6 +13,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 - Cyan/purple color palette with neon glow effects and animated grid patterns
 - Glassmorphism effects and smooth animations throughout interface
 - **Privacy Requirement**: All chats must be stored locally on user's device only (not shared between devices/users)
+- **Knight Sleep Mode**: Knights should appear in sleep mode when returning to existing chats, default mode for new chats
 - **Preferred Future Features**: Knight Mood System and Voice Mode identified as priority enhancements
 
 ## System Architecture
@@ -95,7 +96,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 ## Character System
 
 ### Available Knights
-1. **Beefy Boy** - The Primal Devourer (Simple-minded, loyal, gleefully violent)
+1. **Beefy Boy** - The Primal Devourer (Simple-minded, loyal, gleefully violent) - Has sleeping mode
 2. **Tryhard Knight Guy** - The Privileged Blade (Noble perfectionist with self-doubt)
 3. **Siren** - The Cold Temptress (Icy manipulator with hidden emotional depth)
 4. **Valkyrie** - The Vengeful Saint (Disciplined pacifist cursed with violent rage)
@@ -110,6 +111,9 @@ Brutal Knights is a character-based chat application that allows users to intera
 - AI responses tailored to individual Knight voice and mannerisms
 - Speech-only responses (no action descriptions or expressions)
 - Typing animation effect for immersive conversations
+- **Dynamic Mood System**: Knights display different portraits based on conversation context
+- **Sleep Mode**: Knights appear sleeping when returning to existing chats, wake up on user interaction
+- **Mood Detection**: Real-time analysis of user messages to trigger appropriate Knight mood responses
 
 ## Deployment Configuration
 

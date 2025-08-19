@@ -43,6 +43,12 @@ export const characters: Character[] = [
         avatar: "@assets/beefyboy-sad.png",
         description: "Melancholic and dejected, feeling down or rejected",
         triggers: ["rejection", "loneliness", "sadness", "loss", "disappointment"]
+      },
+      {
+        name: "sleeping",
+        avatar: "@assets/beefy-boy-sleeping.png",
+        description: "Peacefully asleep, resting between battles",
+        triggers: ["sleep", "rest", "tired", "dormant", "idle"]
       }
     ]
   },
