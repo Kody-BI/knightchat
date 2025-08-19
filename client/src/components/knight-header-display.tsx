@@ -44,8 +44,8 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
         width: 'calc(100vw - 280px)',
         zIndex: 9999,
         backgroundColor: 'rgba(17, 24, 39, 0.6)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
+        backdropFilter: 'blur(18px)',
+        WebkitBackdropFilter: 'blur(18px)',
         borderBottom: '1px solid rgba(6, 182, 212, 0.2)'
       }}
     >
