@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(45deg, red, blue, green, yellow);
+            height: 200vh;
+            font-family: Arial, sans-serif;
+        }
+        .content {
+            height: 100px;
+            background: white;
+            margin: 20px;
+            padding: 20px;
+        }
+        .blur-test {
+            position: fixed;
+            top: 100px;
+            left: 50px;
+            right: 50px;
+            height: 80px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid cyan;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="content">This is content behind the blur effect</div>
+    <div class="content">More content to show background</div>
+    <div class="blur-test">
+        THIS SHOULD BE BLURRED AND SEMI-TRANSPARENT
+    </div>
+    <div class="content">Even more content</div>
+    <div class="content">Background content continues</div>
+</body>
+</html>

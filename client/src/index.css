@@ -546,22 +546,7 @@
   box-sizing: border-box;
 }
 
-/* Knight header positioning with proper backdrop support */
-.knight-header-display {
-  width: calc(100vw - 280px) !important;
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  /* Create new stacking context for backdrop-filter */
-  transform: translateZ(0) !important;
-}
-
-/* Mobile adjustments */
-@media (max-width: 768px) {
-  .knight-header-display {
-    /* On mobile, span full width when sidebar is hidden */
-    width: 100vw !important;
-  }
-}
+/* Removed knight-header-display CSS - using inline styles only */
 
 /* Prevent horizontal overflow from full-width headers */
 body {

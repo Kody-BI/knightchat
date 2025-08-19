@@ -36,16 +36,17 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
 
   return (
     <div 
-      className="knight-header-display" 
       style={{
         position: 'sticky',
         top: 0,
-        zIndex: 1000,
-        borderBottom: '1px solid rgba(6, 182, 212, 0.2)',
-        background: 'rgba(17, 24, 39, 0.6)',
+        left: 0,
+        right: 0,
+        width: '100%',
+        zIndex: 9999,
+        backgroundColor: 'rgba(17, 24, 39, 0.6)',
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
-        isolation: 'isolate'
+        borderBottom: '1px solid rgba(6, 182, 212, 0.2)'
       }}
     >
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
