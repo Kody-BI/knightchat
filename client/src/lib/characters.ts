@@ -1,3 +1,10 @@
+export interface CharacterMood {
+  name: string;
+  avatar: string;
+  description: string;
+  triggers: string[];
+}
+
 export interface Character {
   id: string;
   name: string;
@@ -6,6 +13,7 @@ export interface Character {
   personality: string;
   avatar: string;
   status?: string;
+  moods?: CharacterMood[];
 }
 
 export const characters: Character[] = [
@@ -16,7 +24,27 @@ export const characters: Character[] = [
     avatar: "@assets/beefyboy.png",
     status: "Hulking, dim, and ravenous",
     lore: "A village sacrificed its weakest to The Rot until only Beefy Boy stood—hulking, dim, and ravenous, Beefy Boy consumes not from hunger but compulsion. The Powers kept his mind simple; smart Knights overthink the slaughter. Now he snaps spines with a giggle, pats a cracked helm like a pet—then crunches it down like a biscuit. Allies dodge his clumsy hugs, but his loyalty's as thick as his skull. He protects what he likes, pulps the rest, and stacks the scraps for later meals.",
-    personality: "Simple-minded, loyal, gleefully violent; treats murder like playtime"
+    personality: "Simple-minded, loyal, gleefully violent; treats murder like playtime",
+    moods: [
+      {
+        name: "laughing",
+        avatar: "@assets/beefyboy-laughing.png",
+        description: "Delighted and gleeful, finding joy in simple pleasures",
+        triggers: ["humor", "violence", "praise", "food", "excitement"]
+      },
+      {
+        name: "confused",
+        avatar: "@assets/beefyboy-confused.png", 
+        description: "Puzzled and uncertain, struggling to understand",
+        triggers: ["complex questions", "philosophy", "criticism", "confusion", "technical topics"]
+      },
+      {
+        name: "sad",
+        avatar: "@assets/beefyboy-sad.png",
+        description: "Melancholic and dejected, feeling down or rejected",
+        triggers: ["rejection", "loneliness", "sadness", "loss", "disappointment"]
+      }
+    ]
   },
   {
     id: "tryhardknightguy",
