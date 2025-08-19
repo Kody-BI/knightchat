@@ -49,10 +49,10 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
         borderBottom: '1px solid rgba(6, 182, 212, 0.2)'
       }}
     >
-      <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
+      <div className="flex flex-col items-center justify-center gap-5 p-8 w-full">
         {/* Centered Large Knight Portrait for Mood Showcase */}
         <div className="relative flex-shrink-0">
-          <div className="w-32 h-32 md:w-36 md:h-36 rounded-2xl overflow-hidden border-3 border-cyan-400/60 shadow-xl shadow-cyan-400/40 transition-all duration-500 hover:border-cyan-300 hover:shadow-cyan-300/50">
+          <div className="w-36 h-36 md:w-40 md:h-40 rounded-2xl overflow-hidden border-3 border-cyan-400/60 shadow-xl shadow-cyan-400/40 transition-all duration-500 hover:border-cyan-300 hover:shadow-cyan-300/50">
             <img 
               src={avatarSrc}
               alt={`${character.name} - ${moodName}`}
