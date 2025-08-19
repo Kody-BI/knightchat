@@ -92,16 +92,37 @@ export async function sendMessage(
       
       // Add assistant response to local chat
       if (finalChatId) {
-        const assistantId = `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-        const messageData = {
-          id: assistantId,
-          role: "assistant" as const, 
-          content: result.message,
-          createdAt: new Date().toISOString(),
-          ...(result.terminated && { terminated: true, terminationReason: result.terminationReason })
-        };
+        // Check if there's already a loading message to replace
+        const existingChat = getLocalChat(finalChatId);
+        const loadingMessage = existingChat?.messages.find(m => m.isLoading);
         
-        updateLocalChat(finalChatId, { addMessage: messageData });
+        if (loadingMessage) {
+          // Update the loading message instead of adding a new one
+          const updatedMessages = existingChat!.messages.map(msg => {
+            if (msg.id === loadingMessage.id) {
+              return {
+                ...msg,
+                content: result.message,
+                isLoading: false,
+                ...(result.terminated && { terminated: true, terminationReason: result.terminationReason })
+              };
+            }
+            return msg;
+          });
+          updateLocalChat(finalChatId, { messages: updatedMessages });
+        } else {
+          // No loading message exists, add new assistant message
+          const assistantId = `msg_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+          const messageData = {
+            id: assistantId,
+            role: "assistant" as const, 
+            content: result.message,
+            createdAt: new Date().toISOString(),
+            ...(result.terminated && { terminated: true, terminationReason: result.terminationReason })
+          };
+          
+          updateLocalChat(finalChatId, { addMessage: messageData });
+        }
         
         // Mark chat as terminated if the response was terminated
         if (result.terminated) {
@@ -112,10 +133,13 @@ export async function sendMessage(
         }
         
         // Return the assistant message ID for typing effect tracking
+        const assistantMessageId = loadingMessage ? loadingMessage.id : 
+          (existingChat?.messages[existingChat.messages.length - 1]?.id || `msg_${Date.now()}`);
+        
         return {
           ...result,
           chatId: finalChatId,
-          assistantMessageId: assistantId
+          assistantMessageId
         };
       }
       
