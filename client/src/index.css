@@ -546,17 +546,11 @@
   box-sizing: border-box;
 }
 
-/* Knight header with proper blur and transparency */
+/* Knight header positioning only - background handled by inline styles */
 .knight-header-display {
   width: calc(100vw - 280px) !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
-  background: rgba(17, 24, 39, 0.6) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 50 !important;
 }
 
 /* Mobile adjustments */
