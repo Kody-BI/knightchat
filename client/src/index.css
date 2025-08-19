@@ -546,6 +546,22 @@
   box-sizing: border-box;
 }
 
+/* Knight header styling for full content area width */
+.knight-header-display {
+  /* On desktop, span the full content area (viewport minus sidebar) */
+  width: calc(100vw - 280px) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+  .knight-header-display {
+    /* On mobile, span full width when sidebar is hidden */
+    width: 100vw !important;
+  }
+}
+
 /* Prevent horizontal overflow from full-width headers */
 body {
   overflow-x: hidden;

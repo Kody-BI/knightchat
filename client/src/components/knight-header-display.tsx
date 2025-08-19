@@ -38,10 +38,10 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
       position: 'sticky',
       top: 0,
       left: 0,
-      right: 0, 
-      width: '100vw',
-      marginLeft: 'calc(-50vw + 50%)',
-      marginRight: 'calc(-50vw + 50%)'
+      right: 0,
+      width: 'calc(100vw - 280px)', // Account for sidebar width
+      marginLeft: 0,
+      marginRight: 0
     }}>
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
         {/* Centered Large Knight Portrait for Mood Showcase */}
