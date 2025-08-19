@@ -42,9 +42,9 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
         top: 0,
         zIndex: 10,
         borderBottom: '1px solid rgba(6, 182, 212, 0.2)',
-        backgroundColor: 'rgba(255, 0, 0, 0.6)',
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)'
+        backgroundColor: 'rgba(17, 24, 39, 0.6)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)'
       }}
     >
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
