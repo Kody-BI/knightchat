@@ -5,9 +5,10 @@ interface KnightHeaderDisplayProps {
   character: Character;
   currentMood: CharacterMood | null;
   className?: string;
+  showDescription?: boolean;
 }
 
-export function KnightHeaderDisplay({ character, currentMood, className = "" }: KnightHeaderDisplayProps) {
+export function KnightHeaderDisplay({ character, currentMood, className = "", showDescription = false }: KnightHeaderDisplayProps) {
   const [displayMood, setDisplayMood] = useState<CharacterMood | null>(currentMood);
 
   // Update display mood when current mood changes and auto-revert after 10 seconds
@@ -34,11 +35,15 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
   const moodName = displayMood?.name || 'default';
 
   return (
-    <div className={`knight-header-display sticky top-0 z-10 border-b border-cyan-400/20 ${className}`} style={{
-      backgroundColor: 'rgba(17, 24, 39, 0.6)',
-      backdropFilter: 'blur(12px)',
-      WebkitBackdropFilter: 'blur(12px)'
-    }}>
+    <div 
+      className={`knight-header-display sticky top-0 z-10 border-b border-cyan-400/20 ${className}`} 
+      style={{
+        backgroundColor: 'rgba(17, 24, 39, 0.6) !important',
+        backdropFilter: 'blur(12px) !important',
+        WebkitBackdropFilter: 'blur(12px) !important',
+        backgroundImage: 'none !important'
+      }}
+    >
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
         {/* Centered Large Knight Portrait for Mood Showcase */}
         <div className="relative flex-shrink-0">
@@ -59,11 +64,13 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
           )}
         </div>
 
-        {/* Centered Knight Info with Description */}
+        {/* Centered Knight Info with Conditional Description */}
         <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-2xl font-bold text-cyan-100 mb-1">{character.name}</h2>
           <p className="text-cyan-300/90 text-base mb-2">{character.title}</p>
-          <p className="text-cyan-200/80 text-sm leading-relaxed">{character.lore}</p>
+          {showDescription && (
+            <p className="text-cyan-200/80 text-sm leading-relaxed">{character.lore}</p>
+          )}
         </div>
       </div>
     </div>

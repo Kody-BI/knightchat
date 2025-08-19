@@ -204,6 +204,7 @@ export default function ChatPage() {
               <KnightHeaderDisplay 
                 character={characters.find(c => c.id === (chatData?.chat?.characterId || selectedCharacterId))}
                 currentMood={null} // Will be managed by the header component itself
+                showDescription={!chatData?.chat?.messages || chatData.chat.messages.length === 0}
               />
             )}
             
