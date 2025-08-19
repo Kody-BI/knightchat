@@ -181,18 +181,32 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
             />
           ) : (
             (() => {
-              // Get the appropriate avatar based on mood detection
+              // Find the user message that triggered this assistant response
               const messageIndex = messages.indexOf(message);
-              const precedingUserMessage = messages.slice(0, messageIndex).filter(m => m.role === "user").slice(-1)[0];
+              const userMessages = messages.slice(0, messageIndex).filter(m => m.role === "user");
+              const triggeringUserMessage = userMessages[userMessages.length - 1];
               
               let avatarSrc = character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png';
               let moodName = "default";
               
-              if (character?.moods && precedingUserMessage) {
-                const detectedMood = detectMood(precedingUserMessage.content, character);
-                if (detectedMood) {
-                  avatarSrc = detectedMood.avatar.replace('@assets/', '/attached_assets/');
-                  moodName = detectedMood.name;
+              // Always show a mood portrait if character has moods
+              if (character?.moods) {
+                if (triggeringUserMessage) {
+                  const detectedMood = detectMood(triggeringUserMessage.content, character);
+                  if (detectedMood) {
+                    avatarSrc = detectedMood.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = detectedMood.name;
+                  } else {
+                    // Default to laughing mood if no specific mood detected
+                    const defaultMood = character.moods[0];
+                    avatarSrc = defaultMood.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = defaultMood.name;
+                  }
+                } else {
+                  // No triggering message, use first mood as default
+                  const defaultMood = character.moods[0];
+                  avatarSrc = defaultMood.avatar.replace('@assets/', '/attached_assets/');
+                  moodName = defaultMood.name;
                 }
               }
               
@@ -203,11 +217,11 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                     alt={`${character?.name || "Character"} - ${moodName}`} 
                     className="message-avatar character-message transition-all duration-300"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar.png';
+                      (e.target as HTMLImageElement).src = character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png';
                     }}
                   />
-                  {/* Mood indicator glow effect */}
-                  {moodName !== "default" && (
+                  {/* Mood indicator glow effect for characters with mood system */}
+                  {character?.moods && (
                     <div className="absolute -inset-0.5 rounded-full border border-purple-400/40 animate-pulse bg-gradient-to-r from-cyan-400/10 to-purple-400/10"></div>
                   )}
                 </div>

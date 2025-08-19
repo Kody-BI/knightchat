@@ -34,7 +34,7 @@ export function detectMood(userMessage: string, character: Character): Character
     }
     
     // Sadness patterns
-    if (/\b(sad|sorry|no|bad|terrible|awful|hate|upset|disappointed)\b/i.test(userMessage)) {
+    if (/\b(sad|sorry|no|bad|terrible|awful|hate|upset|disappointed|ugly|stupid|dumb|loser)\b/i.test(userMessage)) {
       return character.moods.find(m => m.name === 'sad') || null;
     }
   }
