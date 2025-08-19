@@ -115,8 +115,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
         }
       }
 
+      // Detect mood from the latest user message for character response
+      let detectedMood: string | undefined;
+      if (latestMessage?.role === 'user' && character.moods) {
+        // Simple mood detection on server side
+        const msgLower = latestMessage.content.toLowerCase();
+        
+        // Prevent gaming the system
+        if (!/^(be |get |become |feel |act )?(sad|happy|confused|angry|excited|mad|glad)\.?!?$/i.test(latestMessage.content.trim())) {
+          // Detect genuine emotional context
+          if (/\b(haha|hehe|lol|funny|hilarious|great|awesome|amazing|fantastic|wonderful|excellent|love|adore|enjoy|good job|well done|congratulations|celebrate|victory|win|success|yes!|yeah!|yay|woohoo|hooray)\b/i.test(msgLower)) {
+            detectedMood = 'laughing';
+          } else if ((/\b(what|why|how|where|when|who|which|confused|understand|explain|meaning|help|unclear|puzzled|bewildered|lost|dunno|huh)\b/i.test(msgLower) && latestMessage.content.includes('?')) || /\b(i don't get it|makes no sense|what do you mean|i'm lost|help me understand)\b/i.test(msgLower)) {
+            detectedMood = 'confused';
+          } else if (/\b(sad|depressed|heartbroken|sorry|disappointed|upset|hurt|pain|loss|died|death|terrible|awful|horrible|hate|regret|cry|tears|tragic|devastating|miserable|hopeless|i feel (bad|down|low|terrible)|this sucks|life is hard|everything is wrong)\b/i.test(msgLower)) {
+            detectedMood = 'sad';
+          }
+        }
+      }
+
       // Generate character response if content passes filter
-      const response = await generateCharacterResponse(messages, character);
+      const response = await generateCharacterResponse(messages, character, detectedMood);
 
       res.json({
         success: true,

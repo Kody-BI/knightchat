@@ -31,22 +31,40 @@ export interface CharacterData {
 
 export async function generateCharacterResponse(
   messages: ChatMessage[],
-  character: CharacterData
+  character: CharacterData,
+  detectedMood?: string
 ): Promise<{ message: string; usage: { input_tokens: number; output_tokens: number } }> {
   try {
+    // Build mood-aware system prompt
+    let moodInstruction = '';
+    if (detectedMood) {
+      switch(detectedMood) {
+        case 'laughing':
+          moodInstruction = `\n\nCURRENT EMOTIONAL STATE: You are currently in a cheerful, amused mood. Your responses should reflect genuine happiness, amusement, or excitement. Use humor, positive energy, and enthusiastic language that matches this joyful state.`;
+          break;
+        case 'confused':
+          moodInstruction = `\n\nCURRENT EMOTIONAL STATE: You are currently confused or puzzled. Your responses should reflect genuine uncertainty, bewilderment, or the need for clarification. Ask questions, express confusion naturally, and show that you're trying to understand.`;
+          break;
+        case 'sad':
+          moodInstruction = `\n\nCURRENT EMOTIONAL STATE: You are currently feeling sad, disappointed, or melancholy. Your responses should reflect genuine sadness, regret, or sympathy. Use somber language, express empathy, and show emotional depth appropriate to this state.`;
+          break;
+      }
+    }
+
     const systemPrompt = `You are ${character.name}, ${character.title}.
 
 Background: ${character.lore}
 
-Personality: ${character.personality}
+Personality: ${character.personality}${moodInstruction}
 
 Instructions:
 - Stay completely in character at all times
-- Speak with the voice, mannerisms, and vocabulary that matches your character
+- Speak with the voice, mannerisms, and vocabulary that matches your character AND current emotional state
 - Reference your background and experiences naturally in conversation
 - Keep responses engaging but not overly long (1-3 sentences typically)
 - Show your personality through your speech patterns and word choice
-- React authentically to what the user says based on your character's nature
+- React authentically to what the user says based on your character's nature and current mood
+- IMPORTANT: Your responses must match your current emotional state - don't contradict the mood
 - IMPORTANT: Only provide speech/dialogue. Do NOT include any actions, expressions, gestures, or descriptions in asterisks, parentheses, or brackets
 - Do NOT write things like "*tilts head*", "*grins*", "*looks around*", etc.
 - Do NOT use bullet points, numbered lists, dashes (-), or hashtags (#) in your responses
@@ -55,7 +73,7 @@ Instructions:
 - Speak naturally as the character would in conversation, not like an AI assistant
 - Only output what the character would actually say out loud in natural speech
 
-Remember: You ARE this character. Respond with ONLY their spoken words in natural conversation - no formatting, no lists, no AI-like structure, just pure character dialogue.`;
+Remember: You ARE this character in this specific emotional state. Respond with ONLY their spoken words that authentically match both their personality and current mood - no formatting, no lists, no AI-like structure, just pure character dialogue that reflects how they would actually feel and speak right now.`;
 
     const response = await anthropic.messages.create({
       model: DEFAULT_MODEL_STR, // "claude-sonnet-4-20250514"
