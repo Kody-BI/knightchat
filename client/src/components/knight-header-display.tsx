@@ -41,60 +41,17 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
             />
           </div>
           
-          {/* Mood System Active Indicator */}
+          {/* Subtle mood indicator glow */}
           {character.moods && (
-            <>
-              <div className="absolute -inset-2 rounded-full border border-purple-400/50 animate-pulse bg-gradient-to-r from-cyan-400/10 to-purple-400/10"></div>
-              <div className="absolute -top-1 -right-1 w-6 h-6 bg-green-400 rounded-full border-2 border-green-300 shadow-lg shadow-green-400/60 animate-pulse flex items-center justify-center">
-                <div className="w-2 h-2 bg-white rounded-full"></div>
-              </div>
-            </>
+            <div className="absolute -inset-1 rounded-full border border-cyan-400/30 bg-gradient-to-r from-cyan-400/5 to-purple-400/5"></div>
           )}
         </div>
 
-        {/* Knight Info and Mood Details */}
+        {/* Knight Info */}
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-3 mb-2">
-            <h2 className="text-xl font-bold text-cyan-100 truncate">{character.name}</h2>
-            {displayMood && (
-              <span className="px-3 py-1 text-sm bg-purple-500/40 text-purple-100 rounded-full border border-purple-400/50 uppercase tracking-wide font-medium shadow-lg">
-                {displayMood.name}
-              </span>
-            )}
-          </div>
-          
-          <p className="text-cyan-300/90 text-sm mb-1">{character.title}</p>
-          
-          {displayMood && (
-            <p className="text-cyan-400/70 text-xs italic">
-              {displayMood.description}
-            </p>
-          )}
-          
-          {character.moods && (
-            <div className="flex gap-1 mt-2">
-              {character.moods.map((mood, index) => (
-                <div
-                  key={mood.name}
-                  className={`w-2 h-2 rounded-full border transition-all duration-300 ${
-                    displayMood?.name === mood.name
-                      ? 'bg-cyan-400 border-cyan-300 shadow-lg shadow-cyan-400/50'
-                      : 'bg-gray-600 border-gray-500 hover:bg-gray-500'
-                  }`}
-                  title={mood.name}
-                />
-              ))}
-            </div>
-          )}
+          <h2 className="text-xl font-bold text-cyan-100 truncate mb-2">{character.name}</h2>
+          <p className="text-cyan-300/90 text-sm">{character.title}</p>
         </div>
-
-        {/* Mood Status */}
-        {character.moods && (
-          <div className="text-right">
-            <div className="text-xs text-cyan-400/60 uppercase tracking-wide mb-1">Mood System</div>
-            <div className="text-sm text-green-400 font-medium">Active</div>
-          </div>
-        )}
       </div>
     </div>
   );

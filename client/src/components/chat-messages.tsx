@@ -146,33 +146,13 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                   (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar.png';
                 }}
               />
-              {/* Mood indicator for characters with mood system */}
-              {character.moods && (
-                <div className="absolute -inset-1 rounded-full border border-cyan-400/30 bg-gradient-to-r from-cyan-400/10 to-purple-400/10 animate-pulse">
-                  <div className="absolute top-2 right-2 w-3 h-3 bg-green-400 rounded-full border border-green-300 shadow-lg shadow-green-400/50 animate-pulse"></div>
-                </div>
-              )}
+
             </div>
             <div className="intro-text">
-              <div className="flex items-center gap-2 mb-2">
-                <h2 className="intro-title">{character.name}</h2>
-                {character.moods && (
-                  <span className="px-2 py-1 text-xs bg-purple-500/30 text-purple-200 rounded-full border border-purple-400/40 uppercase tracking-wide">
-                    Mood System Active
-                  </span>
-                )}
-              </div>
+              <h2 className="intro-title mb-2">{character.name}</h2>
               <p className="intro-subtitle">{character.title}</p>
               <p className="intro-description">{character.lore}</p>
-              {character.moods && (
-                <div className="mt-3 p-3 bg-cyan-500/10 border border-cyan-400/30 rounded-lg">
-                  <p className="text-sm text-cyan-300 mb-2 font-medium">Dynamic Mood System:</p>
-                  <p className="text-xs text-cyan-400/80">
-                    {character.name}'s expressions and portrait will change based on your conversation style. 
-                    Try different topics to see various moods!
-                  </p>
-                </div>
-              )}
+
             </div>
           </div>
         </div>
