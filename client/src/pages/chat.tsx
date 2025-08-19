@@ -64,6 +64,28 @@ export default function ChatPage() {
     }
   }, [chatId, chatData?.chat?.characterId]);
 
+  // Reset initial load flag when switching chats or characters
+  useEffect(() => {
+    setIsInitialLoad(true);
+  }, [chatId, selectedCharacterId]);
+
+  // Track initial load to maintain sleep mode until user sends a message
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
+
+  // Reset initial load flag when user sends a new message
+  useEffect(() => {
+    const messages = chatData?.chat?.messages || optimisticMessages;
+    const userMessages = messages.filter(m => m.role === "user");
+    
+    // If we have new user messages that weren't there on initial load, wake up the Knight
+    if (userMessages.length > 0 && isInitialLoad) {
+      const hasNewUserMessage = optimisticMessages.some(m => m.role === "user");
+      if (hasNewUserMessage) {
+        setIsInitialLoad(false);
+      }
+    }
+  }, [optimisticMessages, isInitialLoad]);
+
   // Detect mood for the header based on messages and chat state
   useEffect(() => {
     const characterId = chatData?.chat?.characterId || selectedCharacterId;
@@ -75,12 +97,11 @@ export default function ChatPage() {
       return;
     }
     
-    // Check if this is an existing chat with messages (returning user) AND no new typing activity
+    // Check if this is an existing chat with messages (returning user)
     const isReturningToExistingChat = chatId && messages && messages.length > 0;
-    const hasRecentUserActivity = newlyGeneratedMessageId || isTypingActive;
     
-    if (isReturningToExistingChat && !hasRecentUserActivity) {
-      // For existing chats without recent activity, show sleeping mode initially
+    // Only show sleeping mode if returning to existing chat AND user hasn't sent new messages yet
+    if (isReturningToExistingChat && isInitialLoad) {
       const sleepingMood = character.moods.find(mood => mood.name === "sleeping");
       if (sleepingMood) {
         setCurrentMood(sleepingMood);
@@ -88,7 +109,7 @@ export default function ChatPage() {
       }
     }
     
-    // For new chats or after user interaction, detect mood based on messages
+    // For new chats or after user sends a message, detect mood based on messages
     const lastUserMessage = messages.filter(m => m.role === "user").slice(-1)[0];
     if (lastUserMessage) {
       const detectedMood = detectMood(lastUserMessage.content, character);
@@ -97,7 +118,7 @@ export default function ChatPage() {
       // Default to first mood for brand new chats
       setCurrentMood(character.moods[0] || null);
     }
-  }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId, chatId, newlyGeneratedMessageId, isTypingActive]);
+  }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId, chatId, isInitialLoad]);
 
   const handleCharacterSelect = (characterId: string) => {
     setSelectedCharacterId(characterId);
