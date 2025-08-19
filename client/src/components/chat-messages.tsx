@@ -127,30 +127,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     <div className="chat-messages">
       {/* Messages container with padding for external header */}
       <div className="messages-container pt-6">
-        {/* Conversation header for empty chats */}
-        {messages.length === 0 && character && (
-        <div className="conversation-header">
-          <div className="conversation-intro">
-            <div className="relative">
-              <img 
-                src={character.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png'} 
-                alt={character.name} 
-                className="intro-avatar"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/attached_assets/user-placeholder-avatar.png';
-                }}
-              />
-
-            </div>
-            <div className="intro-text">
-              <h2 className="intro-title mb-2">{character.name}</h2>
-              <p className="intro-subtitle">{character.title}</p>
-              <p className="intro-description">{character.lore}</p>
-
-            </div>
-          </div>
-        </div>
-      )}
+        {/* Conversation intro removed - now in header */}
       
       {messages.map((message, index) => (
         <div

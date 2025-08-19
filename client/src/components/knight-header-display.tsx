@@ -35,10 +35,9 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
 
   return (
     <div className={`knight-header-display sticky top-0 z-10 border-b border-cyan-400/20 ${className}`} style={{
-      backgroundColor: 'rgba(255, 255, 255, 0.6)',
-      backdropFilter: 'blur(20px)',
-      WebkitBackdropFilter: 'blur(20px)',
-      boxShadow: '0 8px 32px rgba(0, 0, 0, 0.1)'
+      backgroundColor: 'rgba(17, 24, 39, 0.6)',
+      backdropFilter: 'blur(12px)',
+      WebkitBackdropFilter: 'blur(12px)'
     }}>
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
         {/* Centered Large Knight Portrait for Mood Showcase */}
@@ -60,10 +59,11 @@ export function KnightHeaderDisplay({ character, currentMood, className = "" }: 
           )}
         </div>
 
-        {/* Centered Knight Info */}
-        <div className="text-center">
+        {/* Centered Knight Info with Description */}
+        <div className="text-center max-w-2xl mx-auto">
           <h2 className="text-2xl font-bold text-cyan-100 mb-1">{character.name}</h2>
-          <p className="text-cyan-300/90 text-base">{character.title}</p>
+          <p className="text-cyan-300/90 text-base mb-2">{character.title}</p>
+          <p className="text-cyan-200/80 text-sm leading-relaxed">{character.lore}</p>
         </div>
       </div>
     </div>
