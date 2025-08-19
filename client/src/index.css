@@ -553,10 +553,11 @@ div.knight-header-display {
   width: calc(100vw - 280px) !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
-  /* Transparent dark background with blur effect */
-  background: rgba(17, 24, 39, 0.65) !important;
-  backdrop-filter: blur(12px) saturate(1.2) !important;
-  -webkit-backdrop-filter: blur(12px) saturate(1.2) !important;
+  /* Transparent dark background with blur effect - MATCH INLINE STYLES */
+  background: rgba(17, 24, 39, 0.6) !important;
+  background-image: none !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
   /* Ensure proper positioning */
   position: sticky !important;
   top: 0 !important;

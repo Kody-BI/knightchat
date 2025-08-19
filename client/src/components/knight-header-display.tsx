@@ -37,12 +37,6 @@ export function KnightHeaderDisplay({ character, currentMood, className = "", sh
   return (
     <div 
       className={`knight-header-display sticky top-0 z-10 border-b border-cyan-400/20 ${className}`} 
-      style={{
-        backgroundColor: 'rgba(17, 24, 39, 0.6) !important',
-        backdropFilter: 'blur(12px) !important',
-        WebkitBackdropFilter: 'blur(12px) !important',
-        backgroundImage: 'none !important'
-      }}
     >
       <div className="flex flex-col items-center justify-center gap-4 p-6 w-full">
         {/* Centered Large Knight Portrait for Mood Showcase */}
