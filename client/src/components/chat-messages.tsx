@@ -20,6 +20,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
   const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
+  const [typingTrigger, setTypingTrigger] = useState<number>(0); // Force re-renders during typing
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -37,6 +38,24 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
         setMessageContentMap(prev => new Map(prev).set(newlyGeneratedMessageId, storedContent));
       }
     }
+  }, [newlyGeneratedMessageId, messageContentMap]);
+  
+  // Monitor typing content changes and trigger re-renders for reply portraits
+  useEffect(() => {
+    if (!newlyGeneratedMessageId) return;
+    
+    const interval = setInterval(() => {
+      const storedContent = sessionStorage.getItem(`typing-content-${newlyGeneratedMessageId}`);
+      if (storedContent) {
+        const currentContent = messageContentMap.get(newlyGeneratedMessageId);
+        if (storedContent !== currentContent) {
+          setMessageContentMap(prev => new Map(prev).set(newlyGeneratedMessageId, storedContent));
+          setTypingTrigger(prev => prev + 1); // Force re-render for mood updates
+        }
+      }
+    }, 200); // Check every 200ms
+    
+    return () => clearInterval(interval);
   }, [newlyGeneratedMessageId, messageContentMap]);
 
   // Cleanup on component unmount
@@ -137,7 +156,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
       
       {messages.map((message, index) => (
         <div
-          key={message.id || `message-${index}`}
+          key={`${message.id || `message-${index}`}-${newlyGeneratedMessageId === message.id ? typingTrigger : 0}`}
           className={`message ${message.role === "user" ? "user" : ""}`}
         >
           {message.role === "user" ? (
