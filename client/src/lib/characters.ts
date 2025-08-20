@@ -59,7 +59,39 @@ export const characters: Character[] = [
     avatar: "@assets/tryhardknightguy.png",
     status: "Disciplined, flashy, deeply insecure",
     lore: "Born to a gilded dynasty, Tryhard mastered every stance while servants groomed his beard for glory. He's all pomp and perfect form. Polishing mid-battle to look the part, shouting rehearsed war cries—he must not merely win, but be seen winning. Beneath the sheen, he's brilliant—driven by dread of failing Father's shadow, heavier than his sword. In moments of still, dark thoughts creep in—was he truly meant for glory or merely born to privilege?",
-    personality: "Noble perfectionist with crippling self-doubt; obsessed with legacy and appearances"
+    personality: "Noble perfectionist with crippling self-doubt; obsessed with legacy and appearances",
+    moods: [
+      { 
+        name: "inquisitive", 
+        avatar: "@assets/tryhardknightguy-inquisitive.png",
+        description: "Eager curiosity",
+        triggers: ["curious", "inquisitive", "wondering", "interested", "questioning", "intrigued", "fascinated", "amazed", "surprised", "wow"]
+      },
+      { 
+        name: "laughing", 
+        avatar: "@assets/tryhardknightguy-laughing.png",
+        description: "Boisterous laughter",
+        triggers: ["laughing", "happy", "amused", "cheerful", "joyful", "delighted", "pleased", "excited", "triumphant", "victorious"]
+      },
+      { 
+        name: "mad", 
+        avatar: "@assets/tryhardknightguy-mad.png",
+        description: "Noble fury",
+        triggers: ["angry", "furious", "rage", "mad", "pissed", "irritated", "annoyed", "frustrated", "livid", "enraged"]
+      },
+      { 
+        name: "sad", 
+        avatar: "@assets/tryhardknightguy-sad.png",
+        description: "Dejected disappointment",
+        triggers: ["sad", "depressed", "melancholy", "sorrowful", "grief", "despair", "disappointed", "hurt", "lonely", "broken"]
+      },
+      { 
+        name: "sleeping", 
+        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Tryhard Knight Guy sleeping image is provided
+        description: "Peaceful slumber",
+        triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
+      }
+    ]
   },
   {
     id: "siren",
