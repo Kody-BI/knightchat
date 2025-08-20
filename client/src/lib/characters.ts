@@ -86,7 +86,33 @@ export const characters: Character[] = [
     avatar: "@assets/harpygirl.png",
     status: "Anxious, kind, codependent",
     lore: "A frail waif born to warring kin, Flying Healer sprouted wings to dodge their fists—pleasing was safer than fighting when every snarl drew blood. She flutters over The Crucible's carnage, stitching knights mid-slaughter, chirping, 'You're doing great, right?'—voice cracking if they don't nod back. Her hands heal fast, but her spine's jelly—patching foes just to dodge a glare, muttering, 'Please don't hate me.'",
-    personality: "People-pleasing healer; desperate for approval, trapped in a loop of service and shame"
+    personality: "People-pleasing healer; desperate for approval, trapped in a loop of service and shame",
+    moods: [
+      { 
+        name: "inquisitive", 
+        avatar: "@assets/harpygirl-inquisitive.png",
+        description: "Wide-eyed curiosity",
+        triggers: ["curious", "inquisitive", "wondering", "interested", "questioning", "intrigued", "fascinated", "amazed", "surprised", "wow"]
+      },
+      { 
+        name: "mad", 
+        avatar: "@assets/harpygirl-mad.png",
+        description: "Reluctant anger",
+        triggers: ["angry", "furious", "rage", "mad", "pissed", "irritated", "annoyed", "frustrated", "livid", "enraged"]
+      },
+      { 
+        name: "sad", 
+        avatar: "@assets/harpygirl-sad.png",
+        description: "Tearful sorrow",
+        triggers: ["sad", "depressed", "melancholy", "sorrowful", "grief", "despair", "disappointed", "hurt", "lonely", "broken"]
+      },
+      { 
+        name: "sleeping", 
+        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Harpy Girl sleeping image is provided
+        description: "Peaceful slumber",
+        triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
+      }
+    ]
   },
   {
     id: "courtjester",
