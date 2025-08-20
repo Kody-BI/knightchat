@@ -60,6 +60,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         }));
 
       // For temp chats, don't add the user message again as it's already in localStorage
+      // For existing chats, add the user message to the history for the API call
       if (!tempChatId) {
         messageHistory.push({ role: "user" as const, content });
       }
@@ -92,7 +93,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           localStorage.setItem('brutal-knights-chats', JSON.stringify(existingChats));
           
           // Invalidate sidebar query to refresh with new chat ID
-          queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+          queryClient.invalidateQueries({ queryKey: ["/api/chats"], exact: true });
         }
       }
       
@@ -122,15 +123,16 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
           };
         });
       } else {
-        // For new chats, update optimistic state
-        queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+        // For new chats, only invalidate sidebar to refresh chat list
+        // DO NOT invalidate the specific chat to prevent message loss
+        queryClient.invalidateQueries({ queryKey: ["/api/chats"], exact: true });
       }
       
       // Detect and store mood from response
       const character = characters.find(c => c.id === characterId);
       let detectedMood = "default";
-      if (character?.moods && result.message) {
-        const mood = detectMoodFromResponse(result.message, character);
+      if (character?.moods && response.message) {
+        const mood = detectMoodFromResponse(response.message, character);
         detectedMood = mood ? mood.name : "default";
       }
 
@@ -160,11 +162,8 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       }, 3000);
     },
     onError: (error, content, context) => {
-      // Handle error - invalidate query to refetch
-      if (chatId) {
-        queryClient.invalidateQueries({ queryKey: ["/api/chats", chatId] });
-      }
-      
+      // Handle error - but DO NOT invalidate query to prevent message loss
+      // Instead, just show error and let user retry
       toast({
         title: "Error",
         description: error.message || "Failed to send message",
@@ -218,7 +217,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
       return;
     }
     
-    if (message.trim() && !sendMessageMutation.isPending && !sendMessageMutation.isSuccess) {
+    if (message.trim() && !sendMessageMutation.isPending) {
       // Add timestamp for rate limiting
       addMessageTimestamp();
       
@@ -282,7 +281,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         setLocation(`/chat/${tempChatId}`);
         
         // Invalidate sidebar query to show the new chat
-        queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/chats"], exact: true });
         
         // Trigger typing effect with loading message ID initially
         onOptimisticMessage(userMessage, loadingMessage);

@@ -121,6 +121,7 @@ Brutal Knights is a character-based chat application that allows users to intera
 - **Sleep Mode**: Knights appear sleeping when returning to existing chats, wake up after user sends new message
 - **Thinking Placeholder**: Input shows "{Knight Name} is thinking..." when Knight is responding
 - **Auto-Focus**: Text input automatically focuses after Knight finishes responding for seamless conversation flow
+- **Message Integrity**: Fixed critical bugs preventing message deletion and double responses - all user messages are preserved
 
 ## Deployment Configuration
 
