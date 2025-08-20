@@ -95,7 +95,33 @@ export const characters: Character[] = [
     avatar: "@assets/courtjester.png",
     status: "Mad genius, theatrical killer",
     lore: "Forced into the royal court's service as a child, Court Jester mastered the delicate art of wrapping truth in jest. He debased himself for noble laughter, his act slowly warping into a blood-streaked mirror of their depravity. When he finally snapped, he slit the king's throat with a dinner spoon in front of the royal court—'Table manners', a punchline they never saw coming.",
-    personality: "Chaotic trickster; sees truth in madness and tragedy in humor"
+    personality: "Chaotic trickster; sees truth in madness and tragedy in humor",
+    moods: [
+      { 
+        name: "confused", 
+        avatar: "@assets/courtjester-confused.png",
+        description: "Wide-eyed bewilderment",
+        triggers: ["confusion", "bewildered", "puzzled", "baffled", "perplexed", "lost", "uncertain", "what", "huh", "confused"]
+      },
+      { 
+        name: "mad", 
+        avatar: "@assets/courtjester-mad.png",
+        description: "Furious theatrical rage",
+        triggers: ["angry", "furious", "rage", "mad", "pissed", "irritated", "annoyed", "frustrated", "livid", "enraged"]
+      },
+      { 
+        name: "sad", 
+        avatar: "@assets/courtjester-sad.png",
+        description: "Melancholic despair",
+        triggers: ["sad", "depressed", "melancholy", "sorrowful", "grief", "despair", "disappointed", "hurt", "lonely", "broken"]
+      },
+      { 
+        name: "sleeping", 
+        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Court Jester sleeping image is provided
+        description: "Peaceful slumber",
+        triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
+      }
+    ]
   },
   {
     id: "bigshieldbro",
