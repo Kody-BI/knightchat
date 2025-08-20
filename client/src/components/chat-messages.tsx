@@ -20,7 +20,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
   const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
-  const [typingTrigger, setTypingTrigger] = useState<number>(0); // Force re-renders during typing
+
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -39,24 +39,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
       }
     }
   }, [newlyGeneratedMessageId, messageContentMap]);
-  
-  // Monitor typing content changes and trigger re-renders for reply portraits
-  useEffect(() => {
-    if (!newlyGeneratedMessageId) return;
-    
-    const interval = setInterval(() => {
-      const storedContent = sessionStorage.getItem(`typing-content-${newlyGeneratedMessageId}`);
-      if (storedContent) {
-        const currentContent = messageContentMap.get(newlyGeneratedMessageId);
-        if (storedContent !== currentContent) {
-          setMessageContentMap(prev => new Map(prev).set(newlyGeneratedMessageId, storedContent));
-          setTypingTrigger(prev => prev + 1); // Force re-render for mood updates
-        }
-      }
-    }, 200); // Check every 200ms
-    
-    return () => clearInterval(interval);
-  }, [newlyGeneratedMessageId, messageContentMap]);
+
 
   // Cleanup on component unmount
   useEffect(() => {
@@ -156,7 +139,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
       
       {messages.map((message, index) => (
         <div
-          key={`${message.id || `message-${index}`}-${newlyGeneratedMessageId === message.id ? typingTrigger : 0}`}
+          key={message.id || `message-${index}`}
           className={`message ${message.role === "user" ? "user" : ""}`}
         >
           {message.role === "user" ? (
@@ -175,37 +158,31 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               let avatarSrc = character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png';
               let moodName = "default";
               
-              // Use stored mood from message if available, otherwise detect from content
-              if (character?.moods) {
-                let contentToAnalyze = message.content;
-                
-                // For typing messages, use the stored typing content for immediate mood detection
-                if (newlyGeneratedMessageId === message.id && messageContentMap.has(message.id || '')) {
-                  contentToAnalyze = messageContentMap.get(message.id || '') || message.content;
-                }
-                
-                if (contentToAnalyze) {
-                  // Check if message has stored mood
-                  if ((message as any).mood) {
-                    const storedMood = character.moods.find(m => m.name === (message as any).mood);
-                    if (storedMood) {
-                      avatarSrc = storedMood.avatar.replace('@assets/', '/attached_assets/');
-                      moodName = storedMood.name;
-                    }
+              // For actively typing messages, use the same mood as the main header
+              if (character?.moods && newlyGeneratedMessageId === message.id && currentMood) {
+                avatarSrc = currentMood.avatar.replace('@assets/', '/attached_assets/');
+                moodName = currentMood.name;
+              } else if (character?.moods) {
+                // For completed messages, use stored mood or detect from final content
+                if ((message as any).mood) {
+                  const storedMood = character.moods.find(m => m.name === (message as any).mood);
+                  if (storedMood) {
+                    avatarSrc = storedMood.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = storedMood.name;
+                  }
+                } else if (message.content) {
+                  // Detect mood from final content and store it
+                  const responseMood = detectMoodFromResponse(message.content, character);
+                  if (responseMood) {
+                    avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = responseMood.name;
+                    // Store mood in message for future consistency
+                    (message as any).mood = responseMood.name;
                   } else {
-                    // Detect mood from content and store it (for new messages)
-                    const responseMood = detectMoodFromResponse(contentToAnalyze, character);
-                    if (responseMood) {
-                      avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
-                      moodName = responseMood.name;
-                      // Store mood in message for future consistency
-                      (message as any).mood = responseMood.name;
-                    } else {
-                      // No mood detected, use default character portrait
-                      avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
-                      moodName = "default";
-                      (message as any).mood = "default";
-                    }
+                    // No mood detected, use default character portrait
+                    avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = "default";
+                    (message as any).mood = "default";
                   }
                 }
               }
