@@ -87,7 +87,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Tryhard Knight Guy sleeping image is provided
+        avatar: "@assets/tryhardknightguy.png", // Use default portrait until specific sleeping image is available
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -128,7 +128,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Siren sleeping image is provided
+        avatar: "@assets/siren.png", // Use default portrait until specific sleeping image is available
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -169,7 +169,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Valkyrie sleeping image is provided
+        avatar: "@assets/valkyrie.png", // Use default portrait until specific sleeping image is available
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -210,7 +210,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Harpy Girl sleeping image is provided
+        avatar: "@assets/harpygirl.png", // Use default portrait until specific sleeping image is available
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -251,7 +251,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Court Jester sleeping image is provided
+        avatar: "@assets/courtjester.png", // Use default portrait until specific sleeping image is available
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
