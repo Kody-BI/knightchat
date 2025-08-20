@@ -109,9 +109,9 @@ export default function ChatPage() {
     // Check if this is an existing chat with messages (returning user)
     const isReturningToExistingChat = chatId && messages && messages.length > 0;
     
-    // ALWAYS show sleeping mode when entering any existing chat, regardless of isInitialLoad
-    // Only wake up when user actually sends a new message (handled in onNewMessageGenerated)
-    if (isReturningToExistingChat && !isTypingActive && !newlyGeneratedMessageId) {
+    // ONLY show sleeping mode when first entering an existing chat (isInitialLoad = true)
+    // Do NOT show during AI thinking/response generation
+    if (isReturningToExistingChat && isInitialLoad && !isTypingActive && !newlyGeneratedMessageId) {
       const sleepingMood = character.moods.find(mood => mood.name === "sleeping");
       if (sleepingMood) {
         setCurrentMood(sleepingMood);
