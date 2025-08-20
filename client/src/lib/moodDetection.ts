@@ -72,76 +72,36 @@ export function detectMoodFromResponse(knightResponse: string, character: Charac
 
   const responseLower = knightResponse.toLowerCase();
   
-  // Character-specific response mood patterns
-  if (character.id === 'beefyboy') {
-    // Beefy Boy emotional patterns in his responses
-    if (/\b(hehe|haha|giggle|chuckle|grin|happy|excited|yay|woohoo)\b/i.test(knightResponse) ||
-        /\b(graaahhh|rawwr|crush|smash|fun|play|likes?|love)\b/i.test(knightResponse)) {
-      return character.moods.find(m => m.name === 'laughing') || null;
-    }
-    
-    if (/\b(huh\?|what\?|confused|don't understand|dunno|puzzled|lost)\b/i.test(knightResponse) ||
-        /\b(no get|beefy boy not understand|too hard|complicated)\b/i.test(knightResponse)) {
-      return character.moods.find(m => m.name === 'confused') || null;
-    }
-    
-    if (/\b(sad|cry|hurt|pain|sorry|lonely|miss|aww|ohh)\b/i.test(knightResponse) ||
-        /\b(beefy boy sad|feel bad|no like|upset)\b/i.test(knightResponse)) {
-      return character.moods.find(m => m.name === 'sad') || null;
-    }
-  }
+  // Universal mood patterns for all Knights
   
-  if (character.id === 'courtjester') {
-    // Court Jester emotional patterns - theatrical and chaotic
-    if (/\b(ahaha|hahaha|heehee|chortle|cackle|guffaw|jest|joke|punchline|riddle|hilarious|amusing|delicious|delightful)\b/i.test(knightResponse) ||
-        /\b(brilliant|magnificent|perfect|wonderful|marvelous|splendid|theater|drama|performance|act)\b/i.test(knightResponse) ||
-        /[!]{2,}/.test(knightResponse) && /\b(oh|ah|yes|indeed|quite|precisely)\b/i.test(knightResponse)) {
-      return character.moods.find(m => m.name === 'laughing') || null;
-    }
-    
-    if (/\b(curious|strange|odd|peculiar|interesting|intriguing|puzzle|mystery|riddle|question)\b/i.test(knightResponse) ||
-        /\b(what|why|how|where|when|who|which|hmm|indeed\?|truly\?|really\?)\b/i.test(knightResponse) ||
-        /\?{2,}/.test(knightResponse)) {
-      return character.moods.find(m => m.name === 'confused') || null;
-    }
-    
-    if (/\b(rage|fury|anger|mad|livid|furious|outraged|incensed|seething|violent|kill|destroy|blood|murder)\b/i.test(knightResponse) ||
-        /\b(damn|curse|hell|bastard|fool|idiot|pathetic|disgusting|revolting|despise|hate)\b/i.test(knightResponse)) {
-      return character.moods.find(m => m.name === 'mad') || null;
-    }
-    
-    if (/\b(tragic|melancholy|sorrow|grief|despair|pain|suffering|anguish|torment|darkness|grim|bleak)\b/i.test(knightResponse) ||
-        /\b(weep|cry|tears|broken|shattered|lost|hopeless|empty|hollow|burden|regret)\b/i.test(knightResponse)) {
-      return character.moods.find(m => m.name === 'sad') || null;
-    }
-  }
-  
-  // General mood patterns for all characters
-  
-  // Laughter/joy indicators - enhanced detection
-  if (/\b(haha|hehe|lol|chuckle|giggle|grin|laugh|amusing|delightful|wonderful|excellent|splendid|marvelous|brilliant)\b/i.test(knightResponse) ||
-      /\b(joy|delight|pleasure|happiness|cheerful|merry|gleeful|ecstatic|thrilled|excited|elated)\b/i.test(knightResponse) ||
-      /[!]{2,}/.test(knightResponse) && /\b(yes|great|amazing|perfect|good|fine|well)\b/i.test(knightResponse)) {
+  // Laughter/joy indicators - comprehensive for all Knights
+  if (/\b(haha|hehe|lol|chuckle|giggle|grin|laugh|ahaha|hahaha|heehee|chortle|cackle|guffaw|graaahhh|rawwr)\b/i.test(knightResponse) ||
+      /\b(amusing|delightful|wonderful|excellent|splendid|marvelous|brilliant|hilarious|jest|joke|punchline|riddle|delicious)\b/i.test(knightResponse) ||
+      /\b(joy|delight|pleasure|happiness|cheerful|merry|gleeful|ecstatic|thrilled|excited|elated|triumphant|victorious)\b/i.test(knightResponse) ||
+      /\b(magnificent|perfect|theater|drama|performance|act|crush|smash|fun|play|likes?|love|yay|woohoo)\b/i.test(knightResponse) ||
+      /[!]{2,}/.test(knightResponse) && /\b(yes|great|amazing|perfect|good|fine|well|oh|ah|indeed|quite|precisely)\b/i.test(knightResponse)) {
     return character.moods.find(m => m.name === 'laughing') || null;
   }
   
-  // Confusion indicators - enhanced detection
-  if (/\b(confusing|puzzling|unclear|strange|odd|peculiar|bizarre|curious|mysterious|perplexing)\b/i.test(knightResponse) ||
-      /\b(what do you mean|i don't understand|unclear|uncertain|unsure|bewildered|baffled)\b/i.test(knightResponse) ||
-      /\?{2,}/.test(knightResponse) || /\b(what|why|how|hmm|huh)\b/i.test(knightResponse)) {
-    return character.moods.find(m => m.name === 'confused') || null;
+  // Confusion/inquisitive indicators - comprehensive for all Knights  
+  if (/\b(confusing|puzzling|unclear|strange|odd|peculiar|bizarre|curious|mysterious|perplexing|interesting|intriguing)\b/i.test(knightResponse) ||
+      /\b(puzzle|mystery|riddle|question|huh\?|what\?|confused|don't understand|dunno|puzzled|lost|uncertain|unsure|bewildered|baffled)\b/i.test(knightResponse) ||
+      /\b(what do you mean|i don't understand|no get|not understand|too hard|complicated)\b/i.test(knightResponse) ||
+      /\?{2,}/.test(knightResponse) || /\b(what|why|how|where|when|who|which|hmm|huh|indeed\?|truly\?|really\?)\b/i.test(knightResponse)) {
+    return character.moods.find(m => m.name === 'confused') || character.moods.find(m => m.name === 'inquisitive') || null;
   }
   
-  // Anger indicators - new general detection
-  if (/\b(angry|furious|rage|mad|livid|pissed|irritated|annoyed|frustrated|outraged|incensed)\b/i.test(knightResponse) ||
-      /\b(damn|hell|curse|bastard|fool|idiot|stupid|pathetic|disgusting|hate|despise)\b/i.test(knightResponse)) {
+  // Anger indicators - comprehensive for all Knights
+  if (/\b(angry|furious|rage|mad|livid|pissed|irritated|annoyed|frustrated|outraged|incensed|seething|violent)\b/i.test(knightResponse) ||
+      /\b(kill|destroy|blood|murder|damn|curse|hell|bastard|fool|idiot|stupid|pathetic|disgusting|revolting|despise|hate)\b/i.test(knightResponse) ||
+      /\b(fury|anger|wrath|ire)\b/i.test(knightResponse)) {
     return character.moods.find(m => m.name === 'mad') || null;
   }
   
-  // Sadness indicators - enhanced detection
-  if (/\b(unfortunate|tragic|sorrowful|melancholy|grim|dark|heavy|burden|pain|loss|sorrow|grief)\b/i.test(knightResponse) ||
-      /\b(i'm sorry|my apologies|regret|saddened|troubled|depressed|sad|weeping|crying|tears)\b/i.test(knightResponse) ||
-      /\b(broken|shattered|devastated|heartbroken|anguish|despair|hopeless|lonely)\b/i.test(knightResponse)) {
+  // Sadness indicators - comprehensive for all Knights
+  if (/\b(unfortunate|tragic|sorrowful|melancholy|grim|dark|heavy|burden|pain|loss|sorrow|grief|suffering|anguish|torment|darkness|bleak)\b/i.test(knightResponse) ||
+      /\b(i'm sorry|my apologies|regret|saddened|troubled|depressed|sad|weeping|crying|tears|cry|hurt|sorry|lonely|miss|aww|ohh)\b/i.test(knightResponse) ||
+      /\b(broken|shattered|devastated|heartbroken|despair|hopeless|empty|hollow|feel bad|no like|upset|lost)\b/i.test(knightResponse)) {
     return character.moods.find(m => m.name === 'sad') || null;
   }
 
