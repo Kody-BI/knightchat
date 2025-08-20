@@ -68,6 +68,7 @@ export default function ChatPage() {
   useEffect(() => {
     setIsInitialLoad(true);
     setInitialMessageCount(0);
+    setCurrentMood(null); // Reset mood when switching chats to trigger sleep mode
   }, [chatId, selectedCharacterId]);
 
   // Track initial load to maintain sleep mode until user sends a message
@@ -108,8 +109,9 @@ export default function ChatPage() {
     // Check if this is an existing chat with messages (returning user)
     const isReturningToExistingChat = chatId && messages && messages.length > 0;
     
-    // Only show sleeping mode if returning to existing chat AND user hasn't sent new messages yet
-    if (isReturningToExistingChat && isInitialLoad) {
+    // ALWAYS show sleeping mode when entering any existing chat, regardless of isInitialLoad
+    // Only wake up when user actually sends a new message (handled in onNewMessageGenerated)
+    if (isReturningToExistingChat && !isTypingActive && !newlyGeneratedMessageId) {
       const sleepingMood = character.moods.find(mood => mood.name === "sleeping");
       if (sleepingMood) {
         setCurrentMood(sleepingMood);
@@ -126,7 +128,7 @@ export default function ChatPage() {
       // Default to null for brand new chats (use character's default portrait)
       setCurrentMood(null);
     }
-  }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId, chatId, isInitialLoad]);
+  }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId, chatId, isInitialLoad, isTypingActive, newlyGeneratedMessageId]);
 
   const handleCharacterSelect = (characterId: string) => {
     setSelectedCharacterId(characterId);
