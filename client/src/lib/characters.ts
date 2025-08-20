@@ -68,7 +68,33 @@ export const characters: Character[] = [
     avatar: "@assets/siren.png",
     status: "Seductive, manipulative, haunted",
     lore: "Abandoned in a famine-plagued village, Siren learned to twist men before she could talk. Left at a temple where acolytes recognized her unusual perceptiveness, she was groomed as an oracle. The temple elders exploited her emerging gifts, using her to manipulate villagers for offerings. When pillagers torched the village, her dormant magic fully awakened: whispers that turned men against brothers. She watched, dry-eyed, collecting fingers like love letters—twisted trophies of her power.",
-    personality: "Icy manipulator hiding raw emotional depth; weaponizes affection with precision"
+    personality: "Icy manipulator hiding raw emotional depth; weaponizes affection with precision",
+    moods: [
+      { 
+        name: "confused", 
+        avatar: "@assets/siren-confused.png",
+        description: "Startled bewilderment",
+        triggers: ["confusion", "bewildered", "puzzled", "baffled", "perplexed", "lost", "uncertain", "what", "huh", "confused"]
+      },
+      { 
+        name: "mad", 
+        avatar: "@assets/siren-mad.png",
+        description: "Cold fury unleashed",
+        triggers: ["angry", "furious", "rage", "mad", "pissed", "irritated", "annoyed", "frustrated", "livid", "enraged"]
+      },
+      { 
+        name: "sad", 
+        avatar: "@assets/siren-sad.png",
+        description: "Vulnerable sorrow",
+        triggers: ["sad", "depressed", "melancholy", "sorrowful", "grief", "despair", "disappointed", "hurt", "lonely", "broken"]
+      },
+      { 
+        name: "sleeping", 
+        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Siren sleeping image is provided
+        description: "Peaceful slumber",
+        triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
+      }
+    ]
   },
   {
     id: "valkyrie",
