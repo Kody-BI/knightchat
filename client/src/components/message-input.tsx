@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 import { nanoid } from "nanoid";
 import { useCredit, getCreditData } from "@/lib/credits";
 import { characters } from "@/lib/characters";
+import { detectMoodFromResponse } from "@/lib/moodDetection";
 
 interface MessageInputProps {
   chatId?: string;
@@ -125,10 +126,18 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         queryClient.invalidateQueries({ queryKey: ["/api/chats"] });
       }
       
+      // Detect and store mood from response
+      const character = characters.find(c => c.id === characterId);
+      let detectedMood = "default";
+      if (character?.moods && result.message) {
+        const mood = detectMoodFromResponse(result.message, character);
+        detectedMood = mood ? mood.name : "default";
+      }
+
       // Trigger typing effect
       onNewMessageGenerated?.(context.loadingMessageId);
       
-      // Save to localStorage with empty content (typing will fill it)
+      // Save to localStorage with empty content and mood (typing will fill content)
       if (currentChatId) {
         const existingChats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
         let targetChat = existingChats.find((c: any) => c.id === currentChatId);
@@ -138,6 +147,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
             if (msg.id === context.loadingMessageId) {
               msg.isLoading = false;
               msg.content = ""; // Empty - typing will reveal content
+              msg.mood = detectedMood; // Store mood as string
             }
           });
           localStorage.setItem('brutal-knights-chats', JSON.stringify(existingChats));
@@ -413,8 +423,10 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
               placeholder={
                 isConversationTerminated 
                   ? "This conversation has been terminated" 
-                  : disabled 
-                    ? `${characterName} is thinking...` 
+                  : sendMessageMutation.isPending
+                    ? `${characterName} is thinking...`
+                    : disabled 
+                    ? `${characterName} is typing...` 
                     : "Type your message..."
               }
               value={message}

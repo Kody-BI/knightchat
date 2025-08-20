@@ -67,12 +67,21 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     
     // Update localStorage and React Query cache with final content
     if (finalContent) {
-      // Update localStorage
+      // Update localStorage with content and mood
       const chats = JSON.parse(localStorage.getItem('brutal-knights-chats') || '[]');
       chats.forEach((chat: any) => {
         chat.messages?.forEach((msg: any) => {
           if (msg.id === messageId) {
             msg.content = finalContent;
+            // Preserve mood if it exists
+            if (!msg.mood && msg.role === 'assistant') {
+              // Detect mood for localStorage persistence
+              const character = characters.find(c => c.id === chat.characterId);
+              if (character?.moods) {
+                const detectedMood = detectMoodFromResponse(finalContent, character);
+                msg.mood = detectedMood ? detectedMood.name : "default";
+              }
+            }
           }
         });
       });
@@ -147,16 +156,29 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               let avatarSrc = character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png';
               let moodName = "default";
               
-              // Detect mood from Knight's actual response content
+              // Use stored mood from message if available, otherwise detect from content
               if (character?.moods && message.content) {
-                const responseMood = detectMoodFromResponse(message.content, character);
-                if (responseMood) {
-                  avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
-                  moodName = responseMood.name;
+                // Check if message has stored mood
+                if ((message as any).mood) {
+                  const storedMood = character.moods.find(m => m.name === (message as any).mood);
+                  if (storedMood) {
+                    avatarSrc = storedMood.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = storedMood.name;
+                  }
                 } else {
-                  // No mood detected, use default character portrait
-                  avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
-                  moodName = "default";
+                  // Detect mood from content and store it (for new messages)
+                  const responseMood = detectMoodFromResponse(message.content, character);
+                  if (responseMood) {
+                    avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = responseMood.name;
+                    // Store mood in message for future consistency
+                    (message as any).mood = responseMood.name;
+                  } else {
+                    // No mood detected, use default character portrait
+                    avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
+                    moodName = "default";
+                    (message as any).mood = "default";
+                  }
                 }
               }
               

@@ -212,7 +212,11 @@ export default function ChatPage() {
         const timestamp = format(new Date(msg.createdAt), 'h:mm a');
         const emoji = msg.role === 'user' ? '👤' : '⚔️';
         const author = msg.role === 'user' ? 'You' : character.name;
-        exportContent += `[${timestamp}] ${emoji} ${author}: ${msg.content}\n`;
+        
+        // Add mood prefix for Knight messages
+        const moodPrefix = msg.role === 'assistant' && msg.mood ? `[${msg.mood.toUpperCase()}] ` : '';
+        
+        exportContent += `[${timestamp}] ${emoji} ${author}: ${moodPrefix}${msg.content}\n`;
       });
       
       exportContent += `\n`;
