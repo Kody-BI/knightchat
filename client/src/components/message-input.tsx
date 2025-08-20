@@ -7,6 +7,7 @@ import { Send, Settings, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { nanoid } from "nanoid";
 import { useCredit, getCreditData } from "@/lib/credits";
+import { characters } from "@/lib/characters";
 
 interface MessageInputProps {
   chatId?: string;
@@ -29,6 +30,10 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const queryClient = useQueryClient();
   const { toast } = useToast();
+
+  // Get character name for placeholder
+  const character = characters.find(c => c.id === characterId);
+  const characterName = character?.name || "Knight";
 
   const sendMessageMutation = useMutation({
     mutationFn: async (data: { content: string; loadingMessageId: string; tempChatId?: string }) => {
@@ -318,6 +323,16 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
     }
   }, [showExportMenu]);
 
+  // Focus textarea when Knight stops thinking
+  useEffect(() => {
+    if (!disabled && textareaRef.current) {
+      // Small delay to ensure DOM has updated
+      setTimeout(() => {
+        textareaRef.current?.focus();
+      }, 100);
+    }
+  }, [disabled]);
+
   // Rate limiting logic
   const RATE_LIMIT = 6; // messages per minute
   const COOLDOWN_DURATION = 15; // seconds
@@ -399,7 +414,7 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
                 isConversationTerminated 
                   ? "This conversation has been terminated" 
                   : disabled 
-                    ? "Knight is typing..." 
+                    ? `${characterName} is thinking...` 
                     : "Type your message..."
               }
               value={message}

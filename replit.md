@@ -14,6 +14,10 @@ Brutal Knights is a character-based chat application that allows users to intera
 - Glassmorphism effects and smooth animations throughout interface
 - **Privacy Requirement**: All chats must be stored locally on user's device only (not shared between devices/users)
 - **Knight Sleep Mode**: Knights should appear in sleep mode when returning to existing chats, default mode for new chats
+- **Mood Portrait System Requirements**:
+  - Main header portrait: Real-time "facetime-like" representation showing current Knight mood for 10-20 seconds
+  - Reply portraits: Static snapshots of Knight's emotional state during that specific response - never change after being displayed
+  - Sleep mode for returning users: Knights appear sleeping when entering existing chats, resume mood system after user sends message
 - **Preferred Future Features**: Knight Mood System and Voice Mode identified as priority enhancements
 
 ## System Architecture
@@ -111,9 +115,12 @@ Brutal Knights is a character-based chat application that allows users to intera
 - AI responses tailored to individual Knight voice and mannerisms
 - Speech-only responses (no action descriptions or expressions)
 - Typing animation effect for immersive conversations
-- **Dynamic Mood System**: Knights display different portraits based on conversation context
-- **Sleep Mode**: Knights appear sleeping when returning to existing chats, wake up on user interaction
-- **Mood Detection**: Real-time analysis of user messages to trigger appropriate Knight mood responses
+- **Response-Based Mood System**: Knights display moods based on their actual response content, not user input
+- **Static Reply Portraits**: Message avatars are permanent snapshots showing Knight's emotion during that specific response
+- **Dynamic Header Portrait**: Main portrait shows real-time Knight mood for 10-20 seconds like a video call
+- **Sleep Mode**: Knights appear sleeping when returning to existing chats, wake up after user sends new message
+- **Thinking Placeholder**: Input shows "{Knight Name} is thinking..." when Knight is responding
+- **Auto-Focus**: Text input automatically focuses after Knight finishes responding for seamless conversation flow
 
 ## Deployment Configuration
 
