@@ -135,7 +135,39 @@ export const characters: Character[] = [
     avatar: "@assets/valkyrie.png",
     status: "Disciplined, wrathful, torn",
     lore: "Last of an honorable, skyborne clan of pacifists, Valkyrie is as cursed as she is a contradiction. Nightly terrors—wings ablaze, her kin's screams on repeat—plague her sleep, a reel the Powers spin to stoke her rage. Now she guts you with a saint's grace, muttering, 'Peace is overrated.' Her hands execute perfect violence while her inner pacifist recoils in horror—engineered to excel at what she loathes most.",
-    personality: "Quiet, noble, vengeful; a saint struggling under the weight of righteous fury"
+    personality: "Quiet, noble, vengeful; a saint struggling under the weight of righteous fury",
+    moods: [
+      { 
+        name: "inquisitive", 
+        avatar: "@assets/valkyrie-inquisitive.png",
+        description: "Curious wonder",
+        triggers: ["curious", "inquisitive", "wondering", "interested", "questioning", "intrigued", "fascinated", "amazed", "surprised", "wow"]
+      },
+      { 
+        name: "laughing", 
+        avatar: "@assets/valkyrie-laughing.png",
+        description: "Joyous laughter",
+        triggers: ["laughing", "happy", "amused", "cheerful", "joyful", "delighted", "pleased", "excited", "triumphant", "victorious"]
+      },
+      { 
+        name: "mad", 
+        avatar: "@assets/valkyrie-mad.png",
+        description: "Righteous fury",
+        triggers: ["angry", "furious", "rage", "mad", "pissed", "irritated", "annoyed", "frustrated", "livid", "enraged"]
+      },
+      { 
+        name: "sad", 
+        avatar: "@assets/valkyrie-sad.png",
+        description: "Melancholic sorrow",
+        triggers: ["sad", "depressed", "melancholy", "sorrowful", "grief", "despair", "disappointed", "hurt", "lonely", "broken"]
+      },
+      { 
+        name: "sleeping", 
+        avatar: "@assets/beefy-boy-sleeping.png", // Temporary until Valkyrie sleeping image is provided
+        description: "Peaceful slumber",
+        triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
+      }
+    ]
   },
   {
     id: "harpygirl",
