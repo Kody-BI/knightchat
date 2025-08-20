@@ -65,3 +65,51 @@ export function getDefaultMood(character: Character): CharacterMood | null {
   // Default to the first mood (typically neutral/default state)
   return character.moods[0];
 }
+
+// Detect mood from Knight's response content (not user input)
+export function detectMoodFromResponse(knightResponse: string, character: Character): CharacterMood | null {
+  if (!character.moods) return null;
+
+  const responseLower = knightResponse.toLowerCase();
+  
+  // Character-specific response mood patterns
+  if (character.id === 'beefyboy') {
+    // Beefy Boy emotional patterns in his responses
+    if (/\b(hehe|haha|giggle|chuckle|grin|happy|excited|yay|woohoo)\b/i.test(knightResponse) ||
+        /\b(graaahhh|rawwr|crush|smash|fun|play|likes?|love)\b/i.test(knightResponse)) {
+      return character.moods.find(m => m.name === 'laughing') || null;
+    }
+    
+    if (/\b(huh\?|what\?|confused|don't understand|dunno|puzzled|lost)\b/i.test(knightResponse) ||
+        /\b(no get|beefy boy not understand|too hard|complicated)\b/i.test(knightResponse)) {
+      return character.moods.find(m => m.name === 'confused') || null;
+    }
+    
+    if (/\b(sad|cry|hurt|pain|sorry|lonely|miss|aww|ohh)\b/i.test(knightResponse) ||
+        /\b(beefy boy sad|feel bad|no like|upset)\b/i.test(knightResponse)) {
+      return character.moods.find(m => m.name === 'sad') || null;
+    }
+  }
+  
+  // General mood patterns for all characters
+  
+  // Laughter/joy indicators
+  if (/\b(haha|hehe|lol|chuckle|giggle|grin|laugh|amusing|delightful|wonderful|excellent)\b/i.test(knightResponse) ||
+      /[!]{2,}/.test(knightResponse) && /\b(yes|great|amazing|perfect)\b/i.test(knightResponse)) {
+    return character.moods.find(m => m.name === 'laughing') || null;
+  }
+  
+  // Confusion indicators
+  if (/\b(confusing|puzzling|unclear|strange|odd|what do you mean|i don't understand)\b/i.test(knightResponse) ||
+      /\?{2,}/.test(knightResponse)) {
+    return character.moods.find(m => m.name === 'confused') || null;
+  }
+  
+  // Sadness indicators  
+  if (/\b(unfortunate|tragic|sorrowful|melancholy|grim|dark|heavy|burden|pain|loss)\b/i.test(knightResponse) ||
+      /\b(i'm sorry|my apologies|regret|saddened|troubled)\b/i.test(knightResponse)) {
+    return character.moods.find(m => m.name === 'sad') || null;
+  }
+
+  return null; // No specific mood detected
+}

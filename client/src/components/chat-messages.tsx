@@ -4,7 +4,7 @@ import type { Message } from "@shared/schema";
 import TypingText from "./typing-text";
 import LoadingDots from "./loading-dots";
 import { queryClient } from "@/lib/queryClient";
-import { detectMood, getDefaultMood } from "@/lib/moodDetection";
+import { detectMood, getDefaultMood, detectMoodFromResponse } from "@/lib/moodDetection";
 
 
 interface ChatMessagesProps {
@@ -147,14 +147,17 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               let avatarSrc = character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png';
               let moodName = "default";
               
-              // Use synchronized mood from parent (same as header)
-              if (character?.moods && currentMood) {
-                avatarSrc = currentMood.avatar.replace('@assets/', '/attached_assets/');
-                moodName = currentMood.name;
-              } else if (character?.moods) {
-                // Fallback: if no current mood, use default character portrait
-                avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
-                moodName = "default";
+              // Detect mood from Knight's actual response content
+              if (character?.moods && message.content) {
+                const responseMood = detectMoodFromResponse(message.content, character);
+                if (responseMood) {
+                  avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
+                  moodName = responseMood.name;
+                } else {
+                  // No mood detected, use default character portrait
+                  avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
+                  moodName = "default";
+                }
               }
               
               return (

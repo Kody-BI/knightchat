@@ -11,7 +11,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { useToast } from "@/hooks/use-toast";
 import { characters } from "@/lib/characters";
 import { format } from "date-fns";
-import { detectMood } from "@/lib/moodDetection";
+import { detectMood, detectMoodFromResponse } from "@/lib/moodDetection";
 
 
 export default function ChatPage() {
@@ -117,10 +117,10 @@ export default function ChatPage() {
       }
     }
     
-    // For new chats or after user sends a message, detect mood based on messages
-    const lastUserMessage = messages.filter(m => m.role === "user").slice(-1)[0];
-    if (lastUserMessage) {
-      const detectedMood = detectMood(lastUserMessage.content, character);
+    // For new chats or after Knight responds, detect mood based on Knight's latest response
+    const lastKnightResponse = messages.filter(m => m.role === "assistant").slice(-1)[0];
+    if (lastKnightResponse && lastKnightResponse.content) {
+      const detectedMood = detectMoodFromResponse(lastKnightResponse.content, character);
       setCurrentMood(detectedMood);
     } else {
       // Default to null for brand new chats (use character's default portrait)
