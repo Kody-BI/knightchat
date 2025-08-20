@@ -91,23 +91,57 @@ export function detectMoodFromResponse(knightResponse: string, character: Charac
     }
   }
   
+  if (character.id === 'courtjester') {
+    // Court Jester emotional patterns - theatrical and chaotic
+    if (/\b(ahaha|hahaha|heehee|chortle|cackle|guffaw|jest|joke|punchline|riddle|hilarious|amusing|delicious|delightful)\b/i.test(knightResponse) ||
+        /\b(brilliant|magnificent|perfect|wonderful|marvelous|splendid|theater|drama|performance|act)\b/i.test(knightResponse) ||
+        /[!]{2,}/.test(knightResponse) && /\b(oh|ah|yes|indeed|quite|precisely)\b/i.test(knightResponse)) {
+      return character.moods.find(m => m.name === 'laughing') || null;
+    }
+    
+    if (/\b(curious|strange|odd|peculiar|interesting|intriguing|puzzle|mystery|riddle|question)\b/i.test(knightResponse) ||
+        /\b(what|why|how|where|when|who|which|hmm|indeed\?|truly\?|really\?)\b/i.test(knightResponse) ||
+        /\?{2,}/.test(knightResponse)) {
+      return character.moods.find(m => m.name === 'confused') || null;
+    }
+    
+    if (/\b(rage|fury|anger|mad|livid|furious|outraged|incensed|seething|violent|kill|destroy|blood|murder)\b/i.test(knightResponse) ||
+        /\b(damn|curse|hell|bastard|fool|idiot|pathetic|disgusting|revolting|despise|hate)\b/i.test(knightResponse)) {
+      return character.moods.find(m => m.name === 'mad') || null;
+    }
+    
+    if (/\b(tragic|melancholy|sorrow|grief|despair|pain|suffering|anguish|torment|darkness|grim|bleak)\b/i.test(knightResponse) ||
+        /\b(weep|cry|tears|broken|shattered|lost|hopeless|empty|hollow|burden|regret)\b/i.test(knightResponse)) {
+      return character.moods.find(m => m.name === 'sad') || null;
+    }
+  }
+  
   // General mood patterns for all characters
   
-  // Laughter/joy indicators
-  if (/\b(haha|hehe|lol|chuckle|giggle|grin|laugh|amusing|delightful|wonderful|excellent)\b/i.test(knightResponse) ||
-      /[!]{2,}/.test(knightResponse) && /\b(yes|great|amazing|perfect)\b/i.test(knightResponse)) {
+  // Laughter/joy indicators - enhanced detection
+  if (/\b(haha|hehe|lol|chuckle|giggle|grin|laugh|amusing|delightful|wonderful|excellent|splendid|marvelous|brilliant)\b/i.test(knightResponse) ||
+      /\b(joy|delight|pleasure|happiness|cheerful|merry|gleeful|ecstatic|thrilled|excited|elated)\b/i.test(knightResponse) ||
+      /[!]{2,}/.test(knightResponse) && /\b(yes|great|amazing|perfect|good|fine|well)\b/i.test(knightResponse)) {
     return character.moods.find(m => m.name === 'laughing') || null;
   }
   
-  // Confusion indicators
-  if (/\b(confusing|puzzling|unclear|strange|odd|what do you mean|i don't understand)\b/i.test(knightResponse) ||
-      /\?{2,}/.test(knightResponse)) {
+  // Confusion indicators - enhanced detection
+  if (/\b(confusing|puzzling|unclear|strange|odd|peculiar|bizarre|curious|mysterious|perplexing)\b/i.test(knightResponse) ||
+      /\b(what do you mean|i don't understand|unclear|uncertain|unsure|bewildered|baffled)\b/i.test(knightResponse) ||
+      /\?{2,}/.test(knightResponse) || /\b(what|why|how|hmm|huh)\b/i.test(knightResponse)) {
     return character.moods.find(m => m.name === 'confused') || null;
   }
   
-  // Sadness indicators  
-  if (/\b(unfortunate|tragic|sorrowful|melancholy|grim|dark|heavy|burden|pain|loss)\b/i.test(knightResponse) ||
-      /\b(i'm sorry|my apologies|regret|saddened|troubled)\b/i.test(knightResponse)) {
+  // Anger indicators - new general detection
+  if (/\b(angry|furious|rage|mad|livid|pissed|irritated|annoyed|frustrated|outraged|incensed)\b/i.test(knightResponse) ||
+      /\b(damn|hell|curse|bastard|fool|idiot|stupid|pathetic|disgusting|hate|despise)\b/i.test(knightResponse)) {
+    return character.moods.find(m => m.name === 'mad') || null;
+  }
+  
+  // Sadness indicators - enhanced detection
+  if (/\b(unfortunate|tragic|sorrowful|melancholy|grim|dark|heavy|burden|pain|loss|sorrow|grief)\b/i.test(knightResponse) ||
+      /\b(i'm sorry|my apologies|regret|saddened|troubled|depressed|sad|weeping|crying|tears)\b/i.test(knightResponse) ||
+      /\b(broken|shattered|devastated|heartbroken|anguish|despair|hopeless|lonely)\b/i.test(knightResponse)) {
     return character.moods.find(m => m.name === 'sad') || null;
   }
 
