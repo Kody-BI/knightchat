@@ -191,6 +191,12 @@ export const characters: Character[] = [
         triggers: ["curious", "inquisitive", "wondering", "interested", "questioning", "intrigued", "fascinated", "amazed", "surprised", "wow"]
       },
       { 
+        name: "laughing", 
+        avatar: "@assets/harpygirl-laughing.png",
+        description: "Pure joyful laughter",
+        triggers: ["laughing", "happy", "amused", "cheerful", "joyful", "delighted", "pleased", "excited", "triumphant", "victorious"]
+      },
+      { 
         name: "mad", 
         avatar: "@assets/harpygirl-mad.png",
         description: "Reluctant anger",
