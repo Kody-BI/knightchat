@@ -287,6 +287,7 @@ export default function ChatPage() {
               messages={chatData?.chat?.messages || optimisticMessages}
               newlyGeneratedMessageId={newlyGeneratedMessageId || undefined}
               onTypingComplete={() => setIsTypingActive(false)}
+              currentMood={currentMood}
             />
             <MessageInput
               chatId={chatId}

@@ -13,13 +13,13 @@ interface ChatMessagesProps {
   messages: Message[];
   newlyGeneratedMessageId?: string; // ID of message that should have typing effect
   onTypingComplete?: () => void;
+  currentMood?: any; // Pass mood from parent to sync with header
 }
 
-export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId, onTypingComplete }: ChatMessagesProps) {
+export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId, onTypingComplete, currentMood }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
   const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
-  const [currentMood, setCurrentMood] = useState<any>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -52,21 +52,6 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
   }, []);
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
-
-  // Detect mood for the most recent user message
-  useEffect(() => {
-    if (!character?.moods) return;
-    
-    // Find the last user message to determine current mood
-    const lastUserMessage = messages.filter(m => m.role === "user").slice(-1)[0];
-    if (lastUserMessage) {
-      const detectedMood = detectMood(lastUserMessage.content, character);
-      setCurrentMood(detectedMood);
-    } else {
-      // Default to first mood if no user messages yet
-      setCurrentMood(character.moods[0] || null);
-    }
-  }, [messages, character]);
 
   const formatTime = (dateString?: string | Date) => {
     if (!dateString) return '';
@@ -162,25 +147,14 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               let avatarSrc = character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png';
               let moodName = "default";
               
-              // Always show a mood portrait if character has moods
-              if (character?.moods) {
-                if (triggeringUserMessage) {
-                  const detectedMood = detectMood(triggeringUserMessage.content, character);
-                  if (detectedMood) {
-                    avatarSrc = detectedMood.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = detectedMood.name;
-                  } else {
-                    // Default to laughing mood if no specific mood detected
-                    const defaultMood = character.moods[0];
-                    avatarSrc = defaultMood.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = defaultMood.name;
-                  }
-                } else {
-                  // No triggering message, use first mood as default
-                  const defaultMood = character.moods[0];
-                  avatarSrc = defaultMood.avatar.replace('@assets/', '/attached_assets/');
-                  moodName = defaultMood.name;
-                }
+              // Use synchronized mood from parent (same as header)
+              if (character?.moods && currentMood) {
+                avatarSrc = currentMood.avatar.replace('@assets/', '/attached_assets/');
+                moodName = currentMood.name;
+              } else if (character?.moods) {
+                // Fallback: if no current mood, use default character portrait
+                avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
+                moodName = "default";
               }
               
               return (
