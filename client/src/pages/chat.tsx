@@ -141,11 +141,12 @@ export default function ChatPage() {
     }
   }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId, chatId, isInitialLoad, isTypingActive, newlyGeneratedMessageId]);
   
-  // Force mood updates during typing by checking typing content changes
+  // Force mood updates during typing by checking typing content changes - only after first character
   useEffect(() => {
     if (newlyGeneratedMessageId) {
       const typingContent = sessionStorage.getItem(`typing-content-${newlyGeneratedMessageId}`);
-      if (typingContent) {
+      // Only update mood after at least 1 character has been typed
+      if (typingContent && typingContent.length > 0) {
         const characterId = chatData?.chat?.characterId || selectedCharacterId;
         const character = characters.find(c => c.id === characterId);
         if (character?.moods) {
@@ -156,13 +157,14 @@ export default function ChatPage() {
     }
   }, [newlyGeneratedMessageId, chatData?.chat?.characterId, selectedCharacterId]);
   
-  // Monitor typing content changes via polling during active typing
+  // Monitor typing content changes via polling during active typing - only after first character
   useEffect(() => {
     if (!newlyGeneratedMessageId || !isTypingActive) return;
     
     const interval = setInterval(() => {
       const typingContent = sessionStorage.getItem(`typing-content-${newlyGeneratedMessageId}`);
-      if (typingContent) {
+      // Only update mood after at least 1 character has been typed
+      if (typingContent && typingContent.length > 0) {
         const characterId = chatData?.chat?.characterId || selectedCharacterId;
         const character = characters.find(c => c.id === characterId);
         if (character?.moods) {
