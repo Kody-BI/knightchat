@@ -109,6 +109,12 @@ export const characters: Character[] = [
         triggers: ["confusion", "bewildered", "puzzled", "baffled", "perplexed", "lost", "uncertain", "what", "huh", "confused"]
       },
       { 
+        name: "laughing", 
+        avatar: "@assets/siren-laughing.png",
+        description: "Rare genuine joy",
+        triggers: ["laughing", "happy", "amused", "cheerful", "joyful", "delighted", "pleased", "excited", "triumphant", "victorious"]
+      },
+      { 
         name: "mad", 
         avatar: "@assets/siren-mad.png",
         description: "Cold fury unleashed",
@@ -218,6 +224,12 @@ export const characters: Character[] = [
         avatar: "@assets/courtjester-confused.png",
         description: "Wide-eyed bewilderment",
         triggers: ["confusion", "bewildered", "puzzled", "baffled", "perplexed", "lost", "uncertain", "what", "huh", "confused"]
+      },
+      { 
+        name: "laughing", 
+        avatar: "@assets/courtjester-laughing.png",
+        description: "Maniacal laughter",
+        triggers: ["laughing", "happy", "amused", "cheerful", "joyful", "delighted", "pleased", "excited", "triumphant", "victorious"]
       },
       { 
         name: "mad", 
