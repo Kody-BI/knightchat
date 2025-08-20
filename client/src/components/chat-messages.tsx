@@ -157,27 +157,36 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               let moodName = "default";
               
               // Use stored mood from message if available, otherwise detect from content
-              if (character?.moods && message.content) {
-                // Check if message has stored mood
-                if ((message as any).mood) {
-                  const storedMood = character.moods.find(m => m.name === (message as any).mood);
-                  if (storedMood) {
-                    avatarSrc = storedMood.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = storedMood.name;
-                  }
-                } else {
-                  // Detect mood from content and store it (for new messages)
-                  const responseMood = detectMoodFromResponse(message.content, character);
-                  if (responseMood) {
-                    avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = responseMood.name;
-                    // Store mood in message for future consistency
-                    (message as any).mood = responseMood.name;
+              if (character?.moods) {
+                let contentToAnalyze = message.content;
+                
+                // For typing messages, use the stored typing content for immediate mood detection
+                if (newlyGeneratedMessageId === message.id && messageContentMap.has(message.id || '')) {
+                  contentToAnalyze = messageContentMap.get(message.id || '') || message.content;
+                }
+                
+                if (contentToAnalyze) {
+                  // Check if message has stored mood
+                  if ((message as any).mood) {
+                    const storedMood = character.moods.find(m => m.name === (message as any).mood);
+                    if (storedMood) {
+                      avatarSrc = storedMood.avatar.replace('@assets/', '/attached_assets/');
+                      moodName = storedMood.name;
+                    }
                   } else {
-                    // No mood detected, use default character portrait
-                    avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = "default";
-                    (message as any).mood = "default";
+                    // Detect mood from content and store it (for new messages)
+                    const responseMood = detectMoodFromResponse(contentToAnalyze, character);
+                    if (responseMood) {
+                      avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
+                      moodName = responseMood.name;
+                      // Store mood in message for future consistency
+                      (message as any).mood = responseMood.name;
+                    } else {
+                      // No mood detected, use default character portrait
+                      avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
+                      moodName = "default";
+                      (message as any).mood = "default";
+                    }
                   }
                 }
               }

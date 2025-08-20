@@ -121,14 +121,59 @@ export default function ChatPage() {
     
     // For new chats or after Knight responds, detect mood based on Knight's latest response
     const lastKnightResponse = messages.filter(m => m.role === "assistant").slice(-1)[0];
-    if (lastKnightResponse && lastKnightResponse.content) {
-      const detectedMood = detectMoodFromResponse(lastKnightResponse.content, character);
-      setCurrentMood(detectedMood);
+    if (lastKnightResponse) {
+      let contentToAnalyze = lastKnightResponse.content;
+      
+      // For actively typing messages, use the stored typing content for immediate mood detection
+      if (newlyGeneratedMessageId === lastKnightResponse.id && sessionStorage.getItem(`typing-content-${lastKnightResponse.id}`)) {
+        contentToAnalyze = sessionStorage.getItem(`typing-content-${lastKnightResponse.id}`) || lastKnightResponse.content;
+      }
+      
+      if (contentToAnalyze) {
+        const detectedMood = detectMoodFromResponse(contentToAnalyze, character);
+        setCurrentMood(detectedMood);
+      } else {
+        setCurrentMood(null);
+      }
     } else {
       // Default to null for brand new chats (use character's default portrait)
       setCurrentMood(null);
     }
   }, [chatData?.chat?.messages, optimisticMessages, chatData?.chat?.characterId, selectedCharacterId, chatId, isInitialLoad, isTypingActive, newlyGeneratedMessageId]);
+  
+  // Force mood updates during typing by checking typing content changes
+  useEffect(() => {
+    if (newlyGeneratedMessageId) {
+      const typingContent = sessionStorage.getItem(`typing-content-${newlyGeneratedMessageId}`);
+      if (typingContent) {
+        const characterId = chatData?.chat?.characterId || selectedCharacterId;
+        const character = characters.find(c => c.id === characterId);
+        if (character?.moods) {
+          const detectedMood = detectMoodFromResponse(typingContent, character);
+          setCurrentMood(detectedMood);
+        }
+      }
+    }
+  }, [newlyGeneratedMessageId, chatData?.chat?.characterId, selectedCharacterId]);
+  
+  // Monitor typing content changes via polling during active typing
+  useEffect(() => {
+    if (!newlyGeneratedMessageId || !isTypingActive) return;
+    
+    const interval = setInterval(() => {
+      const typingContent = sessionStorage.getItem(`typing-content-${newlyGeneratedMessageId}`);
+      if (typingContent) {
+        const characterId = chatData?.chat?.characterId || selectedCharacterId;
+        const character = characters.find(c => c.id === characterId);
+        if (character?.moods) {
+          const detectedMood = detectMoodFromResponse(typingContent, character);
+          setCurrentMood(detectedMood);
+        }
+      }
+    }, 200); // Check every 200ms during typing
+    
+    return () => clearInterval(interval);
+  }, [newlyGeneratedMessageId, isTypingActive, chatData?.chat?.characterId, selectedCharacterId]);
 
   const handleCharacterSelect = (characterId: string) => {
     setSelectedCharacterId(characterId);
