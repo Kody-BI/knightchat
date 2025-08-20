@@ -111,9 +111,12 @@ export default function ChatPage() {
     
     // ONLY show sleeping mode when first entering an existing chat (isInitialLoad = true)
     // Do NOT show during AI thinking/response generation
+    console.log('Sleep check:', { isReturningToExistingChat, isInitialLoad, isTypingActive, newlyGeneratedMessageId, hasMessages: messages.length });
     if (isReturningToExistingChat && isInitialLoad && !isTypingActive && !newlyGeneratedMessageId) {
       const sleepingMood = character.moods.find(mood => mood.name === "sleeping");
+      console.log('Found sleeping mood:', sleepingMood);
       if (sleepingMood) {
+        console.log('Setting sleep mode for', character.name);
         setCurrentMood(sleepingMood);
         return;
       }

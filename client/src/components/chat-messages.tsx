@@ -162,6 +162,10 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               if (character?.moods && newlyGeneratedMessageId === message.id && currentMood) {
                 avatarSrc = currentMood.avatar.replace('@assets/', '/attached_assets/');
                 moodName = currentMood.name;
+              } else if (character?.moods && currentMood && currentMood.name === 'sleeping') {
+                // If main header is in sleep mode, reply portraits should also show sleep mode
+                avatarSrc = currentMood.avatar.replace('@assets/', '/attached_assets/');
+                moodName = currentMood.name;
               } else if (character?.moods) {
                 // For completed messages, use stored mood or detect from final content
                 if ((message as any).mood) {
