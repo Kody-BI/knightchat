@@ -298,9 +298,21 @@ export default function ChatPage() {
               characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
               show={!!selectedCharacterId || !!chatId}
               onOptimisticMessage={handleOptimisticMessage}
-              onNewMessageGenerated={(messageId) => {
+              onNewMessageGenerated={(messageId, detectedMood) => {
                 setNewlyGeneratedMessageId(messageId);
                 setIsTypingActive(true);
+                
+                // Update header mood immediately when typing starts
+                if (detectedMood) {
+                  const characterId = chatData?.chat?.characterId || selectedCharacterId;
+                  const character = characters.find(c => c.id === characterId);
+                  if (character?.moods) {
+                    const mood = character.moods.find(m => m.name === detectedMood);
+                    if (mood) {
+                      setCurrentMood(mood);
+                    }
+                  }
+                }
               }}
               onExportChat={handleExportChat}
               disabled={isTypingActive}

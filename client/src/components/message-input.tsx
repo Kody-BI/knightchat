@@ -15,7 +15,7 @@ interface MessageInputProps {
   characterId?: string;
   show: boolean;
   onOptimisticMessage?: (userMessage: any, loadingMessage: any) => void;
-  onNewMessageGenerated?: (messageId: string) => void;
+  onNewMessageGenerated?: (messageId: string, detectedMood?: string) => void;
   onExportChat?: () => void;
   disabled?: boolean;
   isConversationTerminated?: boolean;
@@ -136,8 +136,8 @@ export default function MessageInput({ chatId, characterId, show, onOptimisticMe
         detectedMood = mood ? mood.name : "default";
       }
 
-      // Trigger typing effect
-      onNewMessageGenerated?.(context.loadingMessageId);
+      // Trigger typing effect and pass detected mood for immediate header update
+      onNewMessageGenerated?.(context.loadingMessageId, detectedMood);
       
       // Save to localStorage with empty content and mood (typing will fill content)
       if (currentChatId) {
