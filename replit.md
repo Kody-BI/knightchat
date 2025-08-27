@@ -106,9 +106,13 @@ Brutal Knights is a character-based chat application that allows users to intera
 4. **Valkyrie** - The Vengeful Saint (Disciplined pacifist cursed with violent rage)
 5. **Harpy Girl** - The Winged Pleaser (People-pleasing healer desperate for approval)
 6. **Court Jester** - The Laughing Blade (Mad genius who sees truth in madness)
-7. **Big Shield Bro** - The Last Line (Gentle guardian driven by protective instinct)
-8. **Master of Escape** - The Wronged Shadow (Vengeful escape artist tormented by past)
-9. **Blind Guy** - The Drunken Seer (Blind brawler wise beneath the chaos)
+
+### Temporarily Removed Knights (Missing Images)
+- **Big Shield Bro** - The Last Line (Gentle guardian driven by protective instinct)
+- **Master of Escape** - The Wronged Shadow (Vengeful escape artist tormented by past)
+- **Blind Guy** - The Drunken Seer (Blind brawler wise beneath the chaos)
+
+*Note: These characters will be re-added once proper image assets are available*
 
 ### Knight Features
 - Each Knight has unique lore, personality, and visual assets

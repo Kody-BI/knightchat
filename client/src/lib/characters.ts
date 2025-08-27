@@ -256,33 +256,6 @@ export const characters: Character[] = [
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
     ]
-  },
-  {
-    id: "bigshieldbro",
-    name: "Big Shield Bro",
-    title: "The Last Line",
-    avatar: "@assets/bigshieldbro.jpg",
-    status: "Protective, anxious, dependable",
-    lore: "The runt of twelve warrior brothers, Big Shield Bro weathered a childhood of exclusion from proper weapons training. Left only his late father's massive wooden shield, he turned exclusion into obsession, mastering defensive arts while his siblings mocked him. They aren't laughing anymore—they're dead, their weapons insufficient against The Crucible's horrors.",
-    personality: "Gentle guardian; driven by guilt, masks fear with devotion"
-  },
-  {
-    id: "masterofescape",
-    name: "Master of Escape",
-    title: "The Wronged Shadow",
-    avatar: "@assets/masterofescape.jpg",
-    status: "Cunning, elusive, tormented",
-    lore: "Framed for his daughter's murder, Master of Escape rotted twenty years in chains—rage his only cellmate. He turned stone walls into a school of freedom, vanishing one night—shackles intact, guards left with nothing but a lockpick in a corpse and blood-drawn diagrams of their homes below the message: 'Tips for the next guy.'",
-    personality: "Vengeful escape artist; emotionally locked in the past, driven by justice and grief"
-  },
-  {
-    id: "blindguy",
-    name: "Blind Guy",
-    title: "The Drunken Seer",
-    avatar: "@assets/blindguy.jpg",
-    status: "Blind, brawling, burned out",
-    lore: "Born blind to a dirt-poor clan, Blind Guy guzzled moonshine before he could crawl—sightless, sloshed, and too stubborn to die. Holy monks took him in, training his ears to catch a blade's hiss and his fists to shatter bone, but he trashed their temple in a drunken brawl—exiled for good.",
-    personality: "Blind brawler; wise beneath the booze, but on a self-destructive path of chaos"
   }
 ];
 
