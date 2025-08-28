@@ -87,7 +87,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/tryhardknightguy.png", // Use default portrait until specific sleeping image is available
+        avatar: "@assets/tryhardknightguy-sleeping.png",
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -128,7 +128,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/siren.png", // Use default portrait until specific sleeping image is available
+        avatar: "@assets/siren-sleeping.png",
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -169,7 +169,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/valkyrie.png", // Use default portrait until specific sleeping image is available
+        avatar: "@assets/valkyrie-sleeping.png",
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -210,7 +210,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/harpygirl.png", // Use default portrait until specific sleeping image is available
+        avatar: "@assets/harpygirl-sleeping.png",
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }
@@ -251,7 +251,7 @@ export const characters: Character[] = [
       },
       { 
         name: "sleeping", 
-        avatar: "@assets/courtjester.png", // Use default portrait until specific sleeping image is available
+        avatar: "@assets/courtjester-sleeping.png",
         description: "Peaceful slumber",
         triggers: ["sleeping", "tired", "sleepy", "resting", "peaceful", "dormant"]
       }

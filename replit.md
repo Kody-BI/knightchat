@@ -100,12 +100,12 @@ Brutal Knights is a character-based chat application that allows users to intera
 ## Character System
 
 ### Available Knights
-1. **Beefy Boy** - The Primal Devourer (Simple-minded, loyal, gleefully violent) - Has sleeping mode
-2. **Tryhard Knight Guy** - The Privileged Blade (Noble perfectionist with self-doubt)
-3. **Siren** - The Cold Temptress (Icy manipulator with hidden emotional depth)
-4. **Valkyrie** - The Vengeful Saint (Disciplined pacifist cursed with violent rage)
-5. **Harpy Girl** - The Winged Pleaser (People-pleasing healer desperate for approval)
-6. **Court Jester** - The Laughing Blade (Mad genius who sees truth in madness)
+1. **Beefy Boy** - The Primal Devourer (Simple-minded, loyal, gleefully violent) - Complete with sleeping mode
+2. **Tryhard Knight Guy** - The Privileged Blade (Noble perfectionist with self-doubt) - Complete with sleeping mode
+3. **Siren** - The Cold Temptress (Icy manipulator with hidden emotional depth) - Complete with sleeping mode
+4. **Valkyrie** - The Vengeful Saint (Disciplined pacifist cursed with violent rage) - Complete with sleeping mode
+5. **Harpy Girl** - The Winged Pleaser (People-pleasing healer desperate for approval) - Complete with sleeping mode
+6. **Court Jester** - The Laughing Blade (Mad genius who sees truth in madness) - Complete with sleeping mode
 
 ### Temporarily Removed Knights (Missing Images)
 - **Big Shield Bro** - The Last Line (Gentle guardian driven by protective instinct)
