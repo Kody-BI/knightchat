@@ -158,31 +158,34 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               let avatarSrc = character?.avatar?.replace('@assets/', '/attached_assets/') || '/attached_assets/user-placeholder-avatar.png';
               let moodName = "default";
               
-              // For actively typing messages, use the same mood as the main header
-              if (character?.moods && newlyGeneratedMessageId === message.id && currentMood) {
-                avatarSrc = currentMood.avatar.replace('@assets/', '/attached_assets/');
-                moodName = currentMood.name;
-              } else if (character?.moods) {
-                // For completed messages, use stored mood or detect from final content
-                if ((message as any).mood) {
-                  const storedMood = character.moods.find(m => m.name === (message as any).mood);
-                  if (storedMood) {
-                    avatarSrc = storedMood.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = storedMood.name;
-                  }
-                } else if (message.content) {
-                  // Detect mood from final content and store it
-                  const responseMood = detectMoodFromResponse(message.content, character);
-                  if (responseMood) {
-                    avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = responseMood.name;
-                    // Store mood in message for future consistency
-                    (message as any).mood = responseMood.name;
-                  } else {
-                    // No mood detected, use default character portrait
-                    avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
-                    moodName = "default";
-                    (message as any).mood = "default";
+              // REPLY PORTRAITS: Always use stored mood or detect from content - NEVER use current header mood
+              if (character?.moods) {
+                // For actively typing messages ONLY, sync with main header
+                if (newlyGeneratedMessageId === message.id && currentMood && !currentMood.name.includes('sleeping')) {
+                  avatarSrc = currentMood.avatar.replace('@assets/', '/attached_assets/');
+                  moodName = currentMood.name;
+                } else {
+                  // For completed messages, use stored mood or detect from final content - NEVER sleeping
+                  if ((message as any).mood && (message as any).mood !== 'sleeping') {
+                    const storedMood = character.moods.find(m => m.name === (message as any).mood);
+                    if (storedMood) {
+                      avatarSrc = storedMood.avatar.replace('@assets/', '/attached_assets/');
+                      moodName = storedMood.name;
+                    }
+                  } else if (message.content) {
+                    // Detect mood from final content and store it (exclude sleeping)
+                    const responseMood = detectMoodFromResponse(message.content, character);
+                    if (responseMood && responseMood.name !== 'sleeping') {
+                      avatarSrc = responseMood.avatar.replace('@assets/', '/attached_assets/');
+                      moodName = responseMood.name;
+                      // Store mood in message for future consistency
+                      (message as any).mood = responseMood.name;
+                    } else {
+                      // No mood detected, use default character portrait
+                      avatarSrc = character.avatar.replace('@assets/', '/attached_assets/');
+                      moodName = "default";
+                      (message as any).mood = "default";
+                    }
                   }
                 }
               }
