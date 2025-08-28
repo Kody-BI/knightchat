@@ -92,6 +92,8 @@ export default function ChatPage() {
     // If user message count increased from initial load, wake up the Knight
     if (currentUserMessageCount > initialMessageCount && isInitialLoad) {
       setIsInitialLoad(false);
+      // When waking from sleep, go to default portrait first
+      setCurrentMood(null);
     }
   }, [chatData?.chat?.messages, initialMessageCount, isInitialLoad]);
 
@@ -115,6 +117,18 @@ export default function ChatPage() {
       const sleepingMood = character.moods.find(mood => mood.name === "sleeping");
       if (sleepingMood) {
         setCurrentMood(sleepingMood);
+        return;
+      }
+    }
+    
+    // If we just woke from sleep (isInitialLoad = false but no responses yet), stay in default
+    if (isReturningToExistingChat && !isInitialLoad && !isTypingActive && !newlyGeneratedMessageId) {
+      const userMessageCount = messages.filter(m => m.role === "user").length;
+      const assistantMessageCount = messages.filter(m => m.role === "assistant").length;
+      
+      // If user sent a message but Knight hasn't responded yet, stay in default
+      if (userMessageCount > assistantMessageCount) {
+        setCurrentMood(null);
         return;
       }
     }
