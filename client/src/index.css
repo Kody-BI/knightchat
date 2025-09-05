@@ -510,7 +510,7 @@
   font-size: 18px;
   font-weight: 600;
   color: var(--foreground);
-  margin-bottom: 4px;
+  margin-bottom: 2px;
   text-align: center;
   word-wrap: break-word;
   line-height: 1.2;
@@ -519,7 +519,7 @@
 .character-card-title {
   font-size: 14px;
   color: var(--muted-foreground);
-  margin-bottom: 10px;
+  margin-bottom: 16px;
   font-style: italic;
   text-align: center;
   word-wrap: break-word;
