@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
-import { useParams } from "wouter";
+import { useParams, useLocation } from "wouter";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowLeft } from "lucide-react";
 import CharacterSelection from "@/components/character-selection";
 import ChatSidebar from "@/components/chat-sidebar";
 import ChatMessages from "@/components/chat-messages";
@@ -16,6 +18,7 @@ import { detectMood, detectMoodFromResponse } from "@/lib/moodDetection";
 
 export default function ChatPage() {
   const { chatId } = useParams();
+  const [, setLocation] = useLocation();
   const isMobile = useIsMobile();
   const [selectedCharacterId, setSelectedCharacterId] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -344,45 +347,88 @@ export default function ChatPage() {
 
       {/* Main content */}
       <main className="main-content">
-        {!selectedCharacterId && !chatId ? (
-          <CharacterSelection onCharacterSelect={handleCharacterSelect} />
-        ) : (
-          <>
-            <ChatMessages
-              chatId={chatId}
-              characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
-              messages={chatData?.chat?.messages || optimisticMessages}
-              newlyGeneratedMessageId={newlyGeneratedMessageId || undefined}
-              onTypingComplete={() => setIsTypingActive(false)}
-              currentMood={currentMood}
-            />
-            <MessageInput
-              chatId={chatId}
-              characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
-              show={!!selectedCharacterId || !!chatId}
-              onOptimisticMessage={handleOptimisticMessage}
-              onNewMessageGenerated={(messageId, detectedMood) => {
-                setNewlyGeneratedMessageId(messageId);
-                setIsTypingActive(true);
-                
-                // Update header mood immediately when typing starts
-                if (detectedMood) {
-                  const characterId = chatData?.chat?.characterId || selectedCharacterId;
-                  const character = characters.find(c => c.id === characterId);
-                  if (character?.moods) {
-                    const mood = character.moods.find(m => m.name === detectedMood);
-                    if (mood) {
-                      setCurrentMood(mood);
+        <AnimatePresence mode="wait">
+          {!selectedCharacterId && !chatId ? (
+            <motion.div
+              key="character-selection"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -50 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="w-full h-full"
+            >
+              <CharacterSelection onCharacterSelect={handleCharacterSelect} />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="chat-interface"
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -50 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="w-full h-full flex flex-col relative"
+            >
+              {/* Back Button */}
+              <button
+                onClick={() => {
+                  setSelectedCharacterId(null);
+                  setLocation('/');
+                }}
+                className="absolute top-4 right-4 z-10 flex items-center gap-2 px-3 py-2 bg-var(--cyber-surface-elevated) border border-var(--cyber-border) rounded-lg text-var(--cyber-text-primary) hover:bg-var(--cyber-primary) hover:text-black transition-all duration-200 text-sm"
+                data-testid="button-back"
+                style={{
+                  background: 'var(--cyber-surface-elevated)',
+                  borderColor: 'var(--cyber-border)',
+                  color: 'var(--cyber-text-primary)'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'var(--cyber-primary)';
+                  e.currentTarget.style.color = 'black';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'var(--cyber-surface-elevated)';
+                  e.currentTarget.style.color = 'var(--cyber-text-primary)';
+                }}
+              >
+                <ArrowLeft size={16} />
+                Back
+              </button>
+              <ChatMessages
+                chatId={chatId}
+                characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
+                messages={chatData?.chat?.messages || optimisticMessages}
+                newlyGeneratedMessageId={newlyGeneratedMessageId || undefined}
+                onTypingComplete={() => setIsTypingActive(false)}
+                currentMood={currentMood}
+              />
+              <MessageInput
+                chatId={chatId}
+                characterId={chatData?.chat?.characterId || selectedCharacterId || undefined}
+                show={!!selectedCharacterId || !!chatId}
+                onOptimisticMessage={handleOptimisticMessage}
+                onNewMessageGenerated={(messageId, detectedMood) => {
+                  setNewlyGeneratedMessageId(messageId);
+                  setIsTypingActive(true);
+                  
+                  // Update header mood immediately when typing starts
+                  if (detectedMood) {
+                    const characterId = chatData?.chat?.characterId || selectedCharacterId;
+                    const character = characters.find(c => c.id === characterId);
+                    if (character?.moods) {
+                      const mood = character.moods.find(m => m.name === detectedMood);
+                      if (mood) {
+                        setCurrentMood(mood);
+                      }
                     }
                   }
-                }
-              }}
-              onExportChat={handleExportChat}
-              disabled={isTypingActive}
-              isConversationTerminated={chatData?.chat?.terminated}
-            />
-          </>
-        )}
+                }}
+                onExportChat={handleExportChat}
+                disabled={isTypingActive}
+                isConversationTerminated={chatData?.chat?.terminated}
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
     </div>
   );
