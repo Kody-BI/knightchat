@@ -351,22 +351,22 @@ export default function ChatPage() {
           {!selectedCharacterId && !chatId ? (
             <motion.div
               key="character-selection"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -50 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="w-full h-full"
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="w-full h-full absolute inset-0"
             >
               <CharacterSelection onCharacterSelect={handleCharacterSelect} />
             </motion.div>
           ) : (
             <motion.div
               key="chat-interface"
-              initial={{ opacity: 0, y: 50 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -50 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              className="w-full h-full flex flex-col relative"
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.25, ease: "easeInOut" }}
+              className="w-full h-full absolute inset-0 flex flex-col"
             >
               {/* Back Button */}
               <button
