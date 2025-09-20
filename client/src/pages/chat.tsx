@@ -351,10 +351,10 @@ export default function ChatPage() {
           {!selectedCharacterId && !chatId ? (
             <motion.div
               key="character-selection"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -50 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
               className="w-full h-full absolute inset-0"
             >
               <CharacterSelection onCharacterSelect={handleCharacterSelect} />
@@ -362,10 +362,10 @@ export default function ChatPage() {
           ) : (
             <motion.div
               key="chat-interface"
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
+              initial={{ opacity: 0, y: 50 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -50 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }}
               className="w-full h-full absolute inset-0 flex flex-col"
             >
               {/* Back Button */}
@@ -374,20 +374,23 @@ export default function ChatPage() {
                   setSelectedCharacterId(null);
                   setLocation('/');
                 }}
-                className="absolute top-4 right-4 z-10 flex items-center gap-2 px-3 py-2 bg-var(--cyber-surface-elevated) border border-var(--cyber-border) rounded-lg text-var(--cyber-text-primary) hover:bg-var(--cyber-primary) hover:text-black transition-all duration-200 text-sm"
+                className="absolute top-4 right-4 z-[10000] flex items-center gap-2 px-3 py-2 bg-var(--cyber-surface-elevated) border border-var(--cyber-border) rounded-lg text-var(--cyber-text-primary) hover:bg-var(--cyber-primary) hover:text-black transition-all duration-200 text-sm shadow-lg"
                 data-testid="button-back"
                 style={{
                   background: 'var(--cyber-surface-elevated)',
                   borderColor: 'var(--cyber-border)',
-                  color: 'var(--cyber-text-primary)'
+                  color: 'var(--cyber-text-primary)',
+                  boxShadow: '0 0 15px rgba(0, 255, 255, 0.3)'
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = 'var(--cyber-primary)';
                   e.currentTarget.style.color = 'black';
+                  e.currentTarget.style.boxShadow = '0 0 20px rgba(0, 255, 255, 0.6)';
                 }}
                 onMouseLeave={(e) => {
                   e.currentTarget.style.background = 'var(--cyber-surface-elevated)';
                   e.currentTarget.style.color = 'var(--cyber-text-primary)';
+                  e.currentTarget.style.boxShadow = '0 0 15px rgba(0, 255, 255, 0.3)';
                 }}
               >
                 <ArrowLeft size={16} />
