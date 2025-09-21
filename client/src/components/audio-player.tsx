@@ -1,1 +1,238 @@
-import { useState, useRef, useEffect } from "react";\nimport { Play, Pause, Volume2, VolumeX, RotateCcw } from "lucide-react";\nimport { cn } from "@/lib/utils";\n\ninterface AudioPlayerProps {\n  audioUrl: string;\n  characterName?: string;\n  className?: string;\n  autoPlay?: boolean;\n  compact?: boolean;\n}\n\nexport function AudioPlayer({ \n  audioUrl, \n  characterName = \"Knight\", \n  className,\n  autoPlay = false,\n  compact = false \n}: AudioPlayerProps) {\n  const audioRef = useRef<HTMLAudioElement>(null);\n  const [isPlaying, setIsPlaying] = useState(false);\n  const [isMuted, setIsMuted] = useState(false);\n  const [currentTime, setCurrentTime] = useState(0);\n  const [duration, setDuration] = useState(0);\n  const [isLoading, setIsLoading] = useState(true);\n  const [error, setError] = useState<string | null>(null);\n  \n  useEffect(() => {\n    const audio = audioRef.current;\n    if (!audio) return;\n    \n    const handleCanPlayThrough = () => {\n      setIsLoading(false);\n      setError(null);\n      if (autoPlay) {\n        handlePlay();\n      }\n    };\n    \n    const handleLoadedMetadata = () => {\n      setDuration(audio.duration || 0);\n    };\n    \n    const handleTimeUpdate = () => {\n      setCurrentTime(audio.currentTime || 0);\n    };\n    \n    const handleEnded = () => {\n      setIsPlaying(false);\n      setCurrentTime(0);\n    };\n    \n    const handleError = (e: Event) => {\n      const errorEvent = e as ErrorEvent;\n      setError(`Failed to load audio: ${errorEvent.message || 'Unknown error'}`);\n      setIsLoading(false);\n    };\n    \n    audio.addEventListener('canplaythrough', handleCanPlayThrough);\n    audio.addEventListener('loadedmetadata', handleLoadedMetadata);\n    audio.addEventListener('timeupdate', handleTimeUpdate);\n    audio.addEventListener('ended', handleEnded);\n    audio.addEventListener('error', handleError);\n    \n    // Start loading the audio\n    audio.load();\n    \n    return () => {\n      audio.removeEventListener('canplaythrough', handleCanPlayThrough);\n      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);\n      audio.removeEventListener('timeupdate', handleTimeUpdate);\n      audio.removeEventListener('ended', handleEnded);\n      audio.removeEventListener('error', handleError);\n    };\n  }, [audioUrl, autoPlay]);\n  \n  const handlePlay = async () => {\n    const audio = audioRef.current;\n    if (!audio || isLoading || error) return;\n    \n    try {\n      if (isPlaying) {\n        audio.pause();\n        setIsPlaying(false);\n      } else {\n        await audio.play();\n        setIsPlaying(true);\n      }\n    } catch (err) {\n      console.error('Audio playback error:', err);\n      setError('Failed to play audio');\n    }\n  };\n  \n  const handleMute = () => {\n    const audio = audioRef.current;\n    if (!audio) return;\n    \n    audio.muted = !isMuted;\n    setIsMuted(!isMuted);\n  };\n  \n  const handleRestart = () => {\n    const audio = audioRef.current;\n    if (!audio) return;\n    \n    audio.currentTime = 0;\n    setCurrentTime(0);\n    if (!isPlaying) {\n      handlePlay();\n    }\n  };\n  \n  const handleSeek = (e: React.MouseEvent<HTMLDivElement>) => {\n    const audio = audioRef.current;\n    if (!audio || !duration) return;\n    \n    const rect = e.currentTarget.getBoundingClientRect();\n    const clickX = e.clientX - rect.left;\n    const newTime = (clickX / rect.width) * duration;\n    \n    audio.currentTime = Math.max(0, Math.min(newTime, duration));\n  };\n  \n  const formatTime = (time: number): string => {\n    const minutes = Math.floor(time / 60);\n    const seconds = Math.floor(time % 60);\n    return `${minutes}:${seconds.toString().padStart(2, '0')}`;\n  };\n  \n  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;\n  \n  if (error) {\n    return (\n      <div className={cn(\"flex items-center gap-2 p-2 text-xs text-red-400\", className)}>\n        <VolumeX size={14} />\n        <span>Audio unavailable</span>\n      </div>\n    );\n  }\n  \n  if (compact) {\n    return (\n      <div className={cn(\"flex items-center gap-2\", className)}>\n        <audio ref={audioRef} preload=\"metadata\">\n          <source src={audioUrl} type=\"audio/mpeg\" />\n        </audio>\n        \n        <button\n          onClick={handlePlay}\n          disabled={isLoading}\n          className=\"flex items-center justify-center w-8 h-8 rounded-full bg-cyber-surface-elevated border border-cyber-border hover:bg-cyber-primary hover:text-black transition-all duration-200\"\n          data-testid=\"button-play-audio\"\n          title={`${isPlaying ? 'Pause' : 'Play'} ${characterName}'s voice`}\n        >\n          {isLoading ? (\n            <div className=\"w-3 h-3 border border-cyber-primary border-t-transparent rounded-full animate-spin\" />\n          ) : isPlaying ? (\n            <Pause size={14} />\n          ) : (\n            <Play size={14} className=\"ml-0.5\" />\n          )}\n        </button>\n        \n        {!isLoading && duration > 0 && (\n          <span className=\"text-xs text-cyber-text-secondary min-w-0\">\n            {formatTime(currentTime)} / {formatTime(duration)}\n          </span>\n        )}\n      </div>\n    );\n  }\n  \n  return (\n    <div className={cn(\n      \"bg-cyber-surface-elevated border border-cyber-border rounded-lg p-3 mt-2\",\n      \"shadow-sm hover:shadow-md transition-all duration-200\",\n      className\n    )}>\n      <audio ref={audioRef} preload=\"metadata\">\n        <source src={audioUrl} type=\"audio/mpeg\" />\n      </audio>\n      \n      {/* Header */}\n      <div className=\"flex items-center justify-between mb-2\">\n        <div className=\"flex items-center gap-2\">\n          <Volume2 size={14} className=\"text-cyber-primary\" />\n          <span className=\"text-sm font-medium text-cyber-text-primary\">\n            {characterName}'s Voice\n          </span>\n        </div>\n        \n        {!isLoading && (\n          <span className=\"text-xs text-cyber-text-secondary\">\n            {formatTime(duration)}\n          </span>\n        )}\n      </div>\n      \n      {/* Progress Bar */}\n      <div \n        className=\"h-2 bg-cyber-surface rounded-full mb-3 cursor-pointer overflow-hidden\"\n        onClick={handleSeek}\n      >\n        <div \n          className=\"h-full bg-gradient-to-r from-cyber-primary to-cyber-secondary transition-all duration-100\"\n          style={{ width: `${progress}%` }}\n        />\n      </div>\n      \n      {/* Controls */}\n      <div className=\"flex items-center justify-between\">\n        <div className=\"flex items-center gap-2\">\n          <button\n            onClick={handlePlay}\n            disabled={isLoading}\n            className=\"flex items-center justify-center w-8 h-8 rounded-full bg-cyber-primary text-black hover:bg-cyber-secondary transition-all duration-200 disabled:opacity-50\"\n            data-testid=\"button-play-audio-full\"\n          >\n            {isLoading ? (\n              <div className=\"w-3 h-3 border-2 border-black border-t-transparent rounded-full animate-spin\" />\n            ) : isPlaying ? (\n              <Pause size={14} />\n            ) : (\n              <Play size={14} className=\"ml-0.5\" />\n            )}\n          </button>\n          \n          <button\n            onClick={handleRestart}\n            disabled={isLoading}\n            className=\"flex items-center justify-center w-8 h-8 rounded-full bg-cyber-surface hover:bg-cyber-surface-elevated transition-all duration-200 disabled:opacity-50\"\n            data-testid=\"button-restart-audio\"\n            title=\"Restart\"\n          >\n            <RotateCcw size={14} />\n          </button>\n          \n          <button\n            onClick={handleMute}\n            disabled={isLoading}\n            className=\"flex items-center justify-center w-8 h-8 rounded-full bg-cyber-surface hover:bg-cyber-surface-elevated transition-all duration-200 disabled:opacity-50\"\n            data-testid=\"button-mute-audio\"\n            title={isMuted ? 'Unmute' : 'Mute'}\n          >\n            {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}\n          </button>\n        </div>\n        \n        <div className=\"text-xs text-cyber-text-secondary\">\n          {formatTime(currentTime)} / {formatTime(duration)}\n        </div>\n      </div>\n    </div>\n  );\n}
+import { useState, useRef, useEffect } from "react";
+import { Play, Pause, Volume2, VolumeX, RotateCcw } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface AudioPlayerProps {
+  audioUrl: string;
+  characterName?: string;
+  className?: string;
+  autoPlay?: boolean;
+  compact?: boolean;
+}
+
+export function AudioPlayer({ 
+  audioUrl, 
+  characterName = "Knight", 
+  className,
+  autoPlay = false,
+  compact = false 
+}: AudioPlayerProps) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    
+    const handleCanPlayThrough = () => {
+      setIsLoading(false);
+      setError(null);
+      if (autoPlay) {
+        handlePlay();
+      }
+    };
+    
+    const handleLoadedMetadata = () => {
+      setDuration(audio.duration || 0);
+    };
+    
+    const handleTimeUpdate = () => {
+      setCurrentTime(audio.currentTime || 0);
+    };
+    
+    const handleEnded = () => {
+      setIsPlaying(false);
+      setCurrentTime(0);
+    };
+    
+    const handleError = () => {
+      setError('Failed to load audio');
+      setIsLoading(false);
+    };
+    
+    audio.addEventListener('canplaythrough', handleCanPlayThrough);
+    audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+    audio.addEventListener('timeupdate', handleTimeUpdate);
+    audio.addEventListener('ended', handleEnded);
+    audio.addEventListener('error', handleError);
+    
+    // Start loading the audio
+    audio.load();
+    
+    return () => {
+      audio.removeEventListener('canplaythrough', handleCanPlayThrough);
+      audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.removeEventListener('timeupdate', handleTimeUpdate);
+      audio.removeEventListener('ended', handleEnded);
+      audio.removeEventListener('error', handleError);
+    };
+  }, [audioUrl, autoPlay]);
+  
+  const handlePlay = async () => {
+    const audio = audioRef.current;
+    if (!audio || isLoading || error) return;
+    
+    try {
+      if (isPlaying) {
+        audio.pause();
+        setIsPlaying(false);
+      } else {
+        await audio.play();
+        setIsPlaying(true);
+      }
+    } catch (err) {
+      console.error('Audio playback error:', err);
+      setError('Failed to play audio');
+    }
+  };
+  
+  const handleMute = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    
+    audio.muted = !isMuted;
+    setIsMuted(!isMuted);
+  };
+  
+  const handleRestart = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    
+    audio.currentTime = 0;
+    setCurrentTime(0);
+    if (!isPlaying) {
+      handlePlay();
+    }
+  };
+  
+  const formatTime = (time: number): string => {
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60);
+    return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+  };
+  
+  const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
+  
+  if (error) {
+    return (
+      <div className={cn("flex items-center gap-2 p-2 text-xs text-red-400", className)}>
+        <VolumeX size={14} />
+        <span>Audio unavailable</span>
+      </div>
+    );
+  }
+  
+  if (compact) {
+    return (
+      <div className={cn("flex items-center gap-2", className)}>
+        <audio ref={audioRef} preload="metadata">
+          <source src={audioUrl} type="audio/mpeg" />
+        </audio>
+        
+        <button
+          onClick={handlePlay}
+          disabled={isLoading}
+          className="flex items-center justify-center w-8 h-8 rounded-full bg-cyber-surface-elevated border border-cyber-border hover:bg-cyber-primary hover:text-black transition-all duration-200"
+          data-testid="button-play-audio"
+          title={`${isPlaying ? 'Pause' : 'Play'} ${characterName}'s voice`}
+        >
+          {isLoading ? (
+            <div className="w-3 h-3 border border-cyber-primary border-t-transparent rounded-full animate-spin" />
+          ) : isPlaying ? (
+            <Pause size={14} />
+          ) : (
+            <Play size={14} className="ml-0.5" />
+          )}
+        </button>
+        
+        {!isLoading && duration > 0 && (
+          <span className="text-xs text-cyber-text-secondary min-w-0">
+            {formatTime(currentTime)} / {formatTime(duration)}
+          </span>
+        )}
+      </div>
+    );
+  }
+  
+  return (
+    <div className={cn(
+      "bg-cyber-surface-elevated border border-cyber-border rounded-lg p-3 mt-2",
+      "shadow-sm hover:shadow-md transition-all duration-200",
+      className
+    )}>
+      <audio ref={audioRef} preload="metadata">
+        <source src={audioUrl} type="audio/mpeg" />
+      </audio>
+      
+      <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center gap-2">
+          <Volume2 size={14} className="text-cyber-primary" />
+          <span className="text-sm font-medium text-cyber-text-primary">
+            {characterName}'s Voice
+          </span>
+        </div>
+        
+        {!isLoading && (
+          <span className="text-xs text-cyber-text-secondary">
+            {formatTime(duration)}
+          </span>
+        )}
+      </div>
+      
+      <div className="h-2 bg-cyber-surface rounded-full mb-3 cursor-pointer overflow-hidden">
+        <div 
+          className="h-full bg-gradient-to-r from-cyber-primary to-cyber-secondary transition-all duration-100"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+      
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handlePlay}
+            disabled={isLoading}
+            className="flex items-center justify-center w-8 h-8 rounded-full bg-cyber-primary text-black hover:bg-cyber-secondary transition-all duration-200 disabled:opacity-50"
+            data-testid="button-play-audio-full"
+          >
+            {isLoading ? (
+              <div className="w-3 h-3 border-2 border-black border-t-transparent rounded-full animate-spin" />
+            ) : isPlaying ? (
+              <Pause size={14} />
+            ) : (
+              <Play size={14} className="ml-0.5" />
+            )}
+          </button>
+          
+          <button
+            onClick={handleRestart}
+            disabled={isLoading}
+            className="flex items-center justify-center w-8 h-8 rounded-full bg-cyber-surface hover:bg-cyber-surface-elevated transition-all duration-200 disabled:opacity-50"
+            data-testid="button-restart-audio"
+            title="Restart"
+          >
+            <RotateCcw size={14} />
+          </button>
+          
+          <button
+            onClick={handleMute}
+            disabled={isLoading}
+            className="flex items-center justify-center w-8 h-8 rounded-full bg-cyber-surface hover:bg-cyber-surface-elevated transition-all duration-200 disabled:opacity-50"
+            data-testid="button-mute-audio"
+            title={isMuted ? 'Unmute' : 'Mute'}
+          >
+            {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
+          </button>
+        </div>
+        
+        <div className="text-xs text-cyber-text-secondary">
+          {formatTime(currentTime)} / {formatTime(duration)}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -3,8 +3,10 @@ import { characters } from "@/lib/characters";
 import type { Message } from "@shared/schema";
 import TypingText from "./typing-text";
 import LoadingDots from "./loading-dots";
+import { AudioPlayer } from "./audio-player";
 import { queryClient } from "@/lib/queryClient";
 import { detectMood, getDefaultMood, detectMoodFromResponse } from "@/lib/moodDetection";
+import { synthesizeVoice, isVoiceSupported } from "@/lib/voice-api";
 
 
 interface ChatMessagesProps {
@@ -16,10 +18,19 @@ interface ChatMessagesProps {
   currentMood?: any; // Pass mood from parent to sync with header
 }
 
+interface MessageAudioState {
+  [messageId: string]: {
+    audioUrl?: string;
+    isGenerating?: boolean;
+    error?: string;
+  };
+}
+
 export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId, onTypingComplete, currentMood }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
   const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
+  const [messageAudioState, setMessageAudioState] = useState<MessageAudioState>({});
 
 
   const scrollToBottom = () => {
@@ -52,6 +63,63 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
       });
     };
   }, []);
+  
+  // Generate voice for completed Knight messages
+  const generateVoiceForMessage = async (message: Message) => {
+    if (!characterId || !isVoiceSupported(characterId) || message.role !== 'assistant') {
+      return;
+    }
+    
+    // Don't generate voice for messages that are still typing
+    if (message.id === newlyGeneratedMessageId || typingCompletedIds.has(message.id)) {
+      return;
+    }
+    
+    // Don't generate if already generated or in progress
+    const audioState = messageAudioState[message.id];
+    if (audioState?.audioUrl || audioState?.isGenerating) {
+      return;
+    }
+    
+    // Set generating state
+    setMessageAudioState(prev => ({
+      ...prev,
+      [message.id]: { isGenerating: true }
+    }));
+    
+    try {
+      const result = await synthesizeVoice(characterId, message.content);
+      
+      if (result.success && result.audioUrl) {
+        setMessageAudioState(prev => ({
+          ...prev,
+          [message.id]: { audioUrl: result.audioUrl }
+        }));
+      } else {
+        setMessageAudioState(prev => ({
+          ...prev,
+          [message.id]: { error: result.error || 'Voice generation failed' }
+        }));
+      }
+    } catch (error) {
+      console.error('Voice generation error:', error);
+      setMessageAudioState(prev => ({
+        ...prev,
+        [message.id]: { error: 'Voice generation failed' }
+      }));
+    }
+  };
+  
+  // Auto-generate voice for new assistant messages
+  useEffect(() => {
+    messages.forEach(message => {
+      if (message.role === 'assistant' && 
+          message.id !== newlyGeneratedMessageId && 
+          !typingCompletedIds.has(message.id)) {
+        generateVoiceForMessage(message);
+      }
+    });
+  }, [messages, newlyGeneratedMessageId, typingCompletedIds, characterId, messageAudioState]);
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
@@ -247,6 +315,51 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                 message.content
               )}
             </div>
+            
+            {/* Audio Player for Assistant Messages */}
+            {message.role === "assistant" && characterId && isVoiceSupported(characterId) && (
+              (() => {
+                const audioState = messageAudioState[message.id || ''];
+                
+                // Don't show audio player for typing messages
+                if (message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '')) {
+                  return null;
+                }
+                
+                // Show loading state while generating voice
+                if (audioState?.isGenerating) {
+                  return (
+                    <div className="flex items-center gap-2 mt-2 p-2 text-xs text-cyber-text-secondary">
+                      <div className="w-3 h-3 border border-cyber-primary border-t-transparent rounded-full animate-spin" />
+                      <span>Generating voice...</span>
+                    </div>
+                  );
+                }
+                
+                // Show audio player if audio is available
+                if (audioState?.audioUrl) {
+                  return (
+                    <AudioPlayer
+                      audioUrl={audioState.audioUrl}
+                      characterName={character?.name}
+                      compact={true}
+                      className="mt-2"
+                    />
+                  );
+                }
+                
+                // Show error state if voice generation failed
+                if (audioState?.error) {
+                  return (
+                    <div className="flex items-center gap-2 mt-2 p-2 text-xs text-red-400">
+                      <span>Voice unavailable</span>
+                    </div>
+                  );
+                }
+                
+                return null;
+              })()
+            )}
           </div>
         </div>
       ))}
