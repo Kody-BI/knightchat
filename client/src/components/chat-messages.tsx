@@ -6,7 +6,7 @@ import LoadingDots from "./loading-dots";
 import { AudioPlayer } from "./audio-player";
 import { queryClient } from "@/lib/queryClient";
 import { detectMood, getDefaultMood, detectMoodFromResponse } from "@/lib/moodDetection";
-import { synthesizeVoice, isVoiceSupported } from "@/lib/voice-api";
+import { getKnightSound, isSoundSupported } from "@/lib/voice-api";
 
 
 interface ChatMessagesProps {
@@ -64,13 +64,13 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     };
   }, []);
   
-  // Generate voice for completed Knight messages
-  const generateVoiceForMessage = async (message: Message) => {
-    if (!characterId || !isVoiceSupported(characterId) || message.role !== 'assistant') {
+  // Generate sound for completed Knight messages
+  const generateSoundForMessage = async (message: Message) => {
+    if (!characterId || !isSoundSupported(characterId) || message.role !== 'assistant') {
       return;
     }
     
-    // Don't generate voice for messages that are still typing
+    // Don't generate sound for messages that are still typing
     if (message.id === newlyGeneratedMessageId || typingCompletedIds.has(message.id)) {
       return;
     }
@@ -88,7 +88,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     }));
     
     try {
-      const result = await synthesizeVoice(characterId, message.content);
+      const result = await getKnightSound(characterId, message.content);
       
       if (result.success && result.audioUrl) {
         setMessageAudioState(prev => ({
@@ -98,28 +98,28 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
       } else {
         setMessageAudioState(prev => ({
           ...prev,
-          [message.id]: { error: result.error || 'Voice generation failed' }
+          [message.id]: { error: result.error || 'Sound generation failed' }
         }));
       }
     } catch (error) {
-      console.error('Voice generation error:', error);
+      console.error('Sound generation error:', error);
       setMessageAudioState(prev => ({
         ...prev,
-        [message.id]: { error: 'Voice generation failed' }
+        [message.id]: { error: 'Sound generation failed' }
       }));
     }
   };
   
-  // Auto-generate voice for new assistant messages
+  // Auto-generate sound for new assistant messages
   useEffect(() => {
     messages.forEach(message => {
       if (message.role === 'assistant' && 
           message.id !== newlyGeneratedMessageId && 
           !typingCompletedIds.has(message.id)) {
-        generateVoiceForMessage(message);
+        generateSoundForMessage(message);
       }
     });
-  }, [messages, newlyGeneratedMessageId, typingCompletedIds, characterId, messageAudioState]);
+  }, [messages, newlyGeneratedMessageId, typingCompletedIds, characterId]);
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
@@ -316,8 +316,8 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               )}
             </div>
             
-            {/* Audio Player for Assistant Messages */}
-            {message.role === "assistant" && characterId && isVoiceSupported(characterId) && (
+            {/* Sound Player for Assistant Messages */}
+            {message.role === "assistant" && characterId && isSoundSupported(characterId) && (
               (() => {
                 const audioState = messageAudioState[message.id || ''];
                 
@@ -326,12 +326,12 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                   return null;
                 }
                 
-                // Show loading state while generating voice
+                // Show loading state while generating sound
                 if (audioState?.isGenerating) {
                   return (
                     <div className="flex items-center gap-2 mt-2 p-2 text-xs text-cyber-text-secondary">
                       <div className="w-3 h-3 border border-cyber-primary border-t-transparent rounded-full animate-spin" />
-                      <span>Generating voice...</span>
+                      <span>Getting Knight sound...</span>
                     </div>
                   );
                 }
@@ -348,11 +348,11 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
                   );
                 }
                 
-                // Show error state if voice generation failed
+                // Show error state if sound generation failed
                 if (audioState?.error) {
                   return (
-                    <div className="flex items-center gap-2 mt-2 p-2 text-xs text-red-400">
-                      <span>Voice unavailable</span>
+                    <div className="flex items-center gap-2 mt-2 p-2 text-xs text-cyber-text-secondary">
+                      <span>{audioState.error}</span>
                     </div>
                   );
                 }

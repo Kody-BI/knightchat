@@ -5,7 +5,7 @@ import { chatRequestSchema, insertChatSchema, insertMessageSchema } from "@share
 import { generateCharacterResponse } from "./services/claude";
 import { getCharacterById } from "../client/src/lib/characters";
 import { ContentFilter } from "./services/content-filter";
-import { synthesizeVoice, isVoiceSupported, getVoiceProfiles, type KnightCharacterId } from "./voice-service";
+import { getKnightSound, isSoundSupported, getSoundProfiles, type KnightCharacterId } from "./sound-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all chats
@@ -81,49 +81,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
   
   // Generate voice for character message
-  app.post("/api/voice/synthesize", async (req, res) => {
+  app.post("/api/knight-sound", async (req, res) => {
     try {
-      const { text, characterId } = req.body;
+      const { characterId, messageContent, mood } = req.body;
       
-      if (!text || typeof text !== 'string') {
-        return res.status(400).json({ error: "Text is required" });
-      }
-      
-      if (!characterId || !isVoiceSupported(characterId)) {
+      if (!characterId || !isSoundSupported(characterId)) {
         return res.status(400).json({ error: "Invalid or unsupported character ID" });
       }
       
-      const result = await synthesizeVoice({
+      const result = await getKnightSound({
         characterId: characterId as KnightCharacterId,
-        text,
-        useCache: true
+        messageContent,
+        mood
       });
       
-      if (!result.success) {
-        return res.status(500).json({ error: result.error || "Voice synthesis failed" });
-      }
-      
-      res.json({
-        success: true,
-        audioUrl: result.audioUrl,
-        cached: result.cached || false,
-        duration: result.duration
-      });
+      res.json(result);
       
     } catch (error) {
-      console.error("Voice synthesis error:", error);
-      res.status(500).json({ error: "Failed to generate voice" });
+      console.error("Knight sound error:", error);
+      res.status(500).json({ error: "Failed to get knight sound" });
     }
   });
   
   // Get available voice profiles
-  app.get("/api/voice/profiles", async (req, res) => {
+  app.get("/api/knight-sound/profiles", async (req, res) => {
     try {
-      const profiles = getVoiceProfiles();
+      const profiles = getSoundProfiles();
       res.json(profiles);
     } catch (error) {
-      console.error("Voice profiles error:", error);
-      res.status(500).json({ error: "Failed to get voice profiles" });
+      console.error("Sound profiles error:", error);
+      res.status(500).json({ error: "Failed to get sound profiles" });
     }
   });
 

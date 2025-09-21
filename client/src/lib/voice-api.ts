@@ -1,30 +1,31 @@
 import { apiRequest } from "./queryClient";
 
-export interface VoiceSynthesisResponse {
+export interface KnightSoundResponse {
   success: boolean;
   audioUrl?: string;
-  cached?: boolean;
-  duration?: number;
+  soundName?: string;
   error?: string;
 }
 
-export interface VoiceProfile {
+export interface SoundProfile {
   id: string;
   name: string;
   description: string;
+  sounds: string[];
 }
 
-// Synthesize voice for character message
-export async function synthesizeVoice(characterId: string, text: string): Promise<VoiceSynthesisResponse> {
+// Get Knight sound for character message
+export async function getKnightSound(characterId: string, messageContent?: string, mood?: string): Promise<KnightSoundResponse> {
   try {
-    const response = await fetch('/api/voice/synthesize', {
+    const response = await fetch('/api/knight-sound', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         characterId,
-        text
+        messageContent,
+        mood
       })
     });
 
@@ -35,18 +36,18 @@ export async function synthesizeVoice(characterId: string, text: string): Promis
 
     return await response.json();
   } catch (error) {
-    console.error('Voice synthesis error:', error);
+    console.error('Knight sound error:', error);
     return {
       success: false,
-      error: error instanceof Error ? error.message : 'Voice synthesis failed'
+      error: error instanceof Error ? error.message : 'Knight sound failed'
     };
   }
 }
 
-// Get available voice profiles
-export async function getVoiceProfiles(): Promise<VoiceProfile[]> {
+// Get available sound profiles
+export async function getSoundProfiles(): Promise<SoundProfile[]> {
   try {
-    const response = await fetch('/api/voice/profiles', {
+    const response = await fetch('/api/knight-sound/profiles', {
       method: 'GET'
     });
 
@@ -56,13 +57,13 @@ export async function getVoiceProfiles(): Promise<VoiceProfile[]> {
 
     return await response.json();
   } catch (error) {
-    console.error('Voice profiles error:', error);
+    console.error('Sound profiles error:', error);
     return [];
   }
 }
 
-// Check if character has voice support
-export function isVoiceSupported(characterId: string): boolean {
+// Check if character has sound support
+export function isSoundSupported(characterId: string): boolean {
   const supportedCharacters = [
     'beefyboy',
     'tryhardknightguy', 
