@@ -8,6 +8,8 @@ app.use(express.urlencoded({ extended: false }));
 
 // Serve static files from attached_assets directory
 app.use('/attached_assets', express.static('attached_assets'));
+// Serve audio files from the public/audio directory
+app.use('/audio', express.static('public/audio'));
 
 app.use((req, res, next) => {
   const start = Date.now();

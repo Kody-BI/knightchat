@@ -5,6 +5,7 @@ import { chatRequestSchema, insertChatSchema, insertMessageSchema } from "@share
 import { generateCharacterResponse } from "./services/claude";
 import { getCharacterById } from "../client/src/lib/characters";
 import { ContentFilter } from "./services/content-filter";
+import { synthesizeVoice, isVoiceSupported, getVoiceProfiles, type KnightCharacterId } from "./voice-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all chats
@@ -76,6 +77,53 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error) {
       res.status(500).json({ error: "Failed to delete chat" });
+    }
+  });
+  
+  // Generate voice for character message
+  app.post("/api/voice/synthesize", async (req, res) => {
+    try {
+      const { text, characterId } = req.body;
+      
+      if (!text || typeof text !== 'string') {
+        return res.status(400).json({ error: "Text is required" });
+      }
+      
+      if (!characterId || !isVoiceSupported(characterId)) {
+        return res.status(400).json({ error: "Invalid or unsupported character ID" });
+      }
+      
+      const result = await synthesizeVoice({
+        characterId: characterId as KnightCharacterId,
+        text,
+        useCache: true
+      });
+      
+      if (!result.success) {
+        return res.status(500).json({ error: result.error || "Voice synthesis failed" });
+      }
+      
+      res.json({
+        success: true,
+        audioUrl: result.audioUrl,
+        cached: result.cached || false,
+        duration: result.duration
+      });
+      
+    } catch (error) {
+      console.error("Voice synthesis error:", error);
+      res.status(500).json({ error: "Failed to generate voice" });
+    }
+  });
+  
+  // Get available voice profiles
+  app.get("/api/voice/profiles", async (req, res) => {
+    try {
+      const profiles = getVoiceProfiles();
+      res.json(profiles);
+    } catch (error) {
+      console.error("Voice profiles error:", error);
+      res.status(500).json({ error: "Failed to get voice profiles" });
     }
   });
 
