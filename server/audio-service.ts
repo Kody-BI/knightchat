@@ -31,6 +31,13 @@ export const CHARACTER_AUDIO_MAPPING = {
     'KnightGuy_GreatnessItself_1758684973575.wav',
     'KnightGuy_NobleBlood_1758684973576.wav',
     'KnightGuy_TrueNobility_1758684973576.wav'
+  ],
+  siren: [
+    'Siren_CloserSweetThing_1758684961799.wav',
+    'Siren_ResistCharms_1758684961800.wav',
+    'Siren_SoulDrawn_1758684961800.wav',
+    'Siren_WantFromMe_1758684961800.wav',
+    'Siren_BegNow_1758684961801.wav'
   ]
 } as const;
 

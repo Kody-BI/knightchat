@@ -57,7 +57,8 @@ export function hasAudioSupport(characterId: string): boolean {
     'beefyboy',
     'harpygirl', 
     'courtjester',
-    'tryhardknightguy'
+    'tryhardknightguy',
+    'siren'
   ];
   
   return supportedCharacters.includes(characterId);
