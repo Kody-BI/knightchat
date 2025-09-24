@@ -3,10 +3,10 @@ import { characters } from "@/lib/characters";
 import type { Message } from "@shared/schema";
 import TypingText from "./typing-text";
 import LoadingDots from "./loading-dots";
-import { AudioPlayer } from "./audio-player";
+// AudioPlayer removed - using greeting system instead
 import { queryClient } from "@/lib/queryClient";
 import { detectMood, getDefaultMood, detectMoodFromResponse } from "@/lib/moodDetection";
-import { getKnightSound, isSoundSupported } from "@/lib/voice-api";
+// Audio is handled by greeting system, not per-message sounds
 
 
 interface ChatMessagesProps {
@@ -18,19 +18,13 @@ interface ChatMessagesProps {
   currentMood?: any; // Pass mood from parent to sync with header
 }
 
-interface MessageAudioState {
-  [messageId: string]: {
-    audioUrl?: string;
-    isGenerating?: boolean;
-    error?: string;
-  };
-}
+// Audio state interface removed - using greeting system instead
 
 export default function ChatMessages({ characterId, messages, newlyGeneratedMessageId, onTypingComplete, currentMood }: ChatMessagesProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const [typingCompletedIds, setTypingCompletedIds] = useState<Set<string>>(new Set());
   const [messageContentMap, setMessageContentMap] = useState<Map<string, string>>(new Map());
-  const [messageAudioState, setMessageAudioState] = useState<MessageAudioState>({});
+  // Audio state removed - using greeting system instead
 
 
   const scrollToBottom = () => {
@@ -64,62 +58,9 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
     };
   }, []);
   
-  // Generate sound for completed Knight messages
-  const generateSoundForMessage = async (message: Message) => {
-    if (!characterId || !isSoundSupported(characterId) || message.role !== 'assistant') {
-      return;
-    }
-    
-    // Don't generate sound for messages that are still typing
-    if (message.id === newlyGeneratedMessageId || typingCompletedIds.has(message.id)) {
-      return;
-    }
-    
-    // Don't generate if already generated or in progress
-    const audioState = messageAudioState[message.id];
-    if (audioState?.audioUrl || audioState?.isGenerating) {
-      return;
-    }
-    
-    // Set generating state
-    setMessageAudioState(prev => ({
-      ...prev,
-      [message.id]: { isGenerating: true }
-    }));
-    
-    try {
-      const result = await getKnightSound(characterId, message.content);
-      
-      if (result.success && result.audioUrl) {
-        setMessageAudioState(prev => ({
-          ...prev,
-          [message.id]: { audioUrl: result.audioUrl }
-        }));
-      } else {
-        setMessageAudioState(prev => ({
-          ...prev,
-          [message.id]: { error: result.error || 'Sound generation failed' }
-        }));
-      }
-    } catch (error) {
-      console.error('Sound generation error:', error);
-      setMessageAudioState(prev => ({
-        ...prev,
-        [message.id]: { error: 'Sound generation failed' }
-      }));
-    }
-  };
+  // Sound generation removed - using greeting audio system instead
   
-  // Auto-generate sound for new assistant messages
-  useEffect(() => {
-    messages.forEach(message => {
-      if (message.role === 'assistant' && 
-          message.id !== newlyGeneratedMessageId && 
-          !typingCompletedIds.has(message.id)) {
-        generateSoundForMessage(message);
-      }
-    });
-  }, [messages, newlyGeneratedMessageId, typingCompletedIds, characterId]);
+  // Auto sound generation removed - using greeting audio system instead
 
   const character = characterId ? characters.find(c => c.id === characterId) : null;
 
@@ -316,50 +257,7 @@ export default function ChatMessages({ characterId, messages, newlyGeneratedMess
               )}
             </div>
             
-            {/* Sound Player for Assistant Messages */}
-            {message.role === "assistant" && characterId && isSoundSupported(characterId) && (
-              (() => {
-                const audioState = messageAudioState[message.id || ''];
-                
-                // Don't show audio player for typing messages
-                if (message.id === newlyGeneratedMessageId && !typingCompletedIds.has(message.id || '')) {
-                  return null;
-                }
-                
-                // Show loading state while generating sound
-                if (audioState?.isGenerating) {
-                  return (
-                    <div className="flex items-center gap-2 mt-2 p-2 text-xs text-cyber-text-secondary">
-                      <div className="w-3 h-3 border border-cyber-primary border-t-transparent rounded-full animate-spin" />
-                      <span>Getting Knight sound...</span>
-                    </div>
-                  );
-                }
-                
-                // Show audio player if audio is available
-                if (audioState?.audioUrl) {
-                  return (
-                    <AudioPlayer
-                      audioUrl={audioState.audioUrl}
-                      characterName={character?.name}
-                      compact={true}
-                      className="mt-2"
-                    />
-                  );
-                }
-                
-                // Show error state if sound generation failed
-                if (audioState?.error) {
-                  return (
-                    <div className="flex items-center gap-2 mt-2 p-2 text-xs text-cyber-text-secondary">
-                      <span>{audioState.error}</span>
-                    </div>
-                  );
-                }
-                
-                return null;
-              })()
-            )}
+            {/* Audio player removed - using greeting system instead */}
           </div>
         </div>
       ))}
