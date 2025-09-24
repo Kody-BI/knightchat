@@ -8,12 +8,12 @@ interface AudioToggleProps {
 }
 
 export function AudioToggle({ onToggle, className }: AudioToggleProps) {
-  const [isAudioEnabled, setIsAudioEnabled] = useState(false);
+  const [isAudioEnabled, setIsAudioEnabled] = useState(true);
 
   // Load audio preference from localStorage
   useEffect(() => {
     const savedPreference = localStorage.getItem('brutal-knights-audio-enabled');
-    const enabled = savedPreference === 'true';
+    const enabled = savedPreference !== null ? savedPreference === 'true' : true; // Default to true if no preference saved
     setIsAudioEnabled(enabled);
     onToggle(enabled);
   }, [onToggle]);
