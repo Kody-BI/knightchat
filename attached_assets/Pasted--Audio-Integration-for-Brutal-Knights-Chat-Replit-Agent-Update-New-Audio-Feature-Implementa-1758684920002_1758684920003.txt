@@ -1,0 +1,50 @@
+# Audio Integration for Brutal Knights Chat - Replit Agent Update
+
+## New Audio Feature Implementation
+
+I need you to integrate a pre-recorded audio system for character greetings in the Brutal Knights chat application. I have generated 5 greeting audio files for each of the 5 characters using Resemble.ai.
+
+## Audio Files Provided
+
+**Character Audio Files:**
+- Beefy Boy: 5 greeting variations (beefyboy_greeting_1.mp3 through beefyboy_greeting_5.mp3)
+- Siren: 5 greeting variations (siren_greeting_1.mp3 through siren_greeting_5.mp3) 
+- Tryhard Knight Guy: 5 greeting variations (tryhardknightguy_greeting_1.mp3 through tryhardknightguy_greeting_5.mp3)
+- Harpy Girl: 5 greeting variations (harpygirl_greeting_1.mp3 through harpygirl_greeting_5.mp3)
+- Court Jester: 5 greeting variations (courtjester_greeting_1.mp3 through courtjester_greeting_5.mp3)
+
+## Implementation Requirements
+
+### Backend Changes:
+1. **Audio File Storage**: Create `/backend/audio/greetings/` directory to store the audio files
+2. **Audio Endpoint**: Add `GET /api/audio/greeting/:characterId` endpoint that:
+   - Randomly selects one of the 5 greeting files for the specified character
+   - Returns the audio file with proper headers for web playback
+   - Supports standard audio formats (MP3)
+
+### Frontend Integration:
+1. **Audio Toggle**: Add an audio toggle button in the chat interface (default OFF)
+2. **Greeting Playback**: When a character is selected and audio is enabled:
+   - Fetch random greeting audio from `/api/audio/greeting/:characterId`
+   - Play audio while displaying the text greeting
+   - Ensure audio doesn't block the conversation flow
+3. **Audio Controls**: Add basic audio controls (play/pause, volume)
+
+### Technical Implementation:
+```javascript
+// Backend endpoint structure
+app.get('/api/audio/greeting/:characterId', (req, res) => {
+  const characterId = req.params.characterId;
+  const randomGreeting = Math.floor(Math.random() * 5) + 1;
+  const audioPath = `./audio/greetings/${characterId}_greeting_${randomGreeting}.mp3`;
+  // Serve audio file with appropriate headers
+});
+
+// Frontend audio integration in assets/js/app.js
+async playCharacterGreeting(characterId) {
+  if (this.audioEnabled) {
+    const audioUrl = `${this.apiUrl}/audio/greeting/${characterId}`;
+    const audio = new Audio(audioUrl);
+    audio.play().catch(error => console.log('Audio playback failed:', error));
+  }
+}

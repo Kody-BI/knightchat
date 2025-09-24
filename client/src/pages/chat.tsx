@@ -14,6 +14,8 @@ import { useToast } from "@/hooks/use-toast";
 import { characters } from "@/lib/characters";
 import { format } from "date-fns";
 import { detectMood, detectMoodFromResponse } from "@/lib/moodDetection";
+import { AudioToggle } from "@/components/audio-toggle";
+import { getCharacterGreeting, hasAudioSupport, greetingPlayer } from "@/lib/audio-api";
 
 
 export default function ChatPage() {
@@ -26,6 +28,7 @@ export default function ChatPage() {
   const [newlyGeneratedMessageId, setNewlyGeneratedMessageId] = useState<string | null>(null);
   const [isTypingActive, setIsTypingActive] = useState(false);
   const [currentMood, setCurrentMood] = useState<any>(null);
+  const [isAudioEnabled, setIsAudioEnabled] = useState(false);
   const { toast } = useToast();
 
   const { data: chatData } = useQuery({
@@ -194,12 +197,33 @@ export default function ChatPage() {
     return () => clearInterval(interval);
   }, [newlyGeneratedMessageId, isTypingActive, chatData?.chat?.characterId, selectedCharacterId]);
 
-  const handleCharacterSelect = (characterId: string) => {
+  const handleCharacterSelect = async (characterId: string) => {
     setSelectedCharacterId(characterId);
+    
+    // Play greeting audio if enabled and supported
+    if (isAudioEnabled && hasAudioSupport(characterId)) {
+      try {
+        const greetingResult = await getCharacterGreeting(characterId);
+        if (greetingResult.success && greetingResult.audioUrl) {
+          await greetingPlayer.playGreeting(greetingResult.audioUrl);
+        }
+      } catch (error) {
+        console.log('Greeting audio failed to play:', error);
+      }
+    }
   };
 
   const handleBackToCharacters = () => {
     setSelectedCharacterId(null);
+    // Stop any playing greeting audio
+    greetingPlayer.stop();
+  };
+  
+  const handleAudioToggle = (enabled: boolean) => {
+    setIsAudioEnabled(enabled);
+    if (!enabled) {
+      greetingPlayer.stop();
+    }
   };
 
   const handleExportChat = async () => {
@@ -357,7 +381,12 @@ export default function ChatPage() {
               transition={{ duration: 0.3, ease: "easeInOut" }}
               className="w-full h-full absolute inset-0"
             >
-              <CharacterSelection onCharacterSelect={handleCharacterSelect} />
+              <div className="character-selection-container">
+                <div className="audio-toggle-container mb-4 flex justify-center">
+                  <AudioToggle onToggle={handleAudioToggle} />
+                </div>
+                <CharacterSelection onCharacterSelect={handleCharacterSelect} />
+              </div>
             </motion.div>
           ) : (
             <motion.div

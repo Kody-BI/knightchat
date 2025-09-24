@@ -6,6 +6,7 @@ import { generateCharacterResponse } from "./services/claude";
 import { getCharacterById } from "../client/src/lib/characters";
 import { ContentFilter } from "./services/content-filter";
 import { getKnightSound, isSoundSupported, getSoundProfiles, type KnightCharacterId } from "./sound-service";
+import { getRandomGreeting, isAudioSupported, getAudioCharacters, getCharacterAudioInfo } from "./audio-service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Get all chats
@@ -111,6 +112,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Sound profiles error:", error);
       res.status(500).json({ error: "Failed to get sound profiles" });
+    }
+  });
+
+  // Audio greeting endpoints
+  app.get("/api/audio/greeting/:characterId", async (req, res) => {
+    try {
+      const { characterId } = req.params;
+      
+      if (!characterId || !isAudioSupported(characterId)) {
+        return res.status(400).json({ 
+          success: false,
+          error: "Invalid or unsupported character ID for audio" 
+        });
+      }
+
+      const result = await getRandomGreeting(characterId);
+      
+      if (!result.success) {
+        return res.status(404).json(result);
+      }
+
+      res.json({
+        success: true,
+        audioUrl: result.audioUrl,
+        fileName: result.fileName
+      });
+      
+    } catch (error) {
+      console.error("Audio greeting error:", error);
+      res.status(500).json({ 
+        success: false,
+        error: "Failed to get greeting audio" 
+      });
+    }
+  });
+
+  app.get("/api/audio/characters", async (req, res) => {
+    try {
+      const characters = getAudioCharacters();
+      const characterInfo = characters.map(id => getCharacterAudioInfo(id));
+      res.json(characterInfo);
+    } catch (error) {
+      console.error("Audio characters error:", error);
+      res.status(500).json({ error: "Failed to get audio characters" });
     }
   });
 
