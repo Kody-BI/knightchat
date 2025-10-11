@@ -12,11 +12,11 @@ export const CHARACTER_AUDIO_MAPPING = {
     'BeefyBoy_TinyFun_1758684942010.wav'
   ],
   harpygirl: [
-    'HarpyGirl_DoingGreat_1758684948430.wav',
-    'HarpyGirl_GoodEnough_1758684948427.wav',
-    'HarpyGirl_HappyAndSafe_1758684948428.wav', 
-    'HarpyGirl_HurtFix_1758684948429.wav',
-    'HarpyGirl_IPromise_1758684948430.wav'
+    'HarpyGirl_1.mp3',
+    'HarpyGirl_2.mp3',
+    'HarpyGirl_3.mp3', 
+    'HarpyGirl_4.mp3',
+    'HarpyGirl_5.mp3'
   ],
   courtjester: [
     'Jester_1.mp3',
