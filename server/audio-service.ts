@@ -5,11 +5,11 @@ import { existsSync } from 'fs';
 // Audio greeting mapping for characters
 export const CHARACTER_AUDIO_MAPPING = {
   beefyboy: [
-    'BeefyBoy_HehYouLookCrunchy_1758684942011.wav',
-    'BeefyBoy_LoveGames_1758684942007.wav', 
-    'BeefyBoy_NewFriendsNewMeals_1758684942008.wav',
-    'BeefyBoy_SourFear_1758684942009.wav',
-    'BeefyBoy_TinyFun_1758684942010.wav'
+    'BeefyBoy_1.mp3',
+    'BeefyBoy_2.mp3', 
+    'BeefyBoy_3.mp3',
+    'BeefyBoy_4.mp3',
+    'BeefyBoy_5.mp3'
   ],
   harpygirl: [
     'HarpyGirl_1.mp3',
