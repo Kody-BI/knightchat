@@ -33,11 +33,11 @@ export const CHARACTER_AUDIO_MAPPING = {
     'TryhardKnightGuy_5.mp3'
   ],
   siren: [
-    'Siren_CloserSweetThing_1758684961799.wav',
-    'Siren_ResistCharms_1758684961800.wav',
-    'Siren_SoulDrawn_1758684961800.wav',
-    'Siren_WantFromMe_1758684961800.wav',
-    'Siren_BegNow_1758684961801.wav'
+    'Siren_1.mp3',
+    'Siren_2.mp3',
+    'Siren_3.mp3',
+    'Siren_4.mp3',
+    'Siren_5.mp3'
   ],
   valkyrie: [
     'Valkyrie_1.mp3',
