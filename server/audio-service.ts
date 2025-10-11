@@ -40,11 +40,11 @@ export const CHARACTER_AUDIO_MAPPING = {
     'Siren_BegNow_1758684961801.wav'
   ],
   valkyrie: [
-    'Valkyrie_CheekStrike_1758684979357.wav',
-    'Valkyrie_HearMeaningless_1758684979358.wav',
-    'Valkyrie_Skyborne_1758684979359.wav',
-    'Valkyrie_TravelerKin_1758684979361.wav',
-    'Valkyrie_VisionsOfFlame_1758684979364.wav'
+    'Valkyrie_1.mp3',
+    'Valkyrie_2.mp3',
+    'Valkyrie_3.mp3',
+    'Valkyrie_4.mp3',
+    'Valkyrie_5.mp3'
   ]
 } as const;
 
