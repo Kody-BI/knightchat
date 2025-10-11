@@ -19,11 +19,11 @@ export const CHARACTER_AUDIO_MAPPING = {
     'HarpyGirl_IPromise_1758684948430.wav'
   ],
   courtjester: [
-    'Jester_DifferentMasks_1758684956566.wav',
-    'Jester_GrandPerformance_1758684956565.wav',
-    'Jester_SpeakHead_1758684956565.wav',
-    'Jester_SpoonCrown_1758684956565.wav', 
-    'Jester_TheaterBlood_1758684956566.wav'
+    'Jester_1.mp3',
+    'Jester_2.mp3',
+    'Jester_3.mp3',
+    'Jester_4.mp3', 
+    'Jester_5.mp3'
   ],
   tryhardknightguy: [
     'KnightGuy_BreedingProduce_1758684973577.wav',
