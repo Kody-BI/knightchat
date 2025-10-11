@@ -26,11 +26,11 @@ export const CHARACTER_AUDIO_MAPPING = {
     'Jester_5.mp3'
   ],
   tryhardknightguy: [
-    'KnightGuy_BreedingProduce_1758684973577.wav',
-    'KnightGuy_FinerPoints_1758684973578.wav',
-    'KnightGuy_GreatnessItself_1758684973575.wav',
-    'KnightGuy_NobleBlood_1758684973576.wav',
-    'KnightGuy_TrueNobility_1758684973576.wav'
+    'TryhardKnightGuy_1.mp3',
+    'TryhardKnightGuy_2.mp3',
+    'TryhardKnightGuy_3.mp3',
+    'TryhardKnightGuy_4.mp3',
+    'TryhardKnightGuy_5.mp3'
   ],
   siren: [
     'Siren_CloserSweetThing_1758684961799.wav',
