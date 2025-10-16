@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brutal Knights - Backend Setup Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/heroicons@2.0.16/24/outline/index.js" type="module"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        medieval: {
+                            dark: '#1a1a1a',
+                            brown: '#2a1810',
+                            gold: '#d4af37',
+                            bronze: '#8b4513',
+                            ember: '#ff6b35'
+                        }
+                    },
+                    fontFamily: {
+                        'cinzel': ['Cinzel', 'serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    },
+                    backgroundImage: {
+                        'medieval-pattern': "url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg%22%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23d4af37\" fill-opacity=\"0.05\"%3E%3Cpath d=\"M30 30c0-6.627 5.373-12 12-12s12 5.373 12 12-5.373 12-12 12-12-5.373-12-12zm12-10c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .status-indicator {
+            animation: pulse 2s infinite;
+        }
+        .setup-step.completed {
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%);
+        }
+    </style>
+</head>
+<body class="bg-medieval-dark min-h-screen text-gray-100 bg-medieval-pattern">
+    
+    <!-- @COMPONENT: Navigation Sidebar -->
+    <div class="fixed inset-y-0 left-0 z-50 w-64 bg-medieval-brown border-r border-medieval-gold/20 shadow-xl">
+        <div class="flex flex-col h-full">
+            <!-- Logo Section -->
+            <div class="flex items-center justify-center h-16 px-4 border-b border-medieval-gold/20">
+                <!-- Medieval shield logo with swords -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-medieval-gold rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-medieval-dark" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 10.5 5.16-.76 9-4.95 9-10.5V7l-10-5z"/>
+                        </svg>
+                    </div>
+                    <div class="text-medieval-gold font-cinzel font-bold text-lg">Brutal Knights</div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="#dashboard" class="flex items-center px-4 py-3 text-medieval-gold bg-medieval-gold/10 rounded-lg font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v4H8V5z"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#api-setup" class="flex items-center px-4 py-3 text-gray-300 hover:text-medieval-gold hover:bg-medieval-gold/10 rounded-lg font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                    </svg>
+                    API Configuration
+                </a>
+                <a href="#characters" class="flex items-center px-4 py-3 text-gray-300 hover:text-medieval-gold hover:bg-medieval-gold/10 rounded-lg font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                    Characters
+                </a>
+                <a href="#deployment" class="flex items-center px-4 py-3 text-gray-300 hover:text-medieval-gold hover:bg-medieval-gold/10 rounded-lg font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                    </svg>
+                    Deployment
+                </a>
+                <a href="#logs" class="flex items-center px-4 py-3 text-gray-300 hover:text-medieval-gold hover:bg-medieval-gold/10 rounded-lg font-medium">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    System Logs
+                </a>
+            </nav>
+
+            <!-- System Status -->
+            <div class="px-4 py-4 border-t border-medieval-gold/20">
+                <div class="flex items-center text-sm">
+                    <div class="w-2 h-2 bg-green-500 rounded-full mr-2 status-indicator"></div>
+                    <span class="text-gray-400">Backend Online</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Navigation Sidebar -->
+
+    <!-- @COMPONENT: Main Content Area -->
+    <main class="ml-64 min-h-screen">
+        <!-- Header -->
+        <header class="bg-medieval-brown/50 backdrop-blur-sm border-b border-medieval-gold/20 px-8 py-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-3xl font-cinzel font-bold text-medieval-gold">Backend Setup Dashboard</h1>
+                    <p class="text-gray-400 mt-2">Configure your Brutal Knights chat system</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <div class="text-sm text-gray-400">Environment</div>
+                        <div class="text-green-400 font-medium">Development</div>
+                    </div>
+                    <!-- Admin avatar placeholder -->
+                    <div class="w-10 h-10 bg-medieval-gold rounded-full flex items-center justify-center">
+                        <span class="text-medieval-dark font-bold">A</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-8">
+            <!-- Setup Progress Overview -->
+            <div class="bg-medieval-brown/30 rounded-xl p-6 mb-8 border border-medieval-gold/20">
+                <h2 class="text-xl font-cinzel font-semibold text-medieval-gold mb-6">Setup Progress</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="setup-step completed bg-medieval-brown/50 rounded-lg p-4 border-2 border-green-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-green-400 font-medium">Frontend Files</span>
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <div class="text-sm text-gray-400">Uploaded & parsed</div>
+                    </div>
+                    
+                    <div class="setup-step bg-medieval-brown/50 rounded-lg p-4 border-2 border-yellow-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-yellow-400 font-medium">API Configuration</span>
+                            <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <div class="text-sm text-gray-400">In progress</div>
+                    </div>
+                    
+                    <div class="setup-step bg-medieval-brown/50 rounded-lg p-4 border-2 border-gray-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-400 font-medium">Backend Deploy</span>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                            </svg>
+                        </div>
+                        <div class="text-sm text-gray-400">Pending</div>
+                    </div>
+                    
+                    <div class="setup-step bg-medieval-brown/50 rounded-lg p-4 border-2 border-gray-500/30">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-gray-400 font-medium">Live Testing</span>
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                            </svg>
+                        </div>
+                        <div class="text-sm text-gray-400">Not started</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Setup Sections Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Claude API Configuration -->
+                <div class="bg-medieval-brown/30 rounded-xl p-6 border border-medieval-gold/20 card-hover">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-cinzel font-semibold text-medieval-gold">Claude API Setup</h3>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">API Key</label>
+                            <div class="relative">
+                                <input type="password" data-mock="true" placeholder="sk-ant-api03-..." class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold focus:ring-1 focus:ring-medieval-gold font-mono text-sm">
+                                <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-medieval-gold">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Model</label>
+                                <select class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold">
+                                    <option>claude-3-sonnet-20240229</option>
+                                    <option>claude-3-haiku-20240307</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Max Tokens</label>
+                                <input type="number" value="1000" class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold">
+                            </div>
+                        </div>
+                        
+                        <button data-event="click:testConnection" class="w-full bg-medieval-gold text-medieval-dark font-semibold py-3 px-6 rounded-lg hover:bg-medieval-gold/90 transition-colors">
+                            Test Connection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Character Management -->
+                <div class="bg-medieval-brown/30 rounded-xl p-6 border border-medieval-gold/20 card-hover">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-cinzel font-semibold text-medieval-gold">Characters Loaded</h3>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- @MAP: characters.map(character => ( -->
+                        <div class="flex items-center p-3 bg-medieval-dark/30 rounded-lg border border-medieval-gold/10">
+                            <!-- Placeholder for character avatar using Valkyrie image -->
+                            <img src="attached_assets/valkyrie_1754758758331.jpg" alt="Character Avatar" class="w-10 h-10 rounded-full object-cover mr-3">
+                            <div class="flex-1">
+                                <div class="font-medium text-gray-200" data-bind="character.name">Valkyrie</div>
+                                <div class="text-sm text-gray-400" data-bind="character.title">The Vengeful Saint</div>
+                            </div>
+                            <div class="text-green-400 text-sm">Ready</div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-medieval-dark/30 rounded-lg border border-medieval-gold/10">
+                            <!-- Placeholder avatar -->
+                            <img src="attached_assets/placeholder-avatar_1754758758332.jpg" alt="Character Avatar" class="w-10 h-10 rounded-full object-cover mr-3">
+                            <div class="flex-1">
+                                <div class="font-medium text-gray-200">Beefy Boy</div>
+                                <div class="text-sm text-gray-400">The Primal Devourer</div>
+                            </div>
+                            <div class="text-green-400 text-sm">Ready</div>
+                        </div>
+                        
+                        <div class="flex items-center p-3 bg-medieval-dark/30 rounded-lg border border-medieval-gold/10">
+                            <img src="attached_assets/user-avatar_1754758758332.jpg" alt="Character Avatar" class="w-10 h-10 rounded-full object-cover mr-3">
+                            <div class="flex-1">
+                                <div class="font-medium text-gray-200">Tryhard Knight Guy</div>
+                                <div class="text-sm text-gray-400">The Privileged Blade</div>
+                            </div>
+                            <div class="text-green-400 text-sm">Ready</div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                        
+                        <div class="text-center pt-2">
+                            <span class="text-sm text-gray-400">9 characters loaded successfully</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Server Configuration -->
+                <div class="bg-medieval-brown/30 rounded-xl p-6 border border-medieval-gold/20 card-hover">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-cinzel font-semibold text-medieval-gold">Server Configuration</h3>
+                        <div class="w-3 h-3 bg-gray-500 rounded-full"></div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Port</label>
+                                <input type="text" value="3000" class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Environment</label>
+                                <select class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold">
+                                    <option>Development</option>
+                                    <option>Production</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">CORS Origins</label>
+                            <textarea rows="3" placeholder="http://localhost:3000&#10;https://yourfrontend.com" class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold resize-none"></textarea>
+                        </div>
+                        
+                        <button data-event="click:generateConfig" class="w-full bg-medieval-ember text-white font-semibold py-3 px-6 rounded-lg hover:bg-medieval-ember/90 transition-colors">
+                            Generate Backend Files
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deployment Status -->
+                <div class="bg-medieval-brown/30 rounded-xl p-6 border border-medieval-gold/20 card-hover">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-cinzel font-semibold text-medieval-gold">Deployment</h3>
+                        <div class="w-3 h-3 bg-gray-500 rounded-full"></div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-medieval-dark/30 rounded-lg p-4 border border-medieval-gold/10">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-200">Backend Service</span>
+                                <span class="text-gray-400 text-sm">Not deployed</span>
+                            </div>
+                            <div class="text-sm text-gray-400">Express.js server with Claude integration</div>
+                        </div>
+                        
+                        <div class="bg-medieval-dark/30 rounded-lg p-4 border border-medieval-gold/10">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-medium text-gray-200">Frontend Assets</span>
+                                <span class="text-green-400 text-sm">Ready</span>
+                            </div>
+                            <div class="text-sm text-gray-400">Static files served from /frontend</div>
+                        </div>
+                        
+                        <button data-event="click:deployToReplit" class="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50" disabled>
+                            Deploy to Replit
+                        </button>
+                        <div class="text-center">
+                            <span class="text-xs text-gray-500">Complete configuration first</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Testing Section -->
+            <div class="mt-8 bg-medieval-brown/30 rounded-xl p-6 border border-medieval-gold/20">
+                <h3 class="text-xl font-cinzel font-semibold text-medieval-gold mb-6">API Testing Console</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-200 mb-3">Test Request</h4>
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Select Character</label>
+                                <select class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold">
+                                    <option value="valkyrie">Valkyrie - The Vengeful Saint</option>
+                                    <option value="beefyboy">Beefy Boy - The Primal Devourer</option>
+                                    <option value="siren">Siren - The Cold Temptress</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Test Message</label>
+                                <textarea rows="4" placeholder="Hello, warrior..." class="w-full bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg px-4 py-3 text-gray-100 focus:border-medieval-gold resize-none"></textarea>
+                            </div>
+                            <button data-event="click:sendTestMessage" class="w-full bg-medieval-gold text-medieval-dark font-semibold py-3 px-6 rounded-lg hover:bg-medieval-gold/90 transition-colors">
+                                Send Test Message
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-semibold text-gray-200 mb-3">Response</h4>
+                        <div class="bg-medieval-dark/50 border border-medieval-gold/30 rounded-lg p-4 h-64 overflow-auto">
+                            <div class="text-gray-400 text-sm font-mono" id="api-response">
+                                // API response will appear here
+                                {
+                                  "success": true,
+                                  "message": "Awaiting test request...",
+                                  "usage": {
+                                    "input_tokens": 0,
+                                    "output_tokens": 0
+                                  }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- @END_COMPONENT: Main Content Area -->
+
+    <script>
+        // Initialize the dashboard
+        (function() {
+            // Simulate setup progress
+            let progressSteps = ['Frontend Files', 'API Configuration', 'Backend Deploy', 'Live Testing'];
+            let currentStep = 1;
+            
+            // TODO: Implement real setup validation logic
+            // TODO: Add API connection testing
+            // TODO: Add character validation
+            // TODO: Add deployment automation
+            
+            // Mock API response for demonstration
+            function simulateAPIResponse() {
+                const responses = [
+                    {
+                        success: true,
+                        message: "*grips weapon tightly* Peace is overrated, traveler. You seek words from one who has seen her kin burn? Very well...",
+                        usage: { input_tokens: 45, output_tokens: 23 }
+                    },
+                    {
+                        success: true, 
+                        message: "Heh... *cracks knuckles* You look crunchy. Like good snack! What you want before Beefy Boy gets hungry?",
+                        usage: { input_tokens: 32, output_tokens: 19 }
+                    }
+                ];
+                
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+            
+            // Add event listeners for interactive elements
+            document.addEventListener('click', function(e) {
+                if (e.target.matches('[data-event*="testConnection"]')) {
+                    console.log('Testing API connection...');
+                    // TODO: Implement actual API testing
+                }
+                
+                if (e.target.matches('[data-event*="sendTestMessage"]')) {
+                    const response = simulateAPIResponse();
+                    document.getElementById('api-response').textContent = JSON.stringify(response, null, 2);
+                }
+                
+                if (e.target.matches('[data-event*="generateConfig"]')) {
+                    console.log('Generating backend configuration files...');
+                    // TODO: Implement configuration file generation
+                }
+                
+                if (e.target.matches('[data-event*="deployToReplit"]')) {
+                    console.log('Deploying to Replit...');
+                    // TODO: Implement deployment logic
+                }
+            });
+            
+            console.log('Brutal Knights Backend Setup Dashboard initialized');
+        })();
+    </script>
+</body>
+</html>
